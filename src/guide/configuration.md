@@ -113,6 +113,27 @@ macOS asks for one permission: Screen Recording for your terminal app, under
 System Settings › Privacy & Security › Screen & System Audio Recording.
 Without it, `:shot` says so and takes nothing.
 
+### File icons: `[editor] icons`
+
+`icons` marks a file's type before its name in the file pickers (`Space f`,
+`Space b`, `Space g`, the explorer, recent files), in the sidebar's tree and
+buffer list, and on the tabs:
+
+```toml
+[editor]
+icons = "ascii"   # "none" | "ascii" | "nerd"
+```
+
+- `"none"`, the default, draws names only.
+- `"ascii"` writes two letters, such as `MD`, `TY`, `RS` and `PY`, which every
+  font can draw. A type it does not know gets no tag.
+- `"nerd"` draws a Nerd Fonts glyph, and a folder gets one too. It needs a
+  Nerd font: Ghostty, kitty and WezTerm bundle one; elsewhere install Symbols
+  Nerd Font, or you will see empty boxes. yumete uses only the Material Design
+  glyphs (`nf-md-*`), so a font listed first that keeps its own characters in
+  the private-use area, such as Yuniversus with its 字根, does not take their
+  place.
+
 ## Bringing a config from helix, vim, Neovim or LazyVim
 
 `ye --import` turns another editor's config into yumete's. The result opens

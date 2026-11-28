@@ -79,6 +79,7 @@
 | `[editor] mouse_hover` | `true` | **鼠標懸停** — 指針停在狀態欄、被截斷的邊欄行、診斷標記或滚動條標記上，浮出那一格放不下的信息；不浮在正文上 |
 | `[editor] mouse_hover_delay` | `500` | **懸停延遲** — 指針停住多少毫秒後浮出 (0–5000) |
 | `[editor] tabs` | `"auto"` | **標籤欄** — 頂部列出已打開文件的横條 (`auto` 兩個及以上時顯示, `always` 總是顯示, `never` 不顯示) |
+| `[editor] icons` | `"none"` | **文件圖標** — 在選擇器、側欄和標籤欄的文件名前標出文件類型 (`none` 不顯示, `ascii` 兩個字母, `nerd` Nerd 字體圖標) |
 | `[editor] command_line` | `true` | **命令行** — 狀態欄下方加一行，用於輸入命令、顯示消息和按鍵提示 |
 | `[editor] status_count` | `"text"` | **狀態欄字數** — 在狀態欄顯示全文字數，有選區時也顯示選區字數 (`text` 文本文件, `all` 所有文件, `off` 關) |
 | `[editor] inactive_status` | `"line"` | **非焦點窗口的狀態欄** — 没有焦點的窗口：整條變淡的狀態欄，或一條只寫文件名的細線 (`line` 變淡的整條, `rule` 細線) |
