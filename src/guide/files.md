@@ -416,7 +416,8 @@ change is committed, not yet committed, or in a file git does not track yet:
 | U | not tracked by git |
 
 Choosing a file opens it beside its version at that commit, as
-`:git-diff <commit>` does. A renamed file is compared with the text under its
+`:git-diff <commit>` does; `Space '` brings the list back where you left it,
+for the next file. A renamed file is compared with the text under its
 old name, and a deleted file opens empty beside what it used to hold. A range
 such as `a..b` is not accepted. When nothing has changed since the commit, it
 says so; when git cannot read the commit, git's own message is shown.
