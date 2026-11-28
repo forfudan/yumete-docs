@@ -418,8 +418,13 @@ change is committed, not yet committed, or in a file git does not track yet:
 Choosing a file opens it beside its version at that commit, as
 `:git-diff <commit>` does; `Space '` brings the list back where you left it,
 for the next file. A renamed file is compared with the text under its
-old name, and a deleted file opens empty beside what it used to hold. A range
-such as `a..b` is not accepted. When nothing has changed since the commit, it
+old name, and a deleted file opens empty beside what it used to hold.
+
+A branch keeps moving after you leave it, so `:changed-files main` also lists
+what was done on main since then. Add three dots, `:changed-files main...`
+(git's own spelling), to count from the commit where this branch left main:
+only your branch's changes are listed, and each file opens beside its text at
+that commit. A range such as `a..b` is not accepted. When nothing has changed since the commit, it
 says so; when git cannot read the commit, git's own message is shown.
 
 ### `:git-show`
