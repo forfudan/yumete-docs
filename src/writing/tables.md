@@ -834,10 +834,6 @@ A package with an error is not ignored silently: yumete reports what is wrong
 with it. Descriptions are for whole table files. A pipe table or a stretch
 inside a document has none.
 
-Earlier versions kept a TOML schema under `.yumete/tables/`. That file is no
-longer read; opening the table says so once, and `:table-schema write` makes
-the replacement.
-
 ## Commands
 
 | Command | What it does |
