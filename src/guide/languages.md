@@ -177,6 +177,14 @@ files that have no server. A dim `?` means a server is configured for this langu
 exited. `:info` says which, which commands it looked for, and counts the errors,
 warnings and information.
 
+`:lsp-info` lists every server started this session: its program, the name and
+version it reports, and how many files it has been told about, then each language
+whose server is not running and why. `:lsp-restart` restarts the current file's
+servers, and `:lsp-stop` stops them until `:lsp-restart`. A server that will not
+start, exits or never answers is written in the log with the last lines it
+printed; `:log-open` shows the log. Before opening anything, `ye --health` (or
+`ye --health rust`) says which servers are found on your PATH.
+
 A project's own `.yumete/config.toml` can set `[lsp.<name>]` too, so a repository can
 choose its servers for everyone who opens it.
 

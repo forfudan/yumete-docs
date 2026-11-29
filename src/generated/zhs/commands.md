@@ -23,6 +23,7 @@
 | `:reload-all` `:rla` |  | 重新载入所有打开的文件；有未保存改动的不动，加 ! 一并放弃 |
 | `:reload-config` `:config-reload` |  | 重新载入 config.toml，无需重启 |
 | `:config-open` |  | 打开全局 config.toml |
+| `:log-open` |  | 打开 yumete 的日志：崩溃、卡住和出错都记在里面 |
 | `:config-open-workspace` |  | 打开本项目的 .yumete/config.toml |
 | `:reload-auto` | `on｜off` | 文件在外部被修改时自动重新载入；有未保存的改动时只提醒 |
 | `:readonly` `:ro` | `on｜off` | 只读：禁止编辑此文件 |
@@ -264,6 +265,9 @@
 | `:diff-swap` |  | 对照中：左右两栏互换 |
 | `:diff-align` | `off` | 对照中：把光标所在行对齐到另一栏的一行；选区两端都设；off 全部清掉 |
 | `:lsp-rename` | `<新名字>` | 通过语言服务器重命名光标下的符号(各处一起改) |
+| `:lsp-restart` |  | 重启当前文件的语言服务器 |
+| `:lsp-stop` |  | 停止当前文件的语言服务器，直到 :lsp-restart |
+| `:lsp-info` |  | 列出这次运行的语言服务器及其状态 |
 | `:git-show` | `<提交>` | 在另一个窗口以只读方式打开已提交的版本 |
 | `:git-diff` | `<提交>` | 左右两栏对照 git 中的版本，默认 HEAD；再输一次关闭 |
 | `:git-diff-report` | `<提交>` | 与 git 中的版本逐词比较，默认比 HEAD |

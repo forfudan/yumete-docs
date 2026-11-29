@@ -47,6 +47,16 @@ the same way.
 Recovering replaces the file's text in the buffer; nothing is saved until you
 `:w`, and `u` undoes it. See [Files, saving and changes](guide/files.md).
 
+## Something does not work. Where do I look?
+
+`ye --health` prints what yumete finds on this machine: the config file and
+whether it reads cleanly, the data directory and log, how the clipboard is
+read, whether git, typst and pandoc are installed and what each is for, the
+input-method tables, and each language's servers. `ye --health clipboard`,
+`ye --health languages` or `ye --health rust` print one part. Inside the
+editor, `:log-open` opens the log, where crashes, hangs, a file that could not
+be saved and a language server that stopped are written.
+
 ## Where is the config?
 
 | What | Where |

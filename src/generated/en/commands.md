@@ -23,6 +23,7 @@
 | `:reload-all` `:rla` |  | reload every open file; files with unsaved changes are left alone, ! discards them too |
 | `:reload-config` `:config-reload` |  | reload config.toml without restarting |
 | `:config-open` |  | open the global config.toml |
+| `:log-open` |  | open yumete's log, where crashes, hangs and failures are written |
 | `:config-open-workspace` |  | open this project's .yumete/config.toml |
 | `:reload-auto` | `on｜off` | reload when the file changes on disk; only warn if you have unsaved changes |
 | `:readonly` `:ro` | `on｜off` | read-only: lock this file against editing |
@@ -264,6 +265,9 @@
 | `:diff-swap` |  | in a side-by-side view: swap the two columns |
 | `:diff-align` | `off` | in a side-by-side view: pin the caret's line beside a line of the other column; a selection pins both ends; off clears them |
 | `:lsp-rename` | `<new name>` | rename the symbol under the cursor everywhere, via the language server |
+| `:lsp-restart` |  | restart the current file's language servers |
+| `:lsp-stop` |  | stop the current file's language servers until :lsp-restart |
+| `:lsp-info` |  | list this session's language servers and how each stands |
 | `:git-show` | `<commit>` | open a committed version read-only in the other window |
 | `:git-diff` | `<commit>` | this draft beside what git has, in two columns, HEAD unless a commit is named; bare again closes |
 | `:git-diff-report` | `<commit>` | compare with git word by word; HEAD unless a commit is named |
