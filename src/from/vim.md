@@ -257,7 +257,9 @@ What comes over:
   `:buffer-close`); `:Telescope find_files`, `:Neotree toggle`, the
   language-server functions (`vim.lsp.buf.definition`) and a few dozen more
   become yumete's own action. With a Space leader, `<leader>ff` becomes
-  `[keys.vim.normal.space.f] f`, its description the menu's label. A group
+  `[keys.vim.normal.space.f] f`, its description the menu's label. A
+  which-key group name (`{ "<leader>f", group = "file" }`) becomes that
+  table's `label`, when one of your maps landed in it. A group
   key that was one of yumete's (`Space f`, the file picker) is taken over, as
   in Neovim, and listed under `# Takes over yumete's keys:` with what yumete
   had there (`Space w` is the window group, which stays on `C-w`). With
