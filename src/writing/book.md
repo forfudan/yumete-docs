@@ -100,6 +100,31 @@ stays with its section. Before anything is written the result is checked:
 every line must still be there, and every heading must have the same parents.
 A sort that fails the check changes nothing.
 
+### Changing heading levels: `:heading-level-up`, `:heading-level-down`
+
+`:heading-level-up` takes one `#` off a heading, making it one level bigger;
+`:heading-level-down` adds one. `:heading-level N` makes it level N, from 1 to 6.
+With the cursor in a section, the section's heading moves and every heading
+under it moves by the same amount, so the structure stays as it was:
+
+```markdown
+# 第一章                # 第一章
+## 一          →        ### 一
+### 甲                  #### 甲
+## 二                   ## 二
+```
+
+That is `:heading-level-down` with the cursor under `## 一`. With a selection,
+up and down move only the headings in it, each by one level, so selecting one
+heading's line moves that heading alone. `:heading-level N` is for the cursor's
+section and says so when there is a selection.
+
+If any heading would go above level 1 or below level 6, nothing changes and the
+status line names its line. An underlined title swaps `===` and `---` between
+levels 1 and 2, and below that becomes `### title`. A `#` in a code fence, a
+comment or the front matter is not a heading. Typst's `=` headings work the same
+way. One `u` undoes the whole change.
+
 ### Numbering headings: `:heading-numbering`
 
 `:heading-numbering` numbers a Markdown file's headings, and running it again

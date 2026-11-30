@@ -252,6 +252,9 @@
 | `:tutor` |  | tutorial: copies the lesson into a file of your own to learn by editing |
 | `:heading-numbering` |  | number a Markdown file's headings, or bring their numbers up to date, by the heading-numbering list the file names |
 | `:heading-numbering-off` |  | take off the numbers the heading-numbering list gave a Markdown file's headings |
+| `:heading-level-up` |  | make a heading one level bigger (one fewer # or =), with its subheadings; with a selection, each heading in it |
+| `:heading-level-down` |  | make a heading one level smaller (one more # or =), with its subheadings; with a selection, each heading in it |
+| `:heading-level` | `<level>` | make the cursor's heading level N (1 to 6), its subheadings moving by as many levels |
 | `:help` `:h` | `chinese｜vertical｜table｜commands｜<topic>` | keys and commands, opened as a searchable file |
 | `:export` `:ex` | `html｜typst｜epub｜docx｜csv｜tsv vertical｜horizontal｜hanging｜no-hanging｜ruby-html｜no-ruby-html｜ruby-typst｜no-ruby-typst｜ruby-markdown｜no-ruby-markdown｜turn｜jlreq｜page=｜font=｜<path>` | export as html, typst, epub or docx |
 | `:export-as-preview` | `html｜pdf｜<path>` | export as the preview draws it: html or pdf for Markdown, pdf for Typst |

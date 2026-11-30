@@ -252,6 +252,9 @@
 | `:tutor` |  | 教程：把课文复制成你自己的文件，边改边学 |
 | `:heading-numbering` |  | 按文件里写的 heading-numbering 列表给 Markdown 标题编号或更新编号 |
 | `:heading-numbering-off` |  | 按 heading-numbering 列表去掉 Markdown 标题的编号 |
+| `:heading-level-up` |  | 标题升一级（少一个 # 或 =），子标题跟着升；有选区时选区里的每个标题各升一级 |
+| `:heading-level-down` |  | 标题降一级（多一个 # 或 =），子标题跟着降；有选区时选区里的每个标题各降一级 |
+| `:heading-level` | `<级>` | 把光标所在的标题改成第 N 级（1 到 6），子标题跟着升降同样的级数 |
 | `:help` `:h` | `chinese｜vertical｜table｜commands｜<题目>` | 以可搜索的文件打开按键与命令列表 |
 | `:export` `:ex` | `html｜typst｜epub｜docx｜csv｜tsv vertical｜horizontal｜hanging｜no-hanging｜ruby-html｜no-ruby-html｜ruby-typst｜no-ruby-typst｜ruby-markdown｜no-ruby-markdown｜turn｜jlreq｜page=｜font=｜<路径>` | 导出为 html、typst、epub 或 docx |
 | `:export-as-preview` | `html｜pdf｜<路径>` | 照预览的样子导出：Markdown 为 html 或 pdf，Typst 为 pdf |

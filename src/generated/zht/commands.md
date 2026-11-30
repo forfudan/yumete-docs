@@ -252,6 +252,9 @@
 | `:tutor` |  | 教程：把課文複製成你自己的文件，邊改邊學 |
 | `:heading-numbering` |  | 按文件裏寫的 heading-numbering 列表給 Markdown 標題編號或更新編號 |
 | `:heading-numbering-off` |  | 按 heading-numbering 列表去掉 Markdown 標題的編號 |
+| `:heading-level-up` |  | 標題升一級（少一個 # 或 =），子標題跟着升；有選區時選區裏的每個標題各升一級 |
+| `:heading-level-down` |  | 標題降一級（多一個 # 或 =），子標題跟着降；有選區時選區裏的每個標題各降一級 |
+| `:heading-level` | `<級>` | 把光標所在的標題改成第 N 級（1 到 6），子標題跟着升降同樣的級數 |
 | `:help` `:h` | `chinese｜vertical｜table｜commands｜<題目>` | 以可搜索的文件打開按鍵與命令列表 |
 | `:export` `:ex` | `html｜typst｜epub｜docx｜csv｜tsv vertical｜horizontal｜hanging｜no-hanging｜ruby-html｜no-ruby-html｜ruby-typst｜no-ruby-typst｜ruby-markdown｜no-ruby-markdown｜turn｜jlreq｜page=｜font=｜<路徑>` | 導出爲 html、typst、epub 或 docx |
 | `:export-as-preview` | `html｜pdf｜<路徑>` | 照預覽的樣子導出：Markdown 爲 html 或 pdf，Typst 爲 pdf |
