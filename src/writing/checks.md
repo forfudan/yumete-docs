@@ -166,6 +166,29 @@ The check reads the character sets from the input method's data, so it needs a
 scheme loaded (`:yume-scheme`). Without one it says there is no data. 〇 and 々
 are never reported.
 
+## Homophone slips: `:check-typo`
+
+`:check-typo` lists places where one character looks like a slip for another
+that sounds the same: a run of two to four characters that no word list knows,
+which becomes a common word when one character is swapped for a homophone.
+`:check-typo book` checks every Markdown file of the book, as
+`:check-names book` does.
+
+```
+12: 「再接再勵」可能是 再接再厲
+```
+
+It is built to say little and be right. These are never listed: 的/地/得 and
+在/再, characters that look alike but sound different, a pair where both are
+words (權利 and 權力), a spelling the file uses three or more times, the book's
+own names (left to `:check-names`), and anything `:check-spelling` skips.
+Two-character slips are listed only when the sentence around them makes the
+swap very likely, so some real ones are missed. The suggestion is written in the
+file's own script.
+
+It needs the 宇浩 word frequencies and readings, the same as `:word-habit`, and
+says so when they are not there. Nothing runs while you type.
+
 ## English spelling: `:check-spelling`
 
 `:check-spelling` lists the English words that the built-in American English

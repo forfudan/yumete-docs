@@ -35,6 +35,7 @@
 | `:check-config` |  | check the config: the line that breaks the whole file, and unused keys |
 | `:check-names` | `file｜book` | check names: names from the wiki and words.txt written with a homophone, or in another script, variant or compatibility form; book checks every file |
 | `:check-spelling` | `file｜book` | check English spelling: list the words the built-in English dictionary does not know, leaving out code, addresses and acronyms; book checks every file |
+| `:check-typo` | `file｜book` | check homophone slips: list two to four characters no word list has that one homophone turns into a common word; 的地得 and 在再 are left alone; book checks every file |
 | `:diagnostics-all` |  | list every problem the language servers report; gf jumps to each |
 | `:check-charset` |  | check the character set: characters in no standard list, which most fonts lack |
 | `:check-merge` |  | list the merge conflicts in this file |
