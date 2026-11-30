@@ -304,6 +304,7 @@ ye --import-word 文章.docx           文章.docx → 文章.md, beside it
 ye --import-word 旧稿.doc            a Word 97–2003 file
 ye --import-word 稿件/ --out md/     every .doc and .docx under 稿件, into md/ in the same tree
 ye --import-word 稿件/ --overwrite   write over .md files already there
+ye --import-word 文章.docx --original   also write 文章.original.md, the text before its tracked changes
 ```
 
 Each Word file becomes a Markdown file. Nothing is guessed. A heading is a
@@ -324,6 +325,28 @@ but not Word's styles, so headings and lists from a `.doc` come through
 LibreOffice only. The Word files are only read. An `.md` that is already there
 is left alone unless you add `--overwrite`, and the paths written are printed
 one a line.
+
+### Comments and tracked changes
+
+A draft that comes back with comments and tracked changes keeps both. Each
+comment is written after the words it was left on, which are marked as a
+highlight, with who wrote it and when:
+
+```markdown
+他==走了很久很久==%%批註（王編輯，2026-11-28）：這句太長%%
+```
+
+`%%…%%` is an annotation: yumete draws it faint, a long one in the side panel
+(`gd` goes to it and back), and exports leave it out. When a comment is dealt
+with, delete it and its `==` marks. A comment over several paragraphs marks
+the words in each, and the note comes once, after the last.
+
+Tracked changes are accepted, and the import says how many there were:
+`文章.docx：12 處修訂已接受；加 --original 另存原稿`. With `--original` it also
+writes `文章.original.md`, the same text with every change undone and the same
+comments, so `:diff 文章.original.md` shows each change, and `:diff-get` or
+`:diff-put` takes one back or keeps it. A file with no tracked changes gets no
+`.original.md`.
 
 ## What carries over
 
