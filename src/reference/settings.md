@@ -119,7 +119,6 @@ A few keys are not on the settings panel. Each is explained on the page that own
 | `[syntax]`, `[editor] syntax` | [The page](../writing/page.md#markdown-typst-or-plain-text-syntax) |
 | `[language.*]` and `[lsp.*]` | [Language servers](../guide/languages.md) |
 | `[keys.normal]` | [Key remapping](../guide/remapping.md) |
-| the theme colours | [Themes](../guide/themes.md#changing-the-colours) |
 
 ## Every setting on the panel
 

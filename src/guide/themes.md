@@ -152,3 +152,6 @@ The colour keys are `ink`, `paper`, `mark`, `gold`, `purple`, `green`, `azure`, 
 `orange`, `pink`, `cyan` and `lime`, each with a `_light` twin. A value that is not
 `#RRGGBB` is reported when the config loads, and a `name` that is not a theme's is
 reported too. In both cases the rest of the config still applies.
+
+The settings panel (`:settings`) has all 24 under colours → custom colours, each with a
+swatch of its colour; an empty value goes back to the theme's own.
