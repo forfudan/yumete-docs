@@ -19,6 +19,7 @@ all, such as the help.
 | `ye ch01.md ch02.md` | both files, one buffer each |
 | `ye` | a blank, unnamed buffer |
 | `ye -r` | the files that were open last time in this project, each at the line you left |
+| `ye -R notes.md` | the file read-only, as `vim -R` opens it; `:readonly off` unlocks it |
 | `git log \| ye --pager` | a command's output, read-only, its colour codes taken out; `q` quits. `GIT_PAGER='ye --pager'` and `MANPAGER='ye --pager'` use it as the pager |
 | `cmd \| ye -` | a command's output as an unnamed buffer you can edit, as `vim -` does; `:w name` saves it |
 | `ye --tutor` | the lesson (see [below](#tutor)) |
