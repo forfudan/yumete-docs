@@ -401,9 +401,9 @@ buffer, unsaved changes included.
 
 ### Every file changed since a commit
 
-`Space g` (`:changed-files`) lists the files git reports as changed, plus the
-buffers with unsaved changes. Give it a commit, such as `:changed-files v0.27.0`,
-`:changed-files HEAD~3` or `:changed-files main@{yesterday}` (anything git
+`Space g` (`:git-changed`) lists the files git reports as changed, plus the
+buffers with unsaved changes. Give it a commit, such as `:git-changed v0.27.0`,
+`:git-changed HEAD~3` or `:git-changed main@{yesterday}` (anything git
 reads as one revision), and it lists every file changed since then, whether the
 change is committed, not yet committed, or in a file git does not track yet:
 
@@ -420,8 +420,8 @@ Choosing a file opens it beside its version at that commit, as
 for the next file. A renamed file is compared with the text under its
 old name, and a deleted file opens empty beside what it used to hold.
 
-A branch keeps moving after you leave it, so `:changed-files main` also lists
-what was done on main since then. Add three dots, `:changed-files main...`
+A branch keeps moving after you leave it, so `:git-changed main` also lists
+what was done on main since then. Add three dots, `:git-changed main...`
 (git's own spelling), to count from the commit where this branch left main:
 only your branch's changes are listed, and each file opens beside its text at
 that commit. A range such as `a..b` is not accepted. When nothing has changed since the commit, it
