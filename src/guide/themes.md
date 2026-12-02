@@ -35,6 +35,65 @@ The last seven are borrowed: their code and Markdown colours are copied value fo
 from the theme they are named after, so keywords and headings are where you expect them.
 The first three are yumete's own, described below.
 
+Here is the same short file in each theme, dark first, then light:
+
+<div class="theme-pair">
+<p><code>ink</code></p>
+<!--@include: ../generated/en/screens/theme-ink-dark.html-->
+<!--@include: ../generated/en/screens/theme-ink-light.html-->
+</div>
+
+<div class="theme-pair">
+<p><code>bw</code></p>
+<!--@include: ../generated/en/screens/theme-bw-dark.html-->
+<!--@include: ../generated/en/screens/theme-bw-light.html-->
+</div>
+
+<div class="theme-pair">
+<p><code>morandi</code></p>
+<!--@include: ../generated/en/screens/theme-morandi-dark.html-->
+<!--@include: ../generated/en/screens/theme-morandi-light.html-->
+</div>
+
+<div class="theme-pair">
+<p><code>github</code></p>
+<!--@include: ../generated/en/screens/theme-github-dark.html-->
+<!--@include: ../generated/en/screens/theme-github-light.html-->
+</div>
+
+<div class="theme-pair">
+<p><code>tokyo-night</code></p>
+<!--@include: ../generated/en/screens/theme-tokyo-night-dark.html-->
+<!--@include: ../generated/en/screens/theme-tokyo-night-light.html-->
+</div>
+
+<div class="theme-pair">
+<p><code>catppuccin</code></p>
+<!--@include: ../generated/en/screens/theme-catppuccin-dark.html-->
+<!--@include: ../generated/en/screens/theme-catppuccin-light.html-->
+</div>
+
+<div class="theme-pair">
+<p><code>gruvbox</code></p>
+<!--@include: ../generated/en/screens/theme-gruvbox-dark.html-->
+<!--@include: ../generated/en/screens/theme-gruvbox-light.html-->
+</div>
+
+<div class="theme-pair">
+<p><code>one-dark</code></p>
+<!--@include: ../generated/en/screens/theme-one-dark-dark.html-->
+</div>
+
+<div class="theme-pair">
+<p><code>monokai</code></p>
+<!--@include: ../generated/en/screens/theme-monokai-dark.html-->
+</div>
+
+<div class="theme-pair">
+<p><code>dracula</code></p>
+<!--@include: ../generated/en/screens/theme-dracula-dark.html-->
+</div>
+
 ## Light and dark
 
 Light or dark is a separate choice from the theme. Every theme with both modes has a

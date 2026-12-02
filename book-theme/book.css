@@ -62,3 +62,20 @@ pre.cjk code {
 /* A picture of the editor, included from src/generated/<language>/screens/:
    the grid is src/generated/screen.css. */
 .content .yumete-shot { margin: 16px 0; }
+
+/* The themes page: a theme's dark and light pictures side by side, as on the
+   web view (src/.vitepress/theme/custom.css). */
+.content .theme-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+  margin: 16px 0 24px;
+}
+.content .theme-pair > p {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.content .theme-pair .yumete-shot { margin: 0; }
+@media (max-width: 639px) {
+  .content .theme-pair { grid-template-columns: minmax(0, 1fr); }
+}

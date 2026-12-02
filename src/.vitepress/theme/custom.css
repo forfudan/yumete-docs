@@ -54,3 +54,21 @@ kbd {
 /* A picture of the editor, included from src/generated/<language>/screens/:
    the grid is src/generated/screen.css. */
 .vp-doc .yumete-shot { margin: 16px 0; }
+
+/* The themes page: a theme's dark and light pictures side by side, the name
+   above them, one picture under the other on a phone. A dark-only theme's
+   one picture keeps the width of the others. */
+.vp-doc .theme-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+  margin: 16px 0 24px;
+}
+.vp-doc .theme-pair > p {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.vp-doc .theme-pair .yumete-shot { margin: 0; }
+@media (max-width: 639px) {
+  .vp-doc .theme-pair { grid-template-columns: minmax(0, 1fr); }
+}
