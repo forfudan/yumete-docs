@@ -7,7 +7,9 @@ stays an ordinary text file, and `:w` writes exactly what you typed.
 
 A terminal cell is about twice as tall as it is wide, so one full-width
 character in two cells is a square. Stack those squares and you get a column
-that reads like a printed page.
+that reads like a printed page:
+
+<!--@include: ../generated/en/screens/vertical.html-->
 
 ## Turning the page
 

@@ -6,6 +6,9 @@ import BookLink from "./components/BookLink.vue";
 import { h } from "vue";
 import "./ink.css";
 import "./custom.css";
+// Pictures of the editor, included from src/generated/<language>/screens/:
+// the sheet `ye --docgen` writes beside them, shared with the book view.
+import "../../generated/screen.css";
 
 export default {
   extends: DefaultTheme,

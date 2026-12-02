@@ -145,6 +145,10 @@ follow:
   "do it this many times". `10` then `gg` goes to line 10, for example.
 - Under the vim keys, `d`, `c` and `y` list the motions they accept.
 
+This is the table `Space` opens:
+
+<!--@include: ../generated/en/screens/space-menu.html-->
+
 What you have typed so far shows at the right end of the command line (on the
 status line when `command_line = false`) and beside the cursor. `:view-hud basic` makes the one beside the cursor smaller, and
 `:view-hud off` removes it. That lasts for this run; to keep it, set it in the

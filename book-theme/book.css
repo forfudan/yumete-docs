@@ -58,3 +58,7 @@ pre.cjk code {
 .sidebar-scrollbox .twin:hover {
   color: var(--sidebar-active);
 }
+
+/* A picture of the editor, included from src/generated/<language>/screens/:
+   the grid is src/generated/screen.css. */
+.content .yumete-shot { margin: 16px 0; }

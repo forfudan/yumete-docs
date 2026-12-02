@@ -50,3 +50,7 @@ kbd {
 .vp-doc pre.cjk code {
   font-family: "LXGW WenKai Mono TC", var(--vp-font-family-mono);
 }
+
+/* A picture of the editor, included from src/generated/<language>/screens/:
+   the grid is src/generated/screen.css. */
+.vp-doc .yumete-shot { margin: 16px 0; }

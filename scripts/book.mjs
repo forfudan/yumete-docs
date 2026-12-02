@@ -19,13 +19,43 @@ const pages = JSON.parse(fs.readFileSync(path.join(src, ".vitepress/pages.json")
 
 const noFrontMatter = (text) => text.replace(/^---\n[\s\S]*?\n---\n/, "");
 
+const includeRE = /<!--\s*@include:\s*(.+?)\s*-->/g;
+
 function inlined(text, from, depth = 0) {
-  return text.replace(/<!--\s*@include:\s*(.+?)\s*-->/g, (_, rel) => {
+  return text.replace(includeRE, (_, rel) => {
     const file = path.resolve(path.dirname(from), rel.trim());
-    if (depth > 4 || !fs.existsSync(file)) return "";
+    if (depth > 4) return "";
     return inlined(noFrontMatter(fs.readFileSync(file, "utf8")), file, depth + 1);
   });
 }
+
+// **An include that names no file stops the build.** VitePress leaves a
+// missing one in the page as a comment and says nothing, so a misspelt
+// generated table or picture (`../generated/en/screens/<name>.html`, written by
+// `ye --docgen`) would ship as a gap. Every page of every language is checked,
+// not only the ones the book carries.
+function checkIncludes(dir) {
+  const missing = [];
+  const walk = (at) => {
+    for (const entry of fs.readdirSync(at, { withFileTypes: true })) {
+      const file = path.join(at, entry.name);
+      if (entry.isDirectory()) {
+        if (entry.name !== "node_modules" && entry.name !== ".vitepress") walk(file);
+      } else if (entry.name.endsWith(".md")) {
+        for (const [, rel] of fs.readFileSync(file, "utf8").matchAll(includeRE)) {
+          if (!fs.existsSync(path.resolve(path.dirname(file), rel.trim()))) {
+            missing.push(`${path.relative(root, file)}: ${rel.trim()}`);
+          }
+        }
+      }
+    }
+  };
+  walk(dir);
+  if (missing.length) {
+    throw new Error(`includes that name no file (run ye --docgen, or fix the name):\n  ${missing.join("\n  ")}`);
+  }
+}
+checkIncludes(src);
 
 fs.rmSync(path.join(root, ".book"), { recursive: true, force: true });
 fs.mkdirSync(stage, { recursive: true });
