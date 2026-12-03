@@ -57,7 +57,6 @@ With the flavour at `basic`, these keys are yumete's:
 | `G` | with a count, that line; alone, nothing | alone, the last line's start |
 | `H` `L` | not bound | previous and next sentence |
 | `M` `'` | not bound | `M a` names this place, `' a` goes back to it, across files |
-| `C-n` `C-p` | not bound | two-thirds of a page down and up |
 | `0` `^` | not bound | the line's start, its first character |
 | `D` `A-D` | not bound | delete to the line's end; `A-D` leaves the register alone |
 | `A-j` `A-k` | not bound | move the selected lines (in prose, paragraphs; on a heading, its whole section) down and up |

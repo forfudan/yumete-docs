@@ -7,7 +7,6 @@
 | [`case_menu`](#case_menu) | `` ` `` | `` g` `` | 大小写与繁简菜单 |
 | [`sentences_on_h_l`](#sentences_on_h_l) | `H` `L` | — | 按句移动 |
 | [`marks_on_m_quote`](#marks_on_m_quote) | `M` `'` | — | 设标记、跳标记 |
-| [`two_thirds_page`](#two_thirds_page) | `C-n` `C-p` | — | 翻三分之二页 |
 | [`tables`](#tables) | `Space t` | `Space t` | 表格菜单 |
 | [`merge_conflicts`](#merge_conflicts) | `Space m` `]m` `[m` | `Space m` | 合并冲突 |
 | [`input_method_menu`](#input_method_menu) | `Space z` | `Space z` | 输入法菜单 |
@@ -101,15 +100,6 @@ vim 键位下：
 | --- | --- | --- | --- |
 | 普通模式 | `M` | 设标记(再按一个字母) |  |
 | 普通模式 | `'` | 回到标记(再按一个字母) |  |
-
-### `two_thirds_page` {#two_thirds_page}
-
-开：C-n、C-p 向下、向上翻三分之二页。关：未绑定。
-
-| 位置 | 键 | 开启此项 | 关闭此项 |
-| --- | --- | --- | --- |
-| 普通模式 | `C-n` | 向下翻三分之二页 |  |
-| 普通模式 | `C-p` | 向上翻三分之二页 |  |
 
 ### `tables` {#tables}
 

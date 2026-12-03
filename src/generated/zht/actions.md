@@ -195,8 +195,8 @@
 | `join_selections_space` | 合併行並選中連接處 | `A-J` | `A-J` |  |
 | `save_selection` | 把當前位置記入跳轉表 | `C-s` | `C-s` |  |
 | `jump_forward` | 跳轉表：前進 | `C-i` `Tab` | `C-i` `Tab` |  |
-| `two_thirds_page_down` | 向下翻三分之二頁 | `C-n` |  |  |
-| `two_thirds_page_up` | 向上翻三分之二頁 | `C-p` |  |  |
+| `two_thirds_page_down` | 向下翻三分之二頁 |  |  |  |
+| `two_thirds_page_up` | 向上翻三分之二頁 |  |  |  |
 | `flip_selections` | 光標換到選區另一頭 | `A-;` | `A-;` |  |
 | `vim_redo` | 重做(vim 的 C-r) |  | `C-r` |  |
 | `delete_char_backward` | 删除光標前的一個字 |  | `X` | `Backspace` `C-h` |
@@ -625,8 +625,6 @@
 | `Esc` | `table_leave_cell` |
 | `Tab` | `table_next_cell` |
 | `S-Tab` | `table_prev_cell` |
-| `C-n` | `two_thirds_page_down` |
-| `C-p` | `two_thirds_page_up` |
 | `C-d` | `page_cursor_half_down` |
 | `C-u` | `page_cursor_half_up` |
 | `PageDown` | `page_down` |

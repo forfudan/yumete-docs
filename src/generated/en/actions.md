@@ -195,8 +195,8 @@
 | `join_selections_space` | join lines and select where they meet | `A-J` | `A-J` |  |
 | `save_selection` | save this position to the jump list | `C-s` | `C-s` |  |
 | `jump_forward` | jump forward | `C-i` `Tab` | `C-i` `Tab` |  |
-| `two_thirds_page_down` | two thirds of a page down | `C-n` |  |  |
-| `two_thirds_page_up` | two thirds of a page up | `C-p` |  |  |
+| `two_thirds_page_down` | two thirds of a page down |  |  |  |
+| `two_thirds_page_up` | two thirds of a page up |  |  |  |
 | `flip_selections` | move the cursor to the other end of the selection | `A-;` | `A-;` |  |
 | `vim_redo` | redo (vim's C-r) |  | `C-r` |  |
 | `delete_char_backward` | delete the character before the cursor |  | `X` | `Backspace` `C-h` |
@@ -625,8 +625,6 @@
 | `Esc` | `table_leave_cell` |
 | `Tab` | `table_next_cell` |
 | `S-Tab` | `table_prev_cell` |
-| `C-n` | `two_thirds_page_down` |
-| `C-p` | `two_thirds_page_up` |
 | `C-d` | `page_cursor_half_down` |
 | `C-u` | `page_cursor_half_up` |
 | `PageDown` | `page_down` |

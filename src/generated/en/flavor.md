@@ -7,7 +7,6 @@
 | [`case_menu`](#case_menu) | `` ` `` | `` g` `` | case and conversion menu |
 | [`sentences_on_h_l`](#sentences_on_h_l) | `H` `L` | — | move by sentence |
 | [`marks_on_m_quote`](#marks_on_m_quote) | `M` `'` | — | set and go to marks |
-| [`two_thirds_page`](#two_thirds_page) | `C-n` `C-p` | — | two-thirds of a page |
 | [`tables`](#tables) | `Space t` | `Space t` | table menu |
 | [`merge_conflicts`](#merge_conflicts) | `Space m` `]m` `[m` | `Space m` | merge conflicts |
 | [`input_method_menu`](#input_method_menu) | `Space z` | `Space z` | input method menu |
@@ -101,15 +100,6 @@ On: M sets a mark and ' goes back to it, across files. Off: both are unbound.
 | --- | --- | --- | --- |
 | Normal mode | `M` | set a mark (then a letter) |  |
 | Normal mode | `'` | go to a mark (then a letter) |  |
-
-### `two_thirds_page` {#two_thirds_page}
-
-On: C-n and C-p turn two-thirds of a page down and up. Off: both are unbound.
-
-| Where | Key | With the item | Without it |
-| --- | --- | --- | --- |
-| Normal mode | `C-n` | two thirds of a page down |  |
-| Normal mode | `C-p` | two thirds of a page up |  |
 
 ### `tables` {#tables}
 
