@@ -1,14 +1,16 @@
 # Ruby and annotations
 
-This page covers four things yumete draws beside the text:
+This page covers five things:
 
 - **readings** (ruby): pinyin, bopomofo or kana over or beside a character;
+- **notes in two small lines** (雙行夾注): a commentary set inside the line of
+  the text;
 - **emphasis dots** (着重號) beside emphasised characters on a vertical page;
 - **平仄 marks** for writing classical verse;
 - **punctuation hints**: the full-width mark a half-width one should have been.
 
-Only readings are stored in the file, as markup. The other three are views and
-never change a byte.
+Readings and notes are stored in the file, as markup. The other three are views
+and never change a byte.
 
 Readings and 平仄 marks are drawn in the margin: the cell to the right of each
 column on a vertical page, the row above the line on a horizontal one. Emphasis
@@ -209,6 +211,38 @@ character standards in daily use: the mainland 通用規範漢字表, its tradit
 counterpart, Taiwan's and Hong Kong's. If any one of them has the character, it
 is not rare. When a word has a rare character, the whole word gets readings,
 not only that character.
+
+## Notes in two small lines (雙行夾注)
+
+A classical book prints its commentary inside the line of the text: characters
+half the size, two lines of them in the height of one. That is a 雙行夾注
+(割注 in Japanese). Write one in either of two ways:
+
+```markdown
+子曰[馬曰子者男子之通稱謂孔子也]{.jiazhu}學而時習之不亦說乎
+子曰<small class="jiazhu">馬曰子者男子之通稱謂孔子也</small>學而時習之不亦說乎
+```
+
+- `[…]{.jiazhu}` is Pandoc's bracketed span. It is read in a Markdown file.
+- `<small class="jiazhu">…</small>` is HTML and is read in every file, as
+  `<ruby>` is. A `<span class="jiazhu">`, which is what Pandoc writes, is read
+  the same way.
+
+A terminal has no half-size characters, so the editor does not draw the two
+lines. It hides the markup, as it hides other markup, and keeps the note's
+words in the line, one cell each, in a quieter ink. The two lines are set when
+you export:
+
+| Export | What a note becomes |
+| --- | --- |
+| HTML | Two small lines, set as a printed book sets them: the note fills what is left of its line and goes on from the head of the next. The browser breaks the lines, so the page carries a small script that divides each note, and divides it again when the window is resized. |
+| EPUB | Two small lines in one box. A reader breaks the lines itself and seldom runs a script, so a note that does not fit in the rest of its line moves to the next line, and a note longer than a line folds inside its box with its words in order. |
+| Typst | `#jiazhu[first line][second line];`, with a definition at the top of the file that you can change. Typst does not break the box. |
+| Word | Word's own two lines in one (雙行合一). Importing the file reads it back as `[…]{.jiazhu}`. |
+
+The words of a note are plain: bold, italic and readings inside one are
+dropped, except that Word keeps bold and italic. The second line does not
+begin with a closing mark such as `。` or `」`.
 
 ## Emphasis dots
 

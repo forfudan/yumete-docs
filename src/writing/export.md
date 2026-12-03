@@ -385,7 +385,9 @@ All three formats carry:
 - task lists, `- [ ]` and `- [x]`, with their boxes (☐ or ☑ in Typst);
 - rules (`---`, `* * *`);
 - ruby, in all three kinds of markup; the brace form only from a Markdown
-  file.
+  file;
+- notes in two small lines, `[…]{.jiazhu}` or `<small class="jiazhu">`
+  (see [Ruby and annotations](ruby.md#notes-in-two-small-lines-雙行夾注)).
 
 Anything else comes out as text. Annotations to yourself, written
 `%%like this%%` or as HTML comments, are left out.
