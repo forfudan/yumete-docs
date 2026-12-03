@@ -111,7 +111,7 @@
 | `:syntax` `:syn` `:setf` `:setfiletype` `:set-language` | `markdown｜typst｜text｜python｜javascript｜json｜yaml｜toml｜html｜css｜ada｜c｜gas｜go｜java｜nasm｜pascal｜r｜rust｜<语法>` | 文件的标记语言(不带参数显示当前值) |
 | `:pipe` | `<命令>` | 将选区传给终端命令，用输出替换选区 |
 | `:run-shell-in-buffer` `:sh` `:run-shell-command` | `<命令>` | 运行命令，输出放进一个缓冲区 |
-| `:!command` |  | 在终端里直接运行命令并查看输出(vi 写法) |
+| `:!command` |  | 在终端里直接运行命令并查看输出 |
 | `:which-wrap` | `<字母>` | 哪些键可以跨越行尾(vim 键位)。只能是 b h l < > ~ |
 | `:line-numbers` `:ln` | `absolute｜relative｜none` | 行号：absolute 绝对、relative 相对光标、none 不显示；不带参数显示当前模式 |
 | `:view-wrap` | `on｜off` | 自动换行开关；宽度用 `:view-wrap-width` 设 |

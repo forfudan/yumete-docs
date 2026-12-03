@@ -111,7 +111,7 @@
 | `:syntax` `:syn` `:setf` `:setfiletype` `:set-language` | `markdown｜typst｜text｜python｜javascript｜json｜yaml｜toml｜html｜css｜ada｜c｜gas｜go｜java｜nasm｜pascal｜r｜rust｜<syntax>` | the markup this file uses (no argument shows the current one) |
 | `:pipe` | `<command>` | pipe the selection through a shell command and replace it with the output |
 | `:run-shell-in-buffer` `:sh` `:run-shell-command` | `<command>` | run a command and show its output in a buffer |
-| `:!command` |  | hand the terminal to a command and watch it run (vi's spelling) |
+| `:!command` |  | hand the terminal to a command and watch it run |
 | `:which-wrap` | `<letters>` | which keys cross a line end (vim keymap): b h l < > ~ |
 | `:line-numbers` `:ln` | `absolute｜relative｜none` | line numbers: absolute, relative to the cursor, or none; no argument shows the current one |
 | `:view-wrap` | `on｜off` | soft wrap, on or off; `:view-wrap-width` sets the width |

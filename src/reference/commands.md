@@ -53,9 +53,12 @@ key.
 
 The command goes through `$SHELL -c`, so pipes and globs work. A command that
 fails leaves the text as it was, and what it complained of is on the status line. On a shell line the
-prompt reads `Shell:`, `Tab` completes program names (the first word) and file names
-(the rest), and the last shell command waits in grey after the cursor for `Tab` to
-take.
+prompt reads `Shell:`, and `Tab` completes program names (the first word) and file names
+(the rest). The newest earlier shell command that begins with what you have typed waits
+in grey after the cursor; with nothing typed that is the last one. `→`, `End` or `C-e`
+at the end of the line takes all of it, and `A-f` one word. `Tab` never takes it, so
+the list and the grey guess can both be on the line. `Enter` runs what is typed and no
+more.
 
 ## lazygit and yazi
 

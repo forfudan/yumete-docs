@@ -34,7 +34,7 @@ To find a character that means something in a regex, such as `.` `*` `(` or
 starts and ends: `/第\zs.+\ze章` finds only what stands between 第 and 章.
 
 The last pattern you searched for waits on an empty prompt in grey. `Enter`
-on its own searches for it again, and `Tab` turns it into text you can edit.
+on its own searches for it again, and `Tab` or `→` turns it into text you can edit.
 Under the vim keymap a search takes vim's offsets after a second `/` (`?`
 for `?`): `/pat/e` lands on the match's last character, `/pat/e+1` one past
 it, `/pat/s-1` one before its start (`b` is `s`), `/pat/+2` two lines down at
