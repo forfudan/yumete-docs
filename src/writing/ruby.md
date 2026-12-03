@@ -230,12 +230,13 @@ half the size, two lines of them in the height of one. That is a 雙行夾注
 
 A terminal has no half-size characters, so the editor does not draw the two
 lines. It hides the markup, as it hides other markup, and keeps the note's
-words in the line, one cell each, in a quieter ink. The two lines are set when
-you export:
+words in the line, one cell each, in a quieter ink. The two lines are set in
+the Markdown preview and when you export:
 
-| Export | What a note becomes |
+| Where | What a note becomes |
 | --- | --- |
-| HTML | Two small lines, set as a printed book sets them: the note fills what is left of its line and goes on from the head of the next. The browser breaks the lines, so the page carries a small script that divides each note, and divides it again when the window is resized. |
+| `:preview` of a Markdown file, and `:export-as-preview pdf` | Two small lines, set as a printed book sets them: the note fills what is left of its line and goes on from the head of the next, across the page and down it. |
+| HTML | The same two small lines. The browser breaks the lines, so the page carries a small script that divides each note, and divides it again when the window is resized. It divides for the window, not for paper: for a printed page use `:export-as-preview pdf`. |
 | EPUB | Two small lines in one box. A reader breaks the lines itself and seldom runs a script, so a note that does not fit in the rest of its line moves to the next line, and a note longer than a line folds inside its box with its words in order. |
 | Typst | `#jiazhu[first line][second line];`, with a definition at the top of the file that you can change. Typst does not break the box. |
 | Word | Word's own two lines in one (雙行合一). Importing the file reads it back as `[…]{.jiazhu}`. |
