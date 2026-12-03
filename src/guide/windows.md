@@ -156,6 +156,14 @@ another cell puts the panel away, and it does not come back until the mouse
 moves to another cell. `[editor] mouse_hover = false` turns this off, and
 `mouse_hover_delay` (500 ms) sets how long the mouse rests first.
 
+The text itself does not answer, so a panel never covers what you are reading.
+`[editor] mouse_hover_text = true` changes that: the mouse resting on a word
+shows, in a panel beside the word, what `Space k` would show there. That is the
+word's wiki entry in prose and the language server's documentation in code.
+The cursor, the selection and the sidebar do not move, and the panel goes away
+when the mouse leaves the word. It is off unless you turn it on, and it needs
+`mouse` and `mouse_hover` on.
+
 ## Sidebars
 
 There is one sidebar on each side, and each holds one panel at a time. The
