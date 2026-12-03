@@ -30,6 +30,42 @@ level at the top and one tick per item, each with its keys and, on the
 right, the file that set it or the binding that took its keys. Ticking an
 item back to what the level gives removes its line, and `r` does the same.
 
+## The Windows keys in Insert mode
+
+One item is on at no level, only by name:
+
+```toml
+[keys.flavor_items]
+windows_keys = true
+```
+
+It gives Insert mode the keys of a Windows editor, for writing without
+leaving Insert mode. Normal mode keeps the keymap's own keys.
+
+| Key | In Insert mode |
+| --- | --- |
+| `C-s` | save |
+| `C-z` `C-y` | undo and redo, a sentence at a time |
+| `C-v` | paste the system clipboard |
+| Shift with an arrow, `Home` or `End` | select; a drag of the mouse selects the same way |
+| `C-a` | select everything |
+| `C-c` `C-x` | copy or cut what is selected |
+
+Over a selection made this way, typing or pasting replaces it, and
+`Backspace` and `Delete` delete it. Any other key ends the selection and
+does what it always does. With nothing selected, `C-c` and `C-x` are the
+keymap's.
+
+`C-z` goes back one sentence and stays in Insert mode. `u` in Normal mode
+still takes back the whole Insert, as vim's and helix's does, and `C-r` or
+`U` gives it all back.
+
+The item takes keys that are otherwise the keymap's in Insert mode: vim's
+`C-v` and `C-y`, the flavour's `C-a`. It is the set vim ships as
+`mswin.vim`, in Insert mode alone.
+
+## Where the flavour stands
+
 Your own `[keys.normal]` lines come before the flavour, and the flavour
 before the keymap. `:keymap-yumete-flavor full` sets the level for this
 session; `:keymap-yumete-flavor` alone says the level, how many items are

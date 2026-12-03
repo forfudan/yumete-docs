@@ -41,6 +41,12 @@
 | [`esc_collapses`](#esc_collapses) | `Esc` | — | collapse to one cursor |
 | [`shift_tab_other_indent`](#shift_tab_other_indent) | `S-Tab` | `S-Tab` | the other kind of indent |
 
+## by name only
+
+| Item | helix | vim | What it does |
+| --- | --- | --- | --- |
+| [`windows_keys`](#windows_keys) | `C-s` `C-z` `C-y` `C-v` `C-c` `C-x` `C-a` `S-left` `S-right` `S-up` `S-down` `S-home` `S-end` | `C-s` `C-z` `C-y` `C-v` `C-c` `C-x` `C-a` `S-left` `S-right` `S-up` `S-down` `S-home` `S-end` | Insert: Windows keys |
+
 ## What each item changes
 
 ### `case_menu` {#case_menu}
@@ -491,4 +497,10 @@ On: in Insert mode S-Tab types the other kind of indent (a tab where the file us
 | Where | Key | With the item | Without it |
 | --- | --- | --- | --- |
 | Insert mode | `S-Tab` | insert the other kind of indent, a tab or spaces | insert an indent, the kind the file uses |
+
+### `windows_keys` {#windows_keys}
+
+On: in Insert mode C-s saves, C-z and C-y undo and redo a sentence at a time, C-v pastes the clipboard, Shift with an arrow, Home or End selects, typing replaces what is selected, C-c copies it, C-x cuts it and C-a selects everything. Off: the keys are the keymap's own. No level turns it on; it is switched on by name.
+
+It changes what its keys do, not which command they run.
 

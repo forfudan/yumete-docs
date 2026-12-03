@@ -41,6 +41,12 @@
 | [`esc_collapses`](#esc_collapses) | `Esc` | — | 收成一個光標 |
 | [`shift_tab_other_indent`](#shift_tab_other_indent) | `S-Tab` | `S-Tab` | 插入另一種縮進 |
 
+## 點名纔開
+
+| 項 | helix | vim | 作用 |
+| --- | --- | --- | --- |
+| [`windows_keys`](#windows_keys) | `C-s` `C-z` `C-y` `C-v` `C-c` `C-x` `C-a` `S-left` `S-right` `S-up` `S-down` `S-home` `S-end` | `C-s` `C-z` `C-y` `C-v` `C-c` `C-x` `C-a` `S-left` `S-right` `S-up` `S-down` `S-home` `S-end` | 插入模式：Windows 的鍵 |
+
 ## 每一項改了什麽
 
 ### `case_menu` {#case_menu}
@@ -491,4 +497,10 @@ vim 鍵位下：
 | 位置 | 鍵 | 開啓此項 | 關閉此項 |
 | --- | --- | --- | --- |
 | 插入模式 | `S-Tab` | 插入另一種縮進(Tab 或空格) | 插入縮進(與文件一致) |
+
+### `windows_keys` {#windows_keys}
+
+開：插入模式下 C-s 保存，C-z、C-y 按句撤銷、重做，C-v 粘貼剪貼板，Shift 加方向鍵、Home、End 選字，打字替換選中的字，C-c 複製，C-x 剪切，C-a 全選。關：這些鍵照鍵位原樣。哪一檔都不會打開它，要點名纔開。
+
+它改變的是這些鍵的行爲，而不是它們運行哪條命令。
 
