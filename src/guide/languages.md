@@ -49,7 +49,7 @@ The name in the first column is the one you write in `[lsp.<name>]` and
 | --- | --- |
 | `gd` `gD` `gy` `gi` | go to the definition, the declaration, the type's definition, the implementation, across files: one is gone to, several open a picker. `C-o` comes back |
 | `gr` | every place the name is used: one is gone to, several open a picker showing the line around each |
-| `Space k` / `Space K` | documentation for the name under the cursor, in a float / in the sidebar |
+| `Space k` / `Space K` | documentation for the name under the cursor, in a float / in the sidebar. The code in it (the signature, examples) is coloured as on the page, by the language its block names, or by this file's language when it names none |
 | `Space s` / `Space S` | the symbols of this file / of the project, in a picker; the project one asks the server again as you type |
 | `Space d` / `Space D` | the diagnostics of this file / of the project, in a picker |
 | `Space l` / `Space L` | the diagnostics on this line, in a float / in the sidebar |
