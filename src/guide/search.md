@@ -345,6 +345,7 @@ preview on the right. You type straight away to narrow the list.
 | `A-Enter` | open, and keep the picker with its query |
 | `C-s` `C-v` | open in a split below / beside |
 | `C-t` | hide or show the preview |
+| `C-f` `C-b` | the preview, a page down / up |
 | `Esc` `C-c` | close |
 
 The file picker matches loosely: the letters you type must appear in order,
@@ -352,6 +353,27 @@ so `ch63` finds `卷三/ch63.md`. It reads pinyin too, and digits and
 characters mix: `di120` finds `第120章.md`. The matched characters are drawn
 in gold. Before you type, files you opened this session come first, then the
 rest in path order. A file that is already open is previewed from its buffer.
+
+The preview shows the head of what the highlight is on. `C-f` and `C-b` page
+it through the rest, stopping at the last rows and at the head, and moving to
+another entry starts at that entry's head again. A file under 1 MB is read
+whole the first time you page it, not before, and coloured from that one
+reading. A preview that opens at a line (a symbol, a reference) shows the
+rows around the line; a page down goes on from the last row shown and a page
+up from the first, through the whole file. The hint row names the two keys
+only where the preview has more rows than its pane, and a window too narrow
+for the pane, or a pane hidden with `C-t`, has none to page.
+
+A file over 1 MB is previewed as plain text, without colours. It is read
+only as far as the rows shown, head or page, and a line too long for any
+pane is shown as several rows.
+
+With the mouse on, the wheel over the preview scrolls the preview, and the
+wheel over the list moves the highlight, stopping at the first and the last
+entry. Elsewhere it does nothing while a picker is open.
+
+The `::` command list has no preview: there `C-f` and `C-b` are whatever
+`[keys.prompt]` makes of them.
 
 A `+` before a name means the file has changes you have not saved.
 

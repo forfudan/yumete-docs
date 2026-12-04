@@ -687,6 +687,8 @@
 | `open_entry_vsplit` | open the highlighted entry in a window split beside | `C-v` |
 | `open_entry_keep_picker` | open the highlighted entry and keep the picker open | `A-Enter` |
 | `toggle_preview` | hide or show the preview | `C-t` |
+| `page_preview_down` | page the preview down | `C-f` |
+| `page_preview_up` | page the preview up | `C-b` |
 
 ### `[keys.sidebar]`
 

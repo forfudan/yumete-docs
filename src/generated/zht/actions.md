@@ -687,6 +687,8 @@
 | `open_entry_vsplit` | 在右側分出的窗口裏打開選中的一項 | `C-v` |
 | `open_entry_keep_picker` | 打開選中的一項，選擇器留着 | `A-Enter` |
 | `toggle_preview` | 收起或放出預覽 | `C-t` |
+| `page_preview_down` | 預覽往下翻一頁 | `C-f` |
+| `page_preview_up` | 預覽往上翻一頁 | `C-b` |
 
 ### `[keys.sidebar]`
 
