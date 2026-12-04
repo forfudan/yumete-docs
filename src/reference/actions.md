@@ -15,7 +15,7 @@ the other. The `:` commands are on their own page, [Commands](commands.md).
 After the main table come the commands of the places that are not modes,
 under the name of each one's table: the prompt (`:`, `/`, `::` and a
 picker's query), the picker's list, that list while it has the keys
-(`[editor] picker_keys`), the sidebar, a box of the search panel, and a
+(`[editor] picker_browse`), the sidebar, a box of the search panel, and a
 preview window.
 
 <!--@include: ../generated/en/actions.md-->

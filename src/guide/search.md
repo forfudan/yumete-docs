@@ -316,7 +316,7 @@ one `u` undoes all of it.
 A picker opens in the middle of the screen, with a list on the left and a
 preview on the right. You type straight away to narrow the list. (To walk
 the list with letters instead and search only on `/`, see
-[Walking a picker with keys](#walking-a-picker-with-keys-picker-keys).)
+[Walking a picker with keys](#walking-a-picker-with-keys-picker-browse).)
 
 | Key | Picker |
 | --- | --- |
@@ -403,7 +403,7 @@ file. The preview shows what a folder holds. Unlike `Space f`, it shows hidden
 and ignored files at first, as helix's explorer does; `A-h` steps what is
 skipped, and the choice lasts as you move between folders.
 
-### Walking a picker with keys: `picker_keys`
+### Walking a picker with keys: `picker_browse`
 
 A picker that is typed into suits a project of a thousand files. In a folder
 of forty chapters you mostly walk to the one you want and seldom type
@@ -411,19 +411,21 @@ anything. For that there is a switch:
 
 ```toml
 [editor]
-picker_keys = true
+picker_browse = true
 ```
 
 With it on, every picker opens with the keys on its list. The letters move
 the highlight and act on the entry under it, and nothing is typed until you
-open the search box. `:set picker_keys` flips it for this run. The `::`
+open the filter box. `:set picker_browse` flips it for this run. The `::`
 command list is not a picker of this kind and is typed into as before.
 
 | Key, on the list | Action |
 | --- | --- |
 | `j` `k` | down / up (also the arrows, and `Tab` `S-Tab`) |
 | `g` `G` | the first / the last entry |
-| `/` | open the search box |
+| `/` | open the filter box, on the filter in force if there is one |
+| `c` | open the filter box empty, for a new filter |
+| `x` | clear the filter: the list is whole again |
 | `Enter` | open the entry |
 | `l` | on a folder: go into it. On a file, and on `../`: nothing |
 | `h` | the folder above, with the highlight on the folder you left |
@@ -441,17 +443,33 @@ names each only where it does something. The picker's other keys work on the lis
 `C-s` `C-v`, `A-Enter`, `A-h`, `A-p`, `A-r`, `C-t`, `C-f` `C-b`. A letter that
 is not bound does nothing.
 
-`/` opens the search box, and there typing narrows the list exactly as it
-does with the switch off. `Enter` keeps the narrowed list and gives the keys
-back to the list; the words you typed stay in sight above it. `Esc` in the
-box cancels the search, so the list is whole again, and also goes back to
-the list. Neither closes the picker: it is closed from the list, with one
-`Esc` or `q`, whether or not a filter is in force. While a code is half typed
-in the box, `Esc` or `C-c` first puts the code away; the next press goes back
-to the list.
+`/` floats a small box titled `Filter` at the foot of the list, over its
+last rows, with the caret in it; typing there narrows the list exactly as it
+does with the switch off, and the list itself does not move. The box is
+there only while you type, so its being on the screen is what says the
+letters go into it. `Enter` closes it and keeps the filter; `Esc` closes it
+and puts back the filter that was in force before you opened it (none, if
+the list was whole) with the entry that was highlighted. Opening or closing
+the box leaves the list where it was: the box covers the list's last rows,
+and if the highlight would be under it the list scrolls just enough to show
+it. Neither closes the picker: it is closed from the list,
+with one `Esc` or `q`, whether or not a filter is in force. While a code is
+half typed in the box, `Esc` or `C-c` first puts the code away; the next
+press closes the box.
+
+A filter in force is a mark on the count row, in reverse video so that it
+stands out on any theme: `filter: this · 3/12 · x clears`, where the count
+is the highlighted row and the rows the filter leaves, and the key named is
+the one that clears it as you have it bound. In a narrow picker the hint
+goes first, then the filter's words are shortened; the count stays. `x`
+clears it, `c` opens the box empty for a new one, and `/` opens it on the
+filter, the caret at its end, to go on with it. A picker whose list has
+fewer than eight rows, or whose names column is narrower than twenty cells,
+has no room for the box: it takes the typing on its top row, under the word
+`Filter:`, as with the switch off.
 
 The input method does not compose while the keys are on the list, since it
-would take `j` and `k`. In the search box it composes as usual, so a
+would take `j` and `k`. In the filter box it composes as usual, so a
 Chinese file name is typed there.
 
 `v` and `V` first ask whether the highlighted file has any history: unsaved
@@ -499,7 +517,7 @@ the highlight; any other command line runs as it would from the `:` line.
 A one-key line of your `[keys.normal]` that names a command the list has
 follows you onto it, as it does into a sidebar: with `n = "move_line_down"`
 there, `n` walks the list too. Such a line never takes `Enter`, `Esc`,
-`C-c`, `q` or `/`, so the list can always be opened from, searched and
+`C-c`, `q` or `/`, so the list can always be opened from, filtered and
 closed. `[keys] inherit = false` turns the following off.
 
 ```toml
@@ -507,7 +525,7 @@ closed. `[keys] inherit = false` turns the following off.
 n = "move_line_down"        # Colemak: n e for j k
 e = "move_line_up"
 H = ":history"              # the highlighted file's history, read as itself
-s = "filter_entries"        # a second key for the search box
+s = "filter_entries"        # a second key for the filter box
 ```
 
 With the switch off, a picker's keys run as they always did: a

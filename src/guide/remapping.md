@@ -218,7 +218,7 @@ which helix's do not. Each place has its own table:
 "A-k" = "prev_entry"
 
 [keys.picker_list]          # a picker's list while it has the keys
-n = "move_line_down"        # ([editor] picker_keys = true)
+n = "move_line_down"        # ([editor] picker_browse = true)
 H = ":history"              # the highlighted file's history
 
 [keys.sidebar]              # the file tree, buffers, outline, links, info,

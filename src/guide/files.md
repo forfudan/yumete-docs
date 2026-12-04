@@ -44,8 +44,8 @@ file open with none is closed, and the working directory itself, or a
 folder holding it, is never trashed. `:file-new <path>` makes an empty file,
 or a folder when the path ends in `/`, with the folders above it; it does
 not open the file, and an existing path is refused. In a picker with
-`picker_keys` on, `d`, `a` and `r` run these on the highlighted entry
-([Walking a picker with keys](./search.md#walking-a-picker-with-keys-picker-keys)).
+`picker_browse` on, `d`, `a` and `r` run these on the highlighted entry
+([Walking a picker with keys](./search.md#walking-a-picker-with-keys-picker-browse)).
 
 The tabs along the top are the open files and a window shows one of them, as
 in helix and vim. Closing a window closes no file: with the window split,

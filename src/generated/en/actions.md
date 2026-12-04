@@ -698,7 +698,9 @@
 | `move_line_up` | the entry above | `k` |
 | `goto_file_start` | the first entry | `g` |
 | `goto_last_line` | the last entry | `G` |
-| `filter_entries` | open the search box, where typing narrows the list | `/` |
+| `filter_entries` | open the filter box, where typing narrows the list; a filter in force is gone on with | `/` |
+| `new_filter` | open the filter box empty, for a new filter | `c` |
+| `clear_filter` | clear the filter, so the list is whole again | `x` |
 | `confirm` | open the highlighted entry | `Enter` |
 | `normal_mode` | close the picker | `Esc` `q` `C-c` |
 | `parent_folder` | go to the folder above | `h` |
