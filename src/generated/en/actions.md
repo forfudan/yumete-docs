@@ -690,6 +690,22 @@
 | `page_preview_down` | page the preview down | `C-f` |
 | `page_preview_up` | page the preview up | `C-b` |
 
+### `[keys.picker_list]`
+
+| Command | What it does | Keys |
+| --- | --- | --- |
+| `move_line_down` | the entry below | `j` |
+| `move_line_up` | the entry above | `k` |
+| `goto_file_start` | the first entry | `g` |
+| `goto_last_line` | the last entry | `G` |
+| `filter_entries` | open the search box, where typing narrows the list | `/` |
+| `confirm` | open the highlighted entry | `Enter` |
+| `normal_mode` | close the picker | `Esc` `q` `C-c` |
+| `parent_folder` | go to the folder above | `h` |
+| `enter_folder` | enter the highlighted folder; nothing on a file | `l` |
+| `entry_history_changes` | the highlighted file's history, each version's own change | `v` |
+| `entry_history_diff` | the highlighted file's history, against what is being written | `V` |
+
 ### `[keys.sidebar]`
 
 | Command | What it does | Keys |

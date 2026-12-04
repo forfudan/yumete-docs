@@ -314,7 +314,9 @@ one `u` undoes all of it.
 ## Pickers
 
 A picker opens in the middle of the screen, with a list on the left and a
-preview on the right. You type straight away to narrow the list.
+preview on the right. You type straight away to narrow the list. (To walk
+the list with letters instead and search only on `/`, see
+[Walking a picker with keys](#walking-a-picker-with-keys-picker-keys).)
 
 | Key | Picker |
 | --- | --- |
@@ -400,6 +402,86 @@ project one, the worst first on each line. `Enter` goes to the place.
 file. The preview shows what a folder holds. Unlike `Space f`, it shows hidden
 and ignored files at first, as helix's explorer does; `A-h` steps what is
 skipped, and the choice lasts as you move between folders.
+
+### Walking a picker with keys: `picker_keys`
+
+A picker that is typed into suits a project of a thousand files. In a folder
+of forty chapters you mostly walk to the one you want and seldom type
+anything. For that there is a switch:
+
+```toml
+[editor]
+picker_keys = true
+```
+
+With it on, every picker opens with the keys on its list. The letters move
+the highlight and act on the entry under it, and nothing is typed until you
+open the search box. `:set picker_keys` flips it for this run. The `::`
+command list is not a picker of this kind and is typed into as before.
+
+| Key, on the list | Action |
+| --- | --- |
+| `j` `k` | down / up (also the arrows, and `Tab` `S-Tab`) |
+| `g` `G` | the first / the last entry |
+| `/` | open the search box |
+| `Enter` | open the entry |
+| `l` | on a folder: go into it. On a file, and on `../`: nothing |
+| `h` | the folder above, with the highlight on the folder you left |
+| `J` `K` | the preview, a page down / up |
+| `v` `V` | the highlighted file's history, as `Space v` and `Space V` are this file's |
+| `Esc` `q` | close the picker |
+
+A file is opened by `Enter` alone, so walking right through folders with `l`
+never opens one by accident, and going up is `h`'s alone. `h` and `l` do
+something only in `Space e`, the picker that has folders, and the hint row
+names each only where it does something. The picker's other keys work on the list as well:
+`C-s` `C-v`, `A-Enter`, `A-h`, `A-p`, `A-r`, `C-t`, `C-f` `C-b`. A letter that
+is not bound does nothing.
+
+`/` opens the search box, and there typing narrows the list exactly as it
+does with the switch off. `Enter` keeps the narrowed list and gives the keys
+back to the list; the words you typed stay in sight above it. `Esc` in the
+box cancels the search, so the list is whole again, and also goes back to
+the list. Neither closes the picker: it is closed from the list, with one
+`Esc` or `q`, whether or not a filter is in force. While a code is half typed
+in the box, `Esc` or `C-c` first puts the code away; the next press goes back
+to the list.
+
+The input method does not compose while the keys are on the list, since it
+would take `j` and `k`. In the search box it composes as usual, so a
+Chinese file name is typed there.
+
+`v` and `V` first ask whether the highlighted file has any history: unsaved
+changes, saved versions or commits. With none they say so and change
+nothing, and the picker stays open. With some, they open the file and list
+its history, so the comparisons are against a text that is on the screen.
+The same goes for `:history`, `:history-diff` and `:history-changes` with a
+path, `:history-changes notes/ch03.md`; a path that is not a file is refused
+and no buffer is made for it.
+
+The list's keys are a table of their own, `[keys.picker_list]`. Your lines
+come before any default: first `[keys.picker_list]`, then `[keys.picker]`,
+then the lines that follow you from Normal mode. A key bound on the list to
+one of the three history commands, with no path, is handed the file under
+the highlight; any other command line runs as it would from the `:` line.
+
+A one-key line of your `[keys.normal]` that names a command the list has
+follows you onto it, as it does into a sidebar: with `n = "move_line_down"`
+there, `n` walks the list too. Such a line never takes `Enter`, `Esc`,
+`C-c`, `q` or `/`, so the list can always be opened from, searched and
+closed. `[keys] inherit = false` turns the following off.
+
+```toml
+[keys.picker_list]
+n = "move_line_down"        # Colemak: n e for j k
+e = "move_line_up"
+H = ":history"              # the highlighted file's history, read as itself
+s = "filter_entries"        # a second key for the search box
+```
+
+With the switch off, a picker's keys run as they always did: a
+`"C-y" = ":history-changes"` in `[keys.picker]` lists the history of the
+file you are in, not of the one the highlight is on.
 
 ## From the shell: `ye --grep`
 

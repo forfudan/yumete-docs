@@ -690,6 +690,22 @@
 | `page_preview_down` | 预览往下翻一页 | `C-f` |
 | `page_preview_up` | 预览往上翻一页 | `C-b` |
 
+### `[keys.picker_list]`
+
+| 命令 | 作用 | 按键 |
+| --- | --- | --- |
+| `move_line_down` | 下面一项 | `j` |
+| `move_line_up` | 上面一项 | `k` |
+| `goto_file_start` | 第一项 | `g` |
+| `goto_last_line` | 最后一项 | `G` |
+| `filter_entries` | 打开搜索框，打字筛选列表 | `/` |
+| `confirm` | 打开选中的一项 | `Enter` |
+| `normal_mode` | 关闭选择器 | `Esc` `q` `C-c` |
+| `parent_folder` | 回到上一级目录 | `h` |
+| `enter_folder` | 进入选中的目录；在文件上什么都不做 | `l` |
+| `entry_history_changes` | 选中文件的历史：每一版自己的改动 | `v` |
+| `entry_history_diff` | 选中文件的历史：与现在比 | `V` |
+
 ### `[keys.sidebar]`
 
 | 命令 | 作用 | 按键 |

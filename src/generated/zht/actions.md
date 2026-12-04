@@ -690,6 +690,22 @@
 | `page_preview_down` | 預覽往下翻一頁 | `C-f` |
 | `page_preview_up` | 預覽往上翻一頁 | `C-b` |
 
+### `[keys.picker_list]`
+
+| 命令 | 作用 | 按鍵 |
+| --- | --- | --- |
+| `move_line_down` | 下面一項 | `j` |
+| `move_line_up` | 上面一項 | `k` |
+| `goto_file_start` | 第一項 | `g` |
+| `goto_last_line` | 最後一項 | `G` |
+| `filter_entries` | 打開搜索框，打字篩選列表 | `/` |
+| `confirm` | 打開選中的一項 | `Enter` |
+| `normal_mode` | 關閉選擇器 | `Esc` `q` `C-c` |
+| `parent_folder` | 回到上一級目録 | `h` |
+| `enter_folder` | 進入選中的目録；在文件上什麽都不做 | `l` |
+| `entry_history_changes` | 選中文件的歷史：每一版自己的改動 | `v` |
+| `entry_history_diff` | 選中文件的歷史：與現在比 | `V` |
+
 ### `[keys.sidebar]`
 
 | 命令 | 作用 | 按鍵 |

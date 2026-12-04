@@ -217,6 +217,10 @@ which helix's do not. Each place has its own table:
 "A-j" = "next_entry"        # not C-j: a terminal sends it as Enter
 "A-k" = "prev_entry"
 
+[keys.picker_list]          # a picker's list while it has the keys
+n = "move_line_down"        # ([editor] picker_keys = true)
+H = ":history"              # the highlighted file's history
+
 [keys.sidebar]              # the file tree, buffers, outline, links, info,
 n = "move_line_down"        # and the search panel's moving keys
 e = "move_line_up"
@@ -317,7 +321,7 @@ and each key it changes.
 A binding that yumete cannot use is reported at startup and by
 `:check-config`, and only that line is skipped: a misspelt name, a right side
 that is not a command, a list or a table, a line of `[keys.prompt]`,
-`[keys.picker]`, `[keys.sidebar]` or `[keys.preview]` with more than one key, or a table under
+`[keys.picker]`, `[keys.picker_list]`, `[keys.sidebar]` or `[keys.preview]` with more than one key, or a table under
 `[keys]` that yumete does not read. Opening the config file in yumete marks the line in the gutter;
 `Space l` shows why. See
 [When the config is wrong](./configuration.md#when-the-config-is-wrong).

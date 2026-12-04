@@ -321,6 +321,12 @@ small version of what `Enter` opens. The list's name says which reading it is
 in: `history of a.md`, `history of a.md: against now`, `history of a.md: each
 change`.
 
+Each of the three commands takes a path, for the history of another file:
+`:history-changes notes/ch03.md` opens that file and lists its history, so
+the previews and comparisons are against a text that is on the screen. A file
+with no history to list, and a path that is not a file, are said and nothing
+is opened.
+
 | Command | Key | Preview | `Enter` on a saved copy or a commit |
 | --- | --- | --- | --- |
 | `:history` |  | the text of that version | opens it alone, read-only, in the other window, to read or yank from |

@@ -12,8 +12,10 @@ and extends the selection. `Space f` is the space bar, then `f`; `C-w` is
 Ctrl and `w`; two keys written together, such as `gh`, are pressed one after
 the other. The `:` commands are on their own page, [Commands](commands.md).
 
-After the main table come the commands of the three places that are not
-modes, under the name of each one's table: the prompt (`:`, `/`, `::` and a
-picker's query), the picker's list, and the sidebar.
+After the main table come the commands of the places that are not modes,
+under the name of each one's table: the prompt (`:`, `/`, `::` and a
+picker's query), the picker's list, that list while it has the keys
+(`[editor] picker_keys`), the sidebar, a box of the search panel, and a
+preview window.
 
 <!--@include: ../generated/en/actions.md-->

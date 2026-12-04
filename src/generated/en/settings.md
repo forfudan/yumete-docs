@@ -76,6 +76,7 @@
 | `[editor] scrolloff` | `5` | **scrolloff** — how many lines (columns, on a vertical page) to keep between the cursor and the edge (0–20) |
 | `[editor] wheel_step` | `3` | **wheel step** — how many lines one notch of the wheel moves; 1 is the terminal's own step (1–10) |
 | `[editor] mouse` | `true` | **mouse** — on: clicks, drags and the wheel go to yumete. off: the terminal keeps the mouse, and its own selection works |
+| `[editor] picker_keys` | `false` | **picker keys** — on: a picker's list takes the keys: j k move, / opens the search box, Esc or q closes. off: typing narrows the list at once |
 | `[editor] mouse_hover` | `true` | **mouse hover** — the pointer resting on the status line, a cut sidebar row, a problem sign or a scrollbar mark shows what that cell cannot fit; never over the text |
 | `[editor] mouse_hover_text` | `false` | **hover on text** — the pointer resting on a word of the text shows what Space k would show there; needs mouse and mouse hover on |
 | `[editor] mouse_hover_delay` | `500` | **hover delay** — how many milliseconds the pointer rests before the panel shows (0–5000) |
