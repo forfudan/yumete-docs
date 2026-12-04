@@ -429,6 +429,9 @@ command list is not a picker of this kind and is typed into as before.
 | `h` | the folder above, with the highlight on the folder you left |
 | `J` `K` | the preview, a page down / up |
 | `v` `V` | the highlighted file's history, as `Space v` and `Space V` are this file's |
+| `d` | move the highlighted file or folder to the trash, after asking |
+| `a` | make a file beside it, or a folder for a name ending in `/` |
+| `r` | rename it |
 | `Esc` `q` | close the picker |
 
 A file is opened by `Enter` alone, so walking right through folders with `l`
@@ -458,6 +461,34 @@ its history, so the comparisons are against a text that is on the screen.
 The same goes for `:history`, `:history-diff` and `:history-changes` with a
 path, `:history-changes notes/ch03.md`; a path that is not a file is refused
 and no buffer is made for it.
+
+`d`, `a` and `r` work where the picker's rows are files and folders on disk:
+`Space f`, `Space e`, the recent files and `Space g`. `d` asks first, in a
+panel that names the file, or the folder and how many entries are in it.
+Only `y` goes on; every other key, `Enter` and `Esc` among them, keeps the
+file. On a link the panel says it is a link: only the link goes, never what
+it points to. What goes goes to the system's trash (the Trash on macOS, the
+freedesktop trash on Linux, the Recycle Bin on Windows), never away for good;
+on a system with no trash, such as Termux, nothing is deleted. A file open
+with unsaved changes is not trashed, and a file open with none is closed
+with it.
+
+`a` opens a line with the folder the new entry goes into already written
+(the folder `Space e` stands in, or the highlighted file's), so you type
+only the name; folders on the way are made. `r` opens a line with the
+entry's name and the caret before its extension. Both lines take the input
+method, so a Chinese name can be typed. `r` never replaces anything: a name
+that is taken, by a file or by a folder, is refused; a change of case alone
+renames. A renamed file that is open keeps its buffer under the new name; a
+folder with an open file in it is not renamed. `../`, the working directory
+and the folders above it are neither trashed nor renamed.
+
+After each, the list is changed where it stands, the query and the
+highlight kept. In `Space f` and `Space e` the entry made or renamed is
+highlighted. In the recent files and `Space g`, which list files rather than
+a folder, a renamed row is renamed in place and highlighted, a trashed row
+goes, and a new file is not added. A walk of `Space f` still filling does
+not bring a trashed or renamed row back.
 
 The list's keys are a table of their own, `[keys.picker_list]`. Your lines
 come before any default: first `[keys.picker_list]`, then `[keys.picker]`,

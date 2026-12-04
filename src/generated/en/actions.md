@@ -705,6 +705,9 @@
 | `enter_folder` | enter the highlighted folder; nothing on a file | `l` |
 | `entry_history_changes` | the highlighted file's history, each version's own change | `v` |
 | `entry_history_diff` | the highlighted file's history, against what is being written | `V` |
+| `trash_entry` | move the highlighted file to the trash, asking first | `d` |
+| `new_entry` | make a file or folder beside the highlighted one | `a` |
+| `rename_entry` | rename the highlighted file | `r` |
 
 ### `[keys.sidebar]`
 

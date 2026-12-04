@@ -12,6 +12,8 @@ work, and the tools that show what you have changed.
 | `:w <path>` | write a copy to `<path>`; you keep editing this file |
 | `:write-as <path>` | save under a new name and edit that one |
 | `:file-rename <path>` (`:mv`) | rename or move this file on disk and keep editing it; `!` replaces an existing file |
+| `:file-trash [path]` | move this file, or the path given, to the trash |
+| `:file-new <path>` | make an empty file, or a folder for a path ending in `/` |
 | `:write-all` (`:wa`) | save every file that changed |
 | `:write-if-changed` (`:update`, `:up`) | save only if changed |
 | `:write-quit` (`:wq`) | save, then quit |
@@ -32,6 +34,18 @@ own name. An existing file is replaced only with `:mv!`, and never one that is
 open in another tab. Unsaved changes stay unsaved, and the recovery copy, the
 local history and the recent-files list follow the new name. Links to the file
 from other files are not changed.
+
+`:file-trash` moves this file, or the path given (read from the working
+directory, with `..` taken as the folder above: `:file-trash a/b/..` trashes
+`a`), to the system's trash. A link goes as the link; what it points to
+stays. It never deletes for good: on a system
+with no trash it refuses. A file open with unsaved changes is refused, a
+file open with none is closed, and the working directory itself, or a
+folder holding it, is never trashed. `:file-new <path>` makes an empty file,
+or a folder when the path ends in `/`, with the folders above it; it does
+not open the file, and an existing path is refused. In a picker with
+`picker_keys` on, `d`, `a` and `r` run these on the highlighted entry
+([Walking a picker with keys](./search.md#walking-a-picker-with-keys-picker-keys)).
 
 The tabs along the top are the open files and a window shows one of them, as
 in helix and vim. Closing a window closes no file: with the window split,

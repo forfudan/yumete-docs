@@ -14,6 +14,8 @@
 | `:write-all` `:wa` |  | save every file that changed |
 | `:write-as` | `<path>` | save under a new name and switch to it (`:w <path>` only writes a copy) |
 | `:file-rename` `:mv` | `<path>` | rename or move this file and go on editing it (a relative name is read from its folder) |
+| `:file-trash` | `<path>` | move this file, or the path given, to the trash; never a permanent delete |
+| `:file-new` | `<path>` | make an empty file, or a folder for a name ending in / (read from the working directory) |
 | `:write-buffer-close` `:wbc` | `<path>` | save this file, then close it |
 | `:recover` |  | ask whether to restore unsaved changes |
 | `:history` | `<path>` | this file's earlier versions: unsaved states, saved copies and commits |

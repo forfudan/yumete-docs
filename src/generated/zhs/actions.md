@@ -705,6 +705,9 @@
 | `enter_folder` | 进入选中的目录；在文件上什么都不做 | `l` |
 | `entry_history_changes` | 选中文件的历史：每一版自己的改动 | `v` |
 | `entry_history_diff` | 选中文件的历史：与现在比 | `V` |
+| `trash_entry` | 把选中的文件移进废纸篓（先问） | `d` |
+| `new_entry` | 在选中的文件旁边新建文件或文件夹 | `a` |
+| `rename_entry` | 给选中的文件改名 | `r` |
 
 ### `[keys.sidebar]`
 
