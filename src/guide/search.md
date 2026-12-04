@@ -458,8 +458,9 @@ force. While a code is half typed on the line, `Esc` or `C-c` first puts the
 code away; the next press goes back to the list. With `command_line = false`
 the filter line is the status line, as a `:` or `/` is then.
 
-A filter in force is a mark on the count row, in reverse video so that it
-stands out on any theme: `filter: this · 3/12 · x clears`, where the count
+A filter in force is said on the count row, under the rule that sets that
+row apart from the list: `filter: this · 3/12 · x clears`, with the
+filter's words in the text's ink and the rest dim, where the count
 is the highlighted row and the rows the filter leaves, and the key named is
 the one that clears it as you have it bound. In a narrow picker the hint
 goes first, then the filter's words are shortened; the count stays. `x`
