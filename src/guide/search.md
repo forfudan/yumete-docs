@@ -328,6 +328,8 @@ preview on the right. You type straight away to narrow the list.
 | `Space S` | the symbols of the project |
 | `Space d` | the diagnostics of this file |
 | `Space D` | the diagnostics of the project |
+| `Space v` | this file's earlier versions, each by what it changed (`:history-changes`) |
+| `Space V` | the same list, each version against what you have now (`:history-diff`; `:history` reads the version itself) |
 
 `:open` with no file name opens the file picker too.
 
@@ -337,6 +339,8 @@ preview on the right. You type straight away to narrow the list.
 | `Tab` `S-Tab` | down / up (also `C-n` `C-p`, `Down` `Up`) |
 | `PageDown` `PageUp` | a page at a time |
 | `A-h` | step what is skipped: hidden + ignored, hidden, ignored, nothing |
+| `A-p` | in `:history`: the next reading of the list (the version, against now, its own change) |
+| `A-r` | in `:history`: put the highlighted version back into the buffer |
 | `Enter` | open |
 | `A-Enter` | open, and keep the picker with its query |
 | `C-s` `C-v` | open in a split below / beside |

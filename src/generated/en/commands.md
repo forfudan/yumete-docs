@@ -16,7 +16,9 @@
 | `:file-rename` `:mv` | `<path>` | rename or move this file and go on editing it (a relative name is read from its folder) |
 | `:write-buffer-close` `:wbc` | `<path>` | save this file, then close it |
 | `:recover` |  | ask whether to restore unsaved changes |
-| `:history` |  | this file's earlier versions, one per save |
+| `:history` |  | this file's earlier versions: unsaved states, saved copies and commits |
+| `:history-diff` |  | this file's earlier versions, each against what is written now |
+| `:history-changes` |  | this file's earlier versions, each by what it changed |
 | `:history-label` | `<name>` | name this file's newest version |
 | `:encoding` | `utf-8｜gb18030｜big5｜shift-jis｜euc-jp｜euc-kr｜utf-16le｜utf-16be` | the encoding the file is saved in: utf-8, gb18030, big5, shift-jis, euc-jp, euc-kr, utf-16le or utf-16be |
 | `:reload` `:rl` |  | reload the file; ! discards your changes |

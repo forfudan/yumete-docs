@@ -257,6 +257,8 @@
 | `conflict_mode` | 合併衝突 | `Space m` | `Space m` |  |
 | `open_recent_mode` | 最近打開 | `Space o` | `Space o` |  |
 | `yume_mode` | 輸入法 | `Space z` | `Space z` |  |
+| `history_changes` | 歷史：改動 | `Space v` | `Space v` |  |
+| `history_diff` | 歷史：與現在比 | `Space V` | `Space V` |  |
 | `goto_next_conflict` | 下一處合併衝突 | `]m` |  |  |
 | `goto_prev_conflict` | 上一處合併衝突 | `[m` |  |  |
 | `goto_next_change` | 下一處改動(git) | `]g` | `]g` `]c` |  |
@@ -680,6 +682,7 @@
 | `last_entry` | 最後一項 |  |
 | `cycle_hidden_files` | 切換跳過的文件：隱藏/忽略 | `A-h` |
 | `restore_version` | 歷史版本裏：把選中的版本整份換回來 | `A-r` |
+| `cycle_history_mode` | 歷史版本裏：換一種讀法（原文、與現在比、這一版的改動） | `A-p` |
 | `open_entry_hsplit` | 在下方分出的窗口裏打開選中的一項 | `C-s` |
 | `open_entry_vsplit` | 在右側分出的窗口裏打開選中的一項 | `C-v` |
 | `open_entry_keep_picker` | 打開選中的一項，選擇器留着 | `A-Enter` |

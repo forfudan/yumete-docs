@@ -12,6 +12,7 @@
 | [`input_method_menu`](#input_method_menu) | `Space z` | `Space z` | input method menu |
 | [`quick_settings`](#quick_settings) | `Space ,` | `Space ,` | quick settings |
 | [`recent_files`](#recent_files) | `Space o` | `Space o` | recent files and projects |
+| [`history_keys`](#history_keys) | `Space v` `Space V` | `Space v` `Space V` | history of this file |
 | [`registers_menu`](#registers_menu) | `Space "` | `Space "` | registers menu |
 | [`dictionary`](#dictionary) | `Space n` `Space N` | `Space n` `Space N` | character info |
 | [`popup_panel_pairs`](#popup_panel_pairs) | `Space K` `Space l` `Space L` `Space x` `Space X` `Space i` `Space I` | `Space K` `Space l` `Space L` `Space x` `Space X` `Space i` `Space I` | popups and their sidebars |
@@ -227,6 +228,15 @@ On: Space o lists recent files and projects. Off: unbound.
 | open recent | `Space o g` | recent files (all projects) |  |
 | open recent | `Space o p` | recent projects |  |
 | open recent | `Space o r` | restore last session |  |
+
+### `history_keys` {#history_keys}
+
+On: Space v lists this file's earlier versions by what each changed, Space V by how each differs from now. Off: unbound.
+
+| Where | Key | With the item | Without it |
+| --- | --- | --- | --- |
+| Space | `Space v` | history: changes |  |
+| Space | `Space V` | history: vs now |  |
 
 ### `registers_menu` {#registers_menu}
 

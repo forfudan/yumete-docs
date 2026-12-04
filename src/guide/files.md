@@ -296,21 +296,66 @@ Old copies are thinned as you go: everything from today, one an hour for the
 last seven days, one a day for the last sixty days. Older ones are removed. A
 copy you have named is kept for good.
 
-`:history` lists, first, the changes you have made since the last save (or since
-opening the file), newest first, one row a minute: the time, how many characters
-it added or removed, whether it is the current state, the text on disk or
-unsaved, and the first line it changed. Below them come this file's saved
-copies, newest first, each with its time, how many characters it added or
-removed, and its name. The preview beside the list shows, word by word as in
-`:diff`, how the highlighted row differs from what you have now.
+`:history` lists this file's earlier versions in one picker, in three blocks
+with a rule between them, each newest first:
+
+| Block | A row is | It shows |
+| --- | --- | --- |
+| unsaved | a change you have made since the last save (or since opening the file), one row a minute | the time, how many characters it added or removed, whether it is the current state, the text on disk or unsaved, and the first line it changed |
+| saved | a copy a save kept | its time, how many characters it added or removed, and its name |
+| commits | a git commit that changed the file | its time, the word `commit`, the first line of its message, and its short hash |
+
+A time is written `11-16 09:30`; a row from another year shows its date with
+the year instead, `2025-11-16`. The rows are what you search: typing `commit`
+leaves the commits, typing `11-1` narrows by date, and a word finds a commit
+by its message. The rules are drawn while nothing is typed.
+
+Each block is listed wherever it exists. The unsaved rows are kept in memory
+only and are gone when yumete closes. The commits come from git, so a file in
+a repository has them even with `--private` or `history = false`, and before
+it was ever saved from yumete. Renames are not followed: the commits are those
+of the file under the name it has now.
+
+The same list is read three ways, and in each the preview beside the list is a
+small version of what `Enter` opens. The list's name says which reading it is
+in: `history of a.md`, `history of a.md: against now`, `history of a.md: each
+change`.
+
+| Command | Key | Preview | `Enter` on a saved copy or a commit |
+| --- | --- | --- | --- |
+| `:history` |  | the text of that version | opens it alone, read-only, in the other window, to read or yank from |
+| `:history-diff` | `Space V` | how it differs from what you have now, word by word | opens the [two-column view](#diff-in-two-columns) of that version beside the buffer you are writing |
+| `:history-changes` | `Space v` | what that version changed: how it differs from the version before it | opens the two-column view of the version before it beside it, both read-only |
+
+The preview is headed by the two times it compares, such as `11-16 09:30 →
+now` or `11-15 21:10 → 11-16 09:30`, and the two columns carry the same
+headings. Above a commit's preview stand its short hash, its author and its
+whole message.
+
+The version before a saved copy is the save before it. The version before a
+commit is the commit git names as its parent among those that changed this
+file, which in a history with branches is not always the row below it. The
+first version of all has nothing before it: `:history-changes` shows its text
+and says so, and `Enter` opens it alone. So does a version whose version
+before holds no text, such as the commit that brought a deleted file back.
+
+A commit that does not hold the file (the file was deleted there), or that
+holds something that is not text, stays on the list. Its preview says which,
+and there is nothing for `Enter` to open or `A-r` to put back.
 
 | Key | Action |
 | --- | --- |
-| `Enter` | on an unsaved change: go back (or forward) to it through undo, so undo and redo still reach the rest; on a saved copy: open it read-only in the other window, to read or yank from |
-| `A-r` | put that whole text back into the buffer as one edit; `u` takes it back |
+| `Enter` | on a saved copy or a commit: open it as the table above says; on an unsaved change: go back (or forward) to it through undo, so undo and redo still reach the rest |
+| `A-p` | the next reading of the same list: the version, against now, its own change. What you typed and the highlighted row stay |
+| `A-r` | put that whole text back into the buffer as one edit; `u` takes it back. The buffer is left unsaved, and a commit's text comes back with this file's own line endings |
 
-The unsaved rows are kept in memory only, so they are listed even with
-`--private` or `history = false`, and they are gone when yumete closes.
+Nothing in this list checks a commit out or touches the files on disk. The
+list opens on the version you opened or put back last for this file, whichever
+of the three commands you use.
+
+A list is of one file. Brought back with `Space '` while you are in another
+file, it still shows the first file's rows, and every row says that the list
+is of another file: nothing is opened, and nothing is put back.
 
 `:history-label <name>` names the newest copy, for example
 `:history-label sent to the editor`. With unsaved changes, the name goes to the
@@ -374,15 +419,58 @@ Insert mode, on vertical pages, or on a line that already shows a
 diagnostic. In a file git does not track, the switch says so and stays off.
 It is off by default; `:view-blame` again, or `:view-blame off`, hides it.
 
-### `:diff`, word by word
+### `:diff`, in two columns
+
+`:diff` opens the file as saved beside the buffer you are writing: what you
+have changed since you last saved. `:diff <path>` puts another file beside it,
+such as an earlier draft; a relative path counts from this file's folder.
+`:git-diff` does the same against git: `HEAD` by default, or the commit you
+name (`:git-diff HEAD~3`, `:git-diff v1.0`). Both compare the buffer, unsaved
+changes included.
+
+The window is split into two columns that scroll together. The old text is on
+the left and the buffer on the right, each under a heading that names it.
+Lines that match stand beside each other, a paragraph that was rewritten has
+its changed words marked, and where one side has lines the other lacks, the
+other shows empty rows. Two texts with little in common are shown side by
+side without marks.
+
+| Key | Action |
+| --- | --- |
+| `C-w h` `C-w l` | move to the other column; the old text can be read, searched and yanked from, and is read-only when it is a saved file or a commit |
+| `]g` `[g` | next / previous change |
+| `:diff-get` | take this change from the other column into this one |
+| `:diff-put` | give this change to the other column |
+| `:diff-fold` | fold each long unchanged run to one row; again shows them |
+| `:diff-swap` | swap the two columns |
+| `:diff` or `:git-diff` with no argument | close the view |
+
+`:diff-get` is how one paragraph comes back from an older version: open the
+version with `:history-diff` and `Enter`, go to the change, and take it. A
+column that is read-only takes nothing; `:diff-put` into one is refused.
+
+A column that shows a saved file, a commit or an earlier version is a copy
+made for the view. It has no tab, and it is shown nowhere but in the view.
+With the keys in such a column, a command about the file is run on the file
+the copy is a version of:
+
+- `:history`, `:history-diff` and `:history-changes` list that file's history,
+  and a list kept open with `A-Enter` goes on working over the view;
+- `:vsplit`, `:hsplit`, `:diff <path>`, `:git-diff <commit>` and `:git-show`
+  close the view first and then act on the file;
+- `:buffer-close` closes the view, and `:buffer-close-others` keeps the file
+  and closes the others.
+
+Closing the file a view is of closes the view with it.
+
+### `:diff-report`, word by word
 
 Most diff tools compare lines, and a Chinese paragraph is one long line:
-change one word and the whole paragraph is reported. `:diff` compares
-**words**, using the same word boundaries as `w`.
-
-`:diff` with no argument compares the buffer with the saved file: what you
-have changed since you last saved. `:diff <path>` compares with another file,
-such as an earlier draft; a relative path counts from this file's folder.
+change one word and the whole paragraph is reported. `:diff-report` compares
+**words**, using the same word boundaries as `w`, and writes the result as a
+list. `:diff-report` with no argument compares the buffer with the saved file,
+`:diff-report <path>` with another file, and `:git-diff-report` with git
+(`HEAD`, or the commit you name).
 
 The report opens as a read-only buffer, one pair of rows per change:
 
@@ -394,10 +482,6 @@ The report opens as a read-only buffer, one pair of rows per change:
 The `-` row is the old text, the `+` row the new. Removed words are drawn on
 red, added words on green. Each row carries its own line number in its own
 file. `gf` on either row goes to that place in the file you are editing.
-
-`:git-diff` is the same comparison against git: `HEAD` by default, or the
-commit you name (`:git-diff HEAD~3`, `:git-diff v1.0`). Both compare the
-buffer, unsaved changes included.
 
 ### Every file changed since a commit
 

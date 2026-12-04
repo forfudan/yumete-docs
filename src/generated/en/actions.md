@@ -257,6 +257,8 @@
 | `conflict_mode` | merge conflict | `Space m` | `Space m` |  |
 | `open_recent_mode` | open recent | `Space o` | `Space o` |  |
 | `yume_mode` | input method | `Space z` | `Space z` |  |
+| `history_changes` | history: changes | `Space v` | `Space v` |  |
+| `history_diff` | history: vs now | `Space V` | `Space V` |  |
 | `goto_next_conflict` | next merge conflict | `]m` |  |  |
 | `goto_prev_conflict` | previous merge conflict | `[m` |  |  |
 | `goto_next_change` | next change (git) | `]g` | `]g` `]c` |  |
@@ -680,6 +682,7 @@
 | `last_entry` | last entry |  |
 | `cycle_hidden_files` | cycle which files are skipped: hidden, ignored | `A-h` |
 | `restore_version` | in history: put the highlighted version back whole | `A-r` |
+| `cycle_history_mode` | in history: change the reading (the version, against now, its own change) | `A-p` |
 | `open_entry_hsplit` | open the highlighted entry in a window split below | `C-s` |
 | `open_entry_vsplit` | open the highlighted entry in a window split beside | `C-v` |
 | `open_entry_keep_picker` | open the highlighted entry and keep the picker open | `A-Enter` |

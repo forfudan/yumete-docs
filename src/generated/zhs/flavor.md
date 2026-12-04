@@ -12,6 +12,7 @@
 | [`input_method_menu`](#input_method_menu) | `Space z` | `Space z` | 输入法菜单 |
 | [`quick_settings`](#quick_settings) | `Space ,` | `Space ,` | 快速设置 |
 | [`recent_files`](#recent_files) | `Space o` | `Space o` | 最近的文件和项目 |
+| [`history_keys`](#history_keys) | `Space v` `Space V` | `Space v` `Space V` | 历史版本 |
 | [`registers_menu`](#registers_menu) | `Space "` | `Space "` | 寄存器菜单 |
 | [`dictionary`](#dictionary) | `Space n` `Space N` | `Space n` `Space N` | 字符信息 |
 | [`popup_panel_pairs`](#popup_panel_pairs) | `Space K` `Space l` `Space L` `Space x` `Space X` `Space i` `Space I` | `Space K` `Space l` `Space L` `Space x` `Space X` `Space i` `Space I` | 浮窗与侧栏 |
@@ -227,6 +228,15 @@ vim 键位下：
 | 最近打开 | `Space o g` | 最近打开的文件(所有项目) |  |
 | 最近打开 | `Space o p` | 最近打开的项目 |  |
 | 最近打开 | `Space o r` | 恢复上次会话 |  |
+
+### `history_keys` {#history_keys}
+
+开：空格 v 列出这个文件的历史版本，读每一版自己的改动；空格 V 读每一版与现在的差异。关：未绑定。
+
+| 位置 | 键 | 开启此项 | 关闭此项 |
+| --- | --- | --- | --- |
+| 空格 | `Space v` | 历史：改动 |  |
+| 空格 | `Space V` | 历史：与现在比 |  |
 
 ### `registers_menu` {#registers_menu}
 

@@ -16,7 +16,9 @@
 | `:file-rename` `:mv` | `<路径>` | 给这个文件改名或挪到别处，接着编辑（相对路径从文件所在的文件夹算起） |
 | `:write-buffer-close` `:wbc` | `<路径>` | 保存这个文件，然后关闭它 |
 | `:recover` |  | 询问是否恢复未保存的内容 |
-| `:history` |  | 这个文件的历史版本：每次保存留一份 |
+| `:history` |  | 这个文件的历史版本：未保存的状态、保存的版本、提交 |
+| `:history-diff` |  | 这个文件的历史版本：每一版与现在的差异 |
+| `:history-changes` |  | 这个文件的历史版本：每一版自己的改动 |
 | `:history-label` | `<名字>` | 给这个文件最新的历史版本起个名字 |
 | `:encoding` | `utf-8｜gb18030｜big5｜shift-jis｜euc-jp｜euc-kr｜utf-16le｜utf-16be` | 文件保存时用的编码：utf-8、gb18030、big5、shift-jis、euc-jp、euc-kr、utf-16le、utf-16be |
 | `:reload` `:rl` |  | 重新载入文件；加 ! 放弃本地改动 |

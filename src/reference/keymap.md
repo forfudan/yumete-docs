@@ -34,5 +34,11 @@ the other. A key that opens a menu, such as `g`, `m` or `Space`, shows what
 can follow, so you need not learn these tables by heart: press the first key
 and read.
 
+On macOS a terminal sends Alt only when its Option key is set to act as Meta
+(Terminal: Settings, Profiles, Keyboard, "Use Option as Meta key"; iTerm2:
+"Esc+"; Ghostty: `macos-option-as-alt`). Without it, Option and a letter type
+a symbol: `A-p` in a picker writes `π` into the query instead of doing what
+`A-p` does.
+
 The editor's own messages write the space bar as `␣`, so `␣t o` is Space,
 `t`, `o`.
