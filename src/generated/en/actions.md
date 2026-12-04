@@ -698,8 +698,8 @@
 | `move_line_up` | the entry above | `k` |
 | `goto_file_start` | the first entry | `g` |
 | `goto_last_line` | the last entry | `G` |
-| `filter_entries` | open the filter box, where typing narrows the list; a filter in force is gone on with | `/` |
-| `new_filter` | open the filter box empty, for a new filter | `c` |
+| `filter_entries` | open the filter line, where typing narrows the list; a filter in force is gone on with | `/` |
+| `new_filter` | open the filter line empty, for a new filter | `c` |
 | `clear_filter` | clear the filter, so the list is whole again | `x` |
 | `confirm` | open the highlighted entry | `Enter` |
 | `normal_mode` | close the picker | `Esc` `q` `C-c` |

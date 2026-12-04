@@ -698,8 +698,8 @@
 | `move_line_up` | 上面一項 | `k` |
 | `goto_file_start` | 第一項 | `g` |
 | `goto_last_line` | 最後一項 | `G` |
-| `filter_entries` | 打開篩選框，打字篩選列表；已有篩選時接着改 | `/` |
-| `new_filter` | 打開空的篩選框，重新篩選 | `c` |
+| `filter_entries` | 打開篩選行，打字篩選列表；已有篩選時接着改 | `/` |
+| `new_filter` | 打開空的篩選行，重新篩選 | `c` |
 | `clear_filter` | 清除篩選，列表恢復完整 | `x` |
 | `confirm` | 打開選中的一項 | `Enter` |
 | `normal_mode` | 關閉選擇器 | `Esc` `q` `C-c` |
