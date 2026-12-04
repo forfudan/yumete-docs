@@ -135,8 +135,8 @@ to recover it, and `:recover` asks again.
 
 ### The editor tells you what comes next
 
-Many keys wait for a second one. When you press one, yumete shows what can
-follow:
+Many keys wait for a second one. When you press one and pause, yumete shows
+what can follow:
 
 - `g`, `m` and `Space` open a table of their keys, each with a few words on
   what it does. Press one of them, or `Esc` to let go.
@@ -148,6 +148,17 @@ follow:
 This is the table `Space` opens:
 
 <!--@include: ../generated/en/screens/space-menu.html-->
+
+The table waits half a second before it opens, so a sequence typed from habit,
+such as `Space z`, never shows it; pause and it comes up. Once it is up, the
+next table in the same sequence opens at once. While it waits, the command line
+names the group, when the command line is shown. `key_menu_delay` sets the wait in milliseconds: `0` opens it at
+once, and `-1` never opens it.
+
+```toml
+[editor]
+key_menu_delay = 500   # 0 = at once, -1 = never
+```
 
 What you have typed so far shows at the right end of the command line (on the
 status line when `command_line = false`) and beside the cursor. `:view-hud basic` makes the one beside the cursor smaller, and

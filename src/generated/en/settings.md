@@ -86,6 +86,7 @@
 | `[editor] status_count` | `"text"` | **count on the status line** — the file's character count on the status line, and the selection's when there is one (`text` text files, `all` all files, `off` off) |
 | `[editor] inactive_status` | `"line"` | **status line of other windows** — a window without the keys: a faded status line, or a thin rule with only the file name (`line` faded line, `rule` thin rule) |
 | `[editor] hud` | `"full"` | **cursor hint** — what has been typed so far, beside the cursor. off: only at the right of the status line; basic: a pill in blank space, covering nothing; full: a panel under the cursor, covering the text. :view-hud changes it for this session (`off` off, `basic` basic, `full` full) |
+| `[editor] key_menu_delay` | `500` | **key menu delay** — how many milliseconds a group key such as Space, g or z waits before the menu of what comes next is drawn. A quick sequence never sees it; a pause brings it up, and once up, the next level of the same sequence comes at once (0–5000; 0 = at once; -1 = never) |
 | `[editor] char_info` | `true` | **character info** — show the code point of the character under the cursor at the right of the status line |
 | `[editor] signature` | `true` | **name in the corner** — a quiet yumete at the right end of the command line while it is empty |
 | `[editor] sidebar_buttons` | `true` | **sidebar buttons** — a block at each end of the tab line; a click opens or closes that side's sidebar |
