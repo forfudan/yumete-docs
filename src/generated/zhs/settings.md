@@ -114,7 +114,7 @@
 | `[ime] charset_sort` | `"common"` | **字集排序** — 哪个字集的字在候选中靠前，对整句方案无效 (`original` 原始顺序, `common` 常用字优先, `tonggui` 简化字优先, `harmonic` 传统字优先) |
 | `[ime] single_char` | `"both"` | **单字派（逐字）** — 延迟上屏与唯一上屏时，候选中出不出词 (`both` 字词同出, `primary` 主单副词, `strict` 严格单字) |
 | `[ime] sentence_single_char` | `"strict"` | **单字派（整句）** — 整句上屏时，候选中出不出词 (`both` 字词同出, `primary` 主单副词, `strict` 严格单字) |
-| `[ime] start` | `false` | **启动时加载码表** — 默认关闭：分词模型照常加载，码表在第一次输入中文时加载 |
+| `[ime] start` | `false` | **启动时打开输入法** — 默认关闭：要打中文时用 :yume 或 空格 z z 打开。开：启动就是中文，适合主要写中文的人。 |
 | `[ime] learn` | `false` | **记住在 yumete 里学到的** — 默认关闭：只读宇梦 App 的词库、调频、固顶，学到的不写盘。打开后另存一份在 yumete 自己的文件夹，不碰 App 的文件；:yume-words 查看和删除 |
 | `[ime] system` | `"auto"` | **Normal 模式下让开系统宇梦输入法** — Normal 模式下请系统宇梦输入法让开，以免按键被它拦截 (`auto` 自动, `keep` 不处理) |
 | `[ime] others` | `"off"` | **Normal 模式下让开其他输入法** — Normal 模式下把鼠须管、搜狗等切到英文；macOS 上切回时约三次失败一次 (`off` 不动, `aside` 切到英文, `aside-and-back` 切到英文再切回) |

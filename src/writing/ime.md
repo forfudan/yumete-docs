@@ -130,6 +130,8 @@ There are two separate questions, and each has its own switch.
 - `:yume off` turns it off and hands the keyboard back to the system.
 - `:yume` (or `:y`) and `Space z z` flip between the two: off becomes Chinese,
   and Chinese or English becomes off.
+- If you mostly write Chinese, `[ime] start = true` starts yumete with the
+  input method on, in Chinese, so the first `i` types 漢字.
 
 **Chinese or English, while it is on?** This is a tap of Shift on its own.
 
