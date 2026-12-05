@@ -73,7 +73,8 @@ leaves the signature alone. A function with several overloads shows one, with
 `2/10` on the float's border.
 
 While a float with more than it shows is open, `PageUp`, `PageDown`, `C-u` and `C-d`
-scroll it instead of the page. A float that shows all of it leaves them to the page.
+scroll it instead of the page, and the command line says so; the float's border
+keeps only its count. A float that shows all of it leaves them to the page.
 
 Diagnostics wait until you leave Insert mode, since a half-typed line is always broken.
 In code files they show in a two-cell column in the gutter: a solid red cell for an

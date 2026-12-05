@@ -286,6 +286,9 @@ typing. When an answer is too long to read at a glance, `C-w w` walks into the
 sidebar, and `j` `k` `J` `K` `g` `G` scroll it. In the change view, `u` puts
 back what the block was before and `y` copies the old text. In the character
 info, `y` copies the whole answer as text, both in the popup and in the sidebar.
+Documentation, diagnostics, a change or a wiki entry too long for the sidebar
+also scrolls from the text with `PageUp`, `PageDown`, `C-u` and `C-d`, as a
+float does, and the command line names those keys while they scroll it.
 
 A character info answer is about the character you asked about. Move the cursor
 off it and the answer goes away.
