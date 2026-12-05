@@ -42,6 +42,10 @@ key.
 
 ## Running a shell command
 
+`!` in Normal mode opens the command line at `:!`, under either keymap: type the
+command and `Enter` hands it the terminal. It is the flavour's `shell_on_bang`; with it
+off, helix's `!` inserts the command's output before the selection, as in helix.
+
 | Command | What happens |
 | --- | --- |
 | `:run-shell-in-buffer <command>` (`:sh`) | runs it and opens the output in a buffer you can search and copy from |

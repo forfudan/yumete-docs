@@ -178,10 +178,11 @@
 | `later` | redo (same as U) | `A-U` | `A-U` |  |
 | `goto_column` | go to column N of the line (count) |  | `\|` |  |
 | `shell_pipe` | pipe the selection through a command, replacing it | `\|` |  |  |
-| `shell_insert_output` | insert a command's output before the selection | `!` |  |  |
+| `shell_insert_output` | insert a command's output before the selection |  |  |  |
 | `shell_append_output` | append a command's output after the selection | `A-!` | `A-!` |  |
 | `shell_pipe_to` | pipe the selection to a command, keeping the text | `A-\|` | `A-\|` |  |
 | `shell_keep_pipe` | keep the selections a shell command succeeds on | `$` |  |  |
+| `shell_command_line` | open the command line at :! to hand the terminal to a command | `!` | `!` |  |
 | `command_mode` | command line | `:` |  |  |
 | `vim_command_mode` | command line, over the Visual area when opened from Visual mode (vim's :) |  | `:` `C-w :` |  |
 | `match_mode` | match group: brackets, quotes, objects | `m` |  |  |
@@ -516,7 +517,7 @@
 | `paste_table_as_csv` | paste the clipboard as a csv table | `Space t x C` | `Space t x C` |  |
 | `convert_table_to_tsv` | convert the table to tsv | `Space t x t` | `Space t x t` |  |
 | `paste_table_as_tsv` | paste the clipboard as a tsv table | `Space t x T` | `Space t x T` |  |
-| `no_op` | do nothing (binding it unbinds the key) |  | `!` `C-c` |  |
+| `no_op` | do nothing (binding it unbinds the key) |  | `C-c` |  |
 | `extend_char_left` | extend the selection one character left | `h` `Left` | `h` `Left` |  |
 | `extend_char_right` | extend the selection one character right | `l` `Right` | `l` `Right` |  |
 | `extend_visual_line_up` | extend one line up, on screen | `k` `Up` |  |  |

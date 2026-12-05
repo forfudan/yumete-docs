@@ -28,6 +28,7 @@
 | [`bare_g_last_line`](#bare_g_last_line) | `G` | — | to the last line |
 | [`move_lines`](#move_lines) | `A-j` `A-k` | `A-j` `A-k` | move lines up and down |
 | [`line_start_keys`](#line_start_keys) | `0` `^` | — | line start, first character |
+| [`shell_on_bang`](#shell_on_bang) | `!` | `!` | ! runs a shell command |
 | [`d_to_line_end`](#d_to_line_end) | `D` `A-D` | — | delete to the line's end |
 | [`helix_fold_keys`](#helix_fold_keys) | `za` `zR` `zM` `zf` | — | fold keys under helix |
 | [`vim_comment_keys`](#vim_comment_keys) | — | `gc` | vim's gc comments |
@@ -393,6 +394,22 @@ On: 0 and ^ go to the line's start and its first character, as in vim; the line'
 | --- | --- | --- | --- |
 | Normal mode | `0` | start of line |  |
 | Normal mode | `^` | first non-blank character |  |
+
+### `shell_on_bang` {#shell_on_bang}
+
+On: ! opens the command line at :!; type a command and Enter hands it the terminal until it ends. Off: under helix ! inserts a command's output before the selection; under vim it is unbound.
+
+Under helix:
+
+| Where | Key | With the item | Without it |
+| --- | --- | --- | --- |
+| Normal mode | `!` | open the command line at :! to hand the terminal to a command | insert a command's output before the selection |
+
+Under vim:
+
+| Where | Key | With the item | Without it |
+| --- | --- | --- | --- |
+| Normal mode | `!` | open the command line at :! to hand the terminal to a command |  |
 
 ### `d_to_line_end` {#d_to_line_end}
 

@@ -28,6 +28,7 @@
 | [`bare_g_last_line`](#bare_g_last_line) | `G` | — | 到末行 |
 | [`move_lines`](#move_lines) | `A-j` `A-k` | `A-j` `A-k` | 上下移动行 |
 | [`line_start_keys`](#line_start_keys) | `0` `^` | — | 行首、首字 |
+| [`shell_on_bang`](#shell_on_bang) | `!` | `!` | ! 运行外部命令 |
 | [`d_to_line_end`](#d_to_line_end) | `D` `A-D` | — | 删到行尾 |
 | [`helix_fold_keys`](#helix_fold_keys) | `za` `zR` `zM` `zf` | — | helix 下的折叠键 |
 | [`vim_comment_keys`](#vim_comment_keys) | — | `gc` | vim 的 gc 注释 |
@@ -393,6 +394,22 @@ vim 键位下：
 | --- | --- | --- | --- |
 | 普通模式 | `0` | 行首 |  |
 | 普通模式 | `^` | 第一个非空白字符 |  |
+
+### `shell_on_bang` {#shell_on_bang}
+
+开：! 打开写好 :! 的命令行，输入命令按回车，终端交给它，跑完回来。关：helix 下 ! 把命令输出插在选区前，vim 下未绑定。
+
+helix 键位下：
+
+| 位置 | 键 | 开启此项 | 关闭此项 |
+| --- | --- | --- | --- |
+| 普通模式 | `!` | 打开写好 :! 的命令行，输入外部命令，把终端交给它 | 把外部命令的输出插在选区前 |
+
+vim 键位下：
+
+| 位置 | 键 | 开启此项 | 关闭此项 |
+| --- | --- | --- | --- |
+| 普通模式 | `!` | 打开写好 :! 的命令行，输入外部命令，把终端交给它 |  |
 
 ### `d_to_line_end` {#d_to_line_end}
 

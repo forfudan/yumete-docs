@@ -178,10 +178,11 @@
 | `later` | 重做(同 U) | `A-U` | `A-U` |  |
 | `goto_column` | 到本行第 N 列(用計數) |  | `\|` |  |
 | `shell_pipe` | 用外部命令處理選區並替換 | `\|` |  |  |
-| `shell_insert_output` | 把外部命令的輸出插在選區前 | `!` |  |  |
+| `shell_insert_output` | 把外部命令的輸出插在選區前 |  |  |  |
 | `shell_append_output` | 把外部命令的輸出接在選區後 | `A-!` | `A-!` |  |
 | `shell_pipe_to` | 把選區傳給外部命令，不改文本 | `A-\|` | `A-\|` |  |
 | `shell_keep_pipe` | 只保留終端命令執行成功的選區 | `$` |  |  |
+| `shell_command_line` | 打開寫好 :! 的命令行，輸入外部命令，把終端交給它 | `!` | `!` |  |
 | `command_mode` | 命令行 | `:` |  |  |
 | `vim_command_mode` | 命令行，從可視模式打開時作用於選區(vim 的 :) |  | `:` `C-w :` |  |
 | `match_mode` | 配對組：括號、引號、對象 | `m` |  |  |
@@ -516,7 +517,7 @@
 | `paste_table_as_csv` | 從剪貼板粘貼爲 csv 表格 | `Space t x C` | `Space t x C` |  |
 | `convert_table_to_tsv` | 表格轉成 tsv | `Space t x t` | `Space t x t` |  |
 | `paste_table_as_tsv` | 從剪貼板粘貼爲 tsv 表格 | `Space t x T` | `Space t x T` |  |
-| `no_op` | 什麽都不做(綁定它即解綁該鍵) |  | `!` `C-c` |  |
+| `no_op` | 什麽都不做(綁定它即解綁該鍵) |  | `C-c` |  |
 | `extend_char_left` | 選區向左擴一個字 | `h` `Left` | `h` `Left` |  |
 | `extend_char_right` | 選區向右擴一個字 | `l` `Right` | `l` `Right` |  |
 | `extend_visual_line_up` | 選區擴到上一行(屏幕上的) | `k` `Up` |  |  |
