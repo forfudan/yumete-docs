@@ -168,6 +168,9 @@
 | `Home` | 行首 | `goto_line_start` |
 | `End` | 到行尾(最後一個字後面) | `goto_line_end_newline` |
 | `Tab` `S-Tab` | 插入縮進(與文件一致) | `insert_tab` |
+| `A-n` | 簽名提示：下一個重載 | `signature_next` |
+| `A-p` | 簽名提示：上一個重載 | `signature_prev` |
+| `C-s` | 簽名提示：此處問一次；已浮出時換下一個重載 | `signature_help` |
 
 ## 空格 (`Space`)
 

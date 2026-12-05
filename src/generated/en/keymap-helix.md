@@ -168,6 +168,9 @@
 | `Home` | start of line | `goto_line_start` |
 | `End` | to the end of the line, after its last character | `goto_line_end_newline` |
 | `Tab` `S-Tab` | insert an indent, the kind the file uses | `insert_tab` |
+| `A-n` | signature help: the next overload | `signature_next` |
+| `A-p` | signature help: the overload before | `signature_prev` |
+| `C-s` | signature help: ask for it here, or the next overload while it is up | `signature_help` |
 
 ## Space (`Space`)
 

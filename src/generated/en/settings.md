@@ -131,6 +131,7 @@
 | --- | --- | --- |
 | `[editor] word_completion` | `7` | **word completion** — after this many Latin letters, list words that appear in the open files; for Chinese characters, half as many (rounded up). C-n lists them at any time (0–20; 0 = off) |
 | `[editor] completion_page_size` | `6` | **completion page size** — how many items the word, code and shell completion lists show at once (1–20) |
+| `[editor] signature_help_docs` | `true` | **docs in signature help** — under the signature in Insert mode, the parameter being filled and the first paragraph of the function's docs; off, the signature alone |
 | `[editor] auto_pairs` | `"basic"` | **auto-pairs** — typing an opening bracket or quote adds its closer; typing the closer then steps over it. minimal: () [] {}; basic: also the three ASCII quotes; full: every paired symbol (`off` off, `minimal` minimal, `basic` basic, `full` full) |
 | `[editor] undo_steps` | `"insert"` | **undo steps** — insert: one u takes back a whole run of typing, as in vim and helix. sentence: a step at each sentence end (。！？, or . ! ? followed by a space or a line break) (`insert` insert, `sentence` sentence) |
 | `[editor] indent_width` | `4` | **indent width** — how many columns > adds and < takes away, and how many spaces Tab types, when the file shows no indent unit of its own (1–16) |

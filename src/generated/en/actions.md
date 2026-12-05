@@ -553,6 +553,9 @@
 | `commit_undo_checkpoint` | start a new undo step |  |  | `C-g` |
 | `insert_tab` | insert an indent, the kind the file uses |  |  | `Tab` `S-Tab` |
 | `insert_other_tab` | insert the other kind of indent, a tab or spaces |  |  | `S-Tab` |
+| `signature_help` | signature help: ask for it here, or the next overload while it is up |  |  | `C-s` |
+| `signature_next` | signature help: the next overload |  |  | `A-n` |
+| `signature_prev` | signature help: the overload before |  |  | `A-p` |
 | `vim_normal_mode` | back to Normal mode (vim: leaving Visual mode collapses the selection) |  | `Esc` |  |
 | `vim_goto_line_end` | the end of the line (vim's $: moving down keeps to line ends) |  | `$` `End` |  |
 | `vim_insert_mode` | insert before the cursor (vim's i) |  | `i` |  |

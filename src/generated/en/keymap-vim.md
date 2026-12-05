@@ -158,6 +158,9 @@
 | `C-e` | insert the character below the cursor | `insert_char_below` |
 | `C-g` | start a new undo step | `commit_undo_checkpoint` |
 | `Tab` `S-Tab` | insert an indent, the kind the file uses | `insert_tab` |
+| `A-n` | signature help: the next overload | `signature_next` |
+| `A-p` | signature help: the overload before | `signature_prev` |
+| `C-s` | signature help: ask for it here, or the next overload while it is up | `signature_help` |
 
 ## Space (`\`)
 

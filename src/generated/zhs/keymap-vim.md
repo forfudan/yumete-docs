@@ -158,6 +158,9 @@
 | `C-e` | 插入下一行同列的字 | `insert_char_below` |
 | `C-g` | 新建撤销点 | `commit_undo_checkpoint` |
 | `Tab` `S-Tab` | 插入缩进(与文件一致) | `insert_tab` |
+| `A-n` | 签名提示：下一个重载 | `signature_next` |
+| `A-p` | 签名提示：上一个重载 | `signature_prev` |
+| `C-s` | 签名提示：此处问一次；已浮出时换下一个重载 | `signature_help` |
 
 ## 空格 (`\`)
 

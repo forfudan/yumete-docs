@@ -553,6 +553,9 @@
 | `commit_undo_checkpoint` | 新建撤銷點 |  |  | `C-g` |
 | `insert_tab` | 插入縮進(與文件一致) |  |  | `Tab` `S-Tab` |
 | `insert_other_tab` | 插入另一種縮進(Tab 或空格) |  |  | `S-Tab` |
+| `signature_help` | 簽名提示：此處問一次；已浮出時換下一個重載 |  |  | `C-s` |
+| `signature_next` | 簽名提示：下一個重載 |  |  | `A-n` |
+| `signature_prev` | 簽名提示：上一個重載 |  |  | `A-p` |
 | `vim_normal_mode` | 回到普通模式(退出可視模式時選區收成光標) |  | `Esc` |  |
 | `vim_goto_line_end` | 行尾(vim 的 $：往下走也留在行尾) |  | `$` `End` |  |
 | `vim_insert_mode` | 在光標前插入(vim 的 i) |  | `i` |  |

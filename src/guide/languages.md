@@ -58,13 +58,19 @@ The name in the first column is the one you write in `[lsp.<name>]` and
 | `Space r` | rename the name everywhere: opens `:lsp-rename` with the old name typed in. Edit it and press `Enter` |
 | `Space a` | code actions for the selection: quick fixes, refactors. Pick one from the list |
 | `C-n` `C-p` or `C-x` (Insert) | open the completion list by hand: `C-n` writes the first item in and `C-p` the last, as in vim; `C-x` only opens it |
+| `C-s` (Insert) | ask for the signature by hand, as in Neovim; while it is up, the next overload. With the flavour's Windows keys on, `C-s` saves instead |
+| `Alt-n` / `Alt-p` (Insert) | the next / previous overload of the signature, round from the last to the first, as in helix |
 | `:diagnostics-all` | every diagnostic from every file, as a `path:line:` listing; `gf` on a line goes there |
 
 In Insert mode, completion opens by itself as you type a word or after `.` and `:`.
 `Tab`, `C-n` or `Down` write the next item into the text, `Shift-Tab`, `C-p` or `Up` the one before; typing on keeps it, `Enter` keeps it and starts a new line as it always does (helix's `Enter` accepts instead), `C-y` keeps it and closes the list without a new line, `C-c` (or `C-e`) takes it back out, and `Esc` keeps it and leaves Insert mode in one press, as in helix. The right column shows each item's kind (function, struct…), and deprecated items are crossed out.
 Each letter you type narrows the list at once without asking the server again. When
-you type `(` or `,` inside a call, the signature appears beside the cursor with the
-parameter you are filling in highlighted.
+you type `(` or `,` inside a call, the signature appears beside the cursor,
+coloured as on the page, with the parameter you are filling in on the selection's
+ground. Under it are that parameter's documentation and the first paragraph of the
+function's; `Space k` has the rest, and `[editor] signature_help_docs = false`
+leaves the signature alone. A function with several overloads shows one, with
+`2/10` on the float's border.
 
 While a float with more than it shows is open, `PageUp`, `PageDown`, `C-u` and `C-d`
 scroll it instead of the page. A float that shows all of it leaves them to the page.
