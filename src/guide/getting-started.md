@@ -17,6 +17,8 @@ all, such as the help.
 | Command | What it opens |
 | --- | --- |
 | `ye ch01.md ch02.md` | both files, one buffer each |
+| `ye ch01.md:12:5` | the file at line 12, character 5, as `ye --grep`, grep and compilers print a place; `ye ch01.md:12` at line 12. A file whose whole name is `ch01.md:12` still opens as itself |
+| `ye +12 ch01.md` | the file at line 12, as in vim; `+` alone is the last line |
 | `ye` | a blank, unnamed buffer |
 | `ye -r` | the files that were open last time in this project, each at the line you left |
 | `ye -R notes.md` | the file read-only, as `vim -R` opens it; `:readonly off` unlocks it |
