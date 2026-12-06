@@ -275,6 +275,9 @@
 | `:lsp-rename` | `<new name>` | rename the symbol under the cursor everywhere, via the language server |
 | `:lsp-restart` |  | restart the current file's language servers |
 | `:lsp-stop` |  | stop the current file's language servers until :lsp-restart |
+| `:workspace-trust` |  | trust the programs this project folder carries itself (language servers in .venv, .pixi) |
+| `:workspace-untrust` |  | forget whether this project folder's own programs may run, so it is asked again |
+| `:workspace-exclude` |  | never run this project folder's own programs, and never ask |
 | `:lsp-info` |  | list this session's language servers and how each stands |
 | `:git-show` | `<commit>` | open a committed version read-only in the other window |
 | `:git-diff` | `<commit>` | this draft beside what git has, in two columns, HEAD unless a commit is named; bare again closes |

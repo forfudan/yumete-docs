@@ -171,6 +171,24 @@ found there wins over one on `PATH`, because it matches the project's own interp
 and dependencies, and the status line says so when it is used. A `command` with a `/`
 in it is taken as a path.
 
+A copy found in the project is used only once you have trusted the folder that holds
+it (the one with `.venv` or `.pixi` in it), because a cloned folder can put any program
+there under your server's name. The first time a file would start one, yumete asks:
+
+| Key | Effect |
+| --- | --- |
+| `y` | trust the folder; its programs are used from now on |
+| `n` | not this time: the copy on `PATH` is used, or none; the next session asks again |
+| `x` | never use the folder's programs, and never ask again |
+
+`Esc` is `n`. The question says where the program is, and says so when git shows the
+file came with the repository. It is asked only when a server is about to start, so
+writing a commit message or prose never asks. The answers are kept in yumete's data
+folder, not in the project, as `workspace-trust.txt`; a folder moved elsewhere is asked
+about again. `:workspace-trust`, `:workspace-exclude` and `:workspace-untrust` (helix's
+names) say the same for the current file's project folder without waiting for the
+question, or forget what was said.
+
 A server starts when you first open a saved file of its language. If none of the
 configured programs can be found, the status line says so once. `:diagnostics-all`
 names each running server and where its program is.
