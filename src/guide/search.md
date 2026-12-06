@@ -28,6 +28,12 @@ Chinese there with the input method. `Enter` jumps to the first match after
 the cursor, and the match becomes the selection, so `c` right after a search
 changes the word you found.
 
+While the cursor stands in the match, the status line counts it, `[3/17]`,
+the other matches on the screen get a faint ground, as in the `Space /`
+panel, and the scrollbar, where there is one, marks their lines. All three
+go when the cursor leaves the match or the text changes; `n` and `N` bring
+them back.
+
 The pattern is a regular expression. `/第.+章` finds every chapter heading.
 To find a character that means something in a regex, such as `.` `*` `(` or
 `[`, escape it with `\`. As in vim, `\zs` and `\ze` mark where the match
