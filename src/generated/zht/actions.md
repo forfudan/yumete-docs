@@ -237,6 +237,7 @@
 | `file_explorer` | 瀏覽文件(項目目録) | `Space e` | `Space e` |  |
 | `file_explorer_in_current_buffer_directory` | 瀏覽文件(當前文件目録) | `Space E` | `Space E` |  |
 | `changed_file_picker` | 已改動的文件 | `Space g` | `Space g` |  |
+| `changed_since_picker` | 自某提交以來改動的文件 | `Space B` | `Space B` |  |
 | `paste_clipboard_before` | 從系統剪貼板粘貼到前面 | `Space P` | `Space P` |  |
 | `replace_selections_with_clipboard` | 用系統剪貼板替換選區 | `Space R` | `Space R` |  |
 | `lsp_or_syntax_symbol_picker` | 符號選擇器 | `Space s` | `Space s` |  |
@@ -690,6 +691,8 @@
 | `open_entry_hsplit` | 在下方分出的窗口裏打開選中的一項 | `C-s` |
 | `open_entry_vsplit` | 在右側分出的窗口裏打開選中的一項 | `C-v` |
 | `open_entry_keep_picker` | 打開選中的一項，選擇器留着 | `A-Enter` |
+| `open_entry_from_tip` | 提交選擇器裏：從分支末端算起列出改動的文件 | `A-t` |
+| `back_to_revisions` | 改動文件列表裏：回到提交選擇器 | `C-o` |
 | `toggle_preview` | 收起或放出預覽 | `C-t` |
 | `page_preview_down` | 預覽往下翻一頁 | `C-f` |
 | `page_preview_up` | 預覽往上翻一頁 | `C-b` |

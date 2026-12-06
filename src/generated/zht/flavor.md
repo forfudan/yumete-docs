@@ -16,6 +16,7 @@
 | [`registers_menu`](#registers_menu) | `Space "` | `Space "` | 寄存器菜單 |
 | [`dictionary`](#dictionary) | `Space n` `Space N` | `Space n` `Space N` | 字符信息 |
 | [`popup_panel_pairs`](#popup_panel_pairs) | `Space K` `Space l` `Space L` `Space x` `Space X` `Space i` `Space I` | `Space K` `Space l` `Space L` `Space x` `Space X` `Space i` `Space I` | 浮窗與側欄 |
+| [`changed_since`](#changed_since) | `Space B` | `Space B` | 自某提交以來改動的文件 |
 | [`explorer_here`](#explorer_here) | `Space E` | `Space E` | 從當前文件的目録瀏覽 |
 | [`space_paging`](#space_paging) | `Space Space` `Space Backspace` | `Space Space` `Space Backspace` | 翻頁 |
 | [`sidebars`](#sidebars) | `C-w e` `C-w i` `C-w E` `C-w I` | `C-w e` `C-w i` `C-w E` `C-w I` | 側欄 |
@@ -269,6 +270,14 @@ vim 鍵位下：
 | 空格 | `Space X` | 顯示改動(側欄) |  |
 | 空格 | `Space i` | 顯示行記録(浮窗) |  |
 | 空格 | `Space I` | 顯示行記録(側欄) |  |
+
+### `changed_since` {#changed_since}
+
+開：空格 B 列出自某個提交以來改動的文件，回到上次比較的那個提交。關：未綁定。
+
+| 位置 | 鍵 | 開啓此項 | 關閉此項 |
+| --- | --- | --- | --- |
+| 空格 | `Space B` | 自某提交以來改動的文件 |  |
 
 ### `explorer_here` {#explorer_here}
 

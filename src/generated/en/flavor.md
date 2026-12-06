@@ -16,6 +16,7 @@
 | [`registers_menu`](#registers_menu) | `Space "` | `Space "` | registers menu |
 | [`dictionary`](#dictionary) | `Space n` `Space N` | `Space n` `Space N` | character info |
 | [`popup_panel_pairs`](#popup_panel_pairs) | `Space K` `Space l` `Space L` `Space x` `Space X` `Space i` `Space I` | `Space K` `Space l` `Space L` `Space x` `Space X` `Space i` `Space I` | popups and their sidebars |
+| [`changed_since`](#changed_since) | `Space B` | `Space B` | files changed since a commit |
 | [`explorer_here`](#explorer_here) | `Space E` | `Space E` | browse from this file's folder |
 | [`space_paging`](#space_paging) | `Space Space` `Space Backspace` | `Space Space` `Space Backspace` | turn a page |
 | [`sidebars`](#sidebars) | `C-w e` `C-w i` `C-w E` `C-w I` | `C-w e` `C-w i` `C-w E` `C-w I` | sidebars |
@@ -269,6 +270,14 @@ On: Space K puts the hover in the sidebar; Space l, x and i show a diagnostic, a
 | Space | `Space X` | show change (sidebar) |  |
 | Space | `Space i` | row record (popup) |  |
 | Space | `Space I` | row record (sidebar) |  |
+
+### `changed_since` {#changed_since}
+
+On: Space B lists the files changed since a commit, back at the one compared last. Off: unbound.
+
+| Where | Key | With the item | Without it |
+| --- | --- | --- | --- |
+| Space | `Space B` | changed since a commit |  |
 
 ### `explorer_here` {#explorer_here}
 

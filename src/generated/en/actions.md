@@ -237,6 +237,7 @@
 | `file_explorer` | browse the project | `Space e` | `Space e` |  |
 | `file_explorer_in_current_buffer_directory` | browse this folder | `Space E` | `Space E` |  |
 | `changed_file_picker` | changed files | `Space g` | `Space g` |  |
+| `changed_since_picker` | changed since a commit | `Space B` | `Space B` |  |
 | `paste_clipboard_before` | paste clipboard before | `Space P` | `Space P` |  |
 | `replace_selections_with_clipboard` | replace with clipboard | `Space R` | `Space R` |  |
 | `lsp_or_syntax_symbol_picker` | symbol picker | `Space s` | `Space s` |  |
@@ -690,6 +691,8 @@
 | `open_entry_hsplit` | open the highlighted entry in a window split below | `C-s` |
 | `open_entry_vsplit` | open the highlighted entry in a window split beside | `C-v` |
 | `open_entry_keep_picker` | open the highlighted entry and keep the picker open | `A-Enter` |
+| `open_entry_from_tip` | in the commit picker: list the files changed since the branch's tip | `A-t` |
+| `back_to_revisions` | in a list of files changed since a commit: back to the commits | `C-o` |
 | `toggle_preview` | hide or show the preview | `C-t` |
 | `page_preview_down` | page the preview down | `C-f` |
 | `page_preview_up` | page the preview up | `C-b` |

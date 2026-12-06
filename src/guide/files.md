@@ -511,10 +511,10 @@ file. `gf` on either row goes to that place in the file you are editing.
 
 ### Every file changed since a commit
 
-`Space g` (`:git-changed`) lists the files git reports as changed, plus the
-buffers with unsaved changes. Give it a commit, such as `:git-changed v0.27.0`,
+`Space g` lists the files git reports as changed, plus the buffers with
+unsaved changes. `:git-changed` with a commit, such as `:git-changed v0.27.0`,
 `:git-changed HEAD~3` or `:git-changed main@{yesterday}` (anything git
-reads as one revision), and it lists every file changed since then, whether the
+reads as one revision), lists every file changed since then, whether the
 change is committed, not yet committed, or in a file git does not track yet:
 
 | Letter | Meaning |
@@ -528,7 +528,31 @@ change is committed, not yet committed, or in a file git does not track yet:
 Choosing a file opens it beside its version at that commit, as
 `:git-diff <commit>` does; `Space '` brings the list back where you left it,
 for the next file. A renamed file is compared with the text under its
-old name, and a deleted file opens empty beside what it used to hold.
+old name, and a deleted file opens empty beside what it used to hold. The
+list's title names the commit and when it was written.
+
+`:git-changed` alone lists this branch's commits instead, newest first, the
+whole history, so you need not remember a hash. Each row reads as a commit in
+`:history` does: the time, the message's first line and the short hash, with
+the branch and tag names on that commit in brackets, `[main, v0.27.0]`, as
+`git log --decorate` writes them. Local branches, tags and remote branches
+(`origin/main`) all follow one rule: a branch whose tip is in this branch's
+history is named on its tip; one that went its own way is named on the
+commit where it split off, as `feature (split point)`. A branch that shares
+no history with this one is not named. Type a branch or tag name whole and
+its commit comes first, before commits whose message merely holds the word.
+
+| Key | In the list of commits |
+| --- | --- |
+| `Enter` | the files changed since this commit; on a split point, since the split (`:git-changed feature...`) |
+| `A-t` | on a split point: the files changed since that branch's tip (`:git-changed feature`) |
+| `Enter` on no row | the query is the revision: `HEAD~3`, `main@{yesterday}`, `main...` |
+
+The preview shows the files `Enter` would list, each with its letter.
+In the list of files, `C-o` goes back to the commits, on the commit it counted
+from. `Space B` opens the files changed since the commit you compared last,
+on the file you opened from it last; before you have compared one, it opens
+the list of commits. None of this checks anything out or changes git.
 
 A branch keeps moving after you leave it, so `:git-changed main` also lists
 what was done on main since then. Add three dots, `:git-changed main...`

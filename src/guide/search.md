@@ -331,7 +331,8 @@ the list with letters instead and search only on `/`, see
 | `Space e` | browse folders, starting at the project |
 | `Space E` | browse folders, starting at this file's folder |
 | `Space b` | open buffers |
-| `Space g` | changed files: what git reports, and the buffers with unsaved changes (`:git-changed`; `:git-changed <commit>` lists every file changed since that commit) |
+| `Space g` | changed files: what git reports, and the buffers with unsaved changes (`:git-changed <commit>` lists every file changed since that commit) |
+| `Space B` | the files changed since the commit compared last; before one is, this branch's commits to choose from (`:git-changed`) |
 | `Space s` | the symbols of this file |
 | `Space S` | the symbols of the project |
 | `Space d` | the diagnostics of this file |
@@ -352,6 +353,8 @@ the list with letters instead and search only on `/`, see
 | `Enter` | open |
 | `A-Enter` | open, and keep the picker with its query |
 | `C-s` `C-v` | open in a split below / beside |
+| `A-t` | in `:git-changed`'s commits: on a split point, count from that branch's tip |
+| `C-o` | in a list of files changed since a commit: back to the commits |
 | `C-t` | hide or show the preview |
 | `C-f` `C-b` | the preview, a page down / up |
 | `Esc` `C-c` | close |
