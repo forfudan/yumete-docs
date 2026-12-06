@@ -108,13 +108,18 @@ mode = "auto"   # "auto" (the default), "dark" or "light"
 terminal's background, not the desktop's: a dark terminal on a light desktop gets the
 dark mode. A terminal that does not answer gets dark.
 
+It asks again each time the terminal's window comes back to the front, so switching the
+terminal or the desktop to light or dark while you are in another window is followed
+when you return. The terminal has to report focus for this; most do, and on Windows
+yumete asks only at startup.
+
 To switch for the moment, use `:theme-mode`:
 
 | Command | Effect |
 | --- | --- |
 | `:theme-mode light` | the light version of the current theme |
 | `:theme-mode dark` | the dark version |
-| `:theme-mode system` | back to what the terminal said at startup |
+| `:theme-mode system` | follow the terminal again |
 | `:theme-mode` | say which mode is in force |
 
 `:theme` only takes a theme's name, and `:theme-mode` only takes a mode. Neither writes
