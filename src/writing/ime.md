@@ -435,6 +435,7 @@ The input method works wherever you type text:
 
 - Insert mode;
 - the search line, `/`;
+- the command line, `:`, once you switch it to Chinese (see below);
 - the command search, `::`, which finds a command by what it does;
 - the pickers, such as `Space f` for files and `Space b` for buffers;
 - the `:ruby` line;
@@ -445,18 +446,46 @@ The input method works wherever you type text:
   stops on `)` or `）`, and `f"` on `"`, `“` or `”`: you need not switch to
   English to reach a bracket in code.
 
-It does **not** work on the `:` command line, including the arguments. That line
-is always English. To open a file with a Chinese name, run `:open` with no path:
-that opens the file picker, where you can type Chinese to filter the list. The
-picker also matches pinyin and simplified or traditional forms of a name. If
-you need Chinese on the command line, you can still paste it.
-
 When a prompt line opens, any code you were typing is cancelled first, because
 nothing on that line could finish it. `:` and `::` always open in English,
 because what you type there first is a command name, and hand back Insert
 mode's Chinese or English when they close. `/`, the `:ruby` line and the pickers keep
 whatever you were using, since a search term or a file name is often Chinese. A
 Shift tap on a prompt line changes that line only.
+
+### Chinese on the command line
+
+The `:` line opens in English and stays English until you switch it: tap
+Shift, press your `[editor] language_key`, or, under the vim keys, `C-^`. The
+switch holds for the whole line, wherever the cursor is, and only for that
+line. yumete never switches it for you, so `:s/[a-z]+/x/` stays English to the
+end. The marker at the right end of the line, `[ABC]` or `[中 靈明]`, says which
+one you are in. For example, `:%s/` then Shift, `de` Space for 的, `/`, `di`
+Space for 地, then Shift, `/g` and Enter replaces 的 with 地 everywhere.
+
+A few keys work differently on this line:
+
+- Punctuation stays ASCII even in Chinese, because on this line it is part
+  of the command. A code you are typing is committed first, so `de/` gives
+  `的/`. For a full-width mark, use the shortcut symbols: `;` then `,` gives
+  `，`. While you are typing a code, `;` `'` `-` `=` keep the job your scheme
+  gives them, such as picking the second candidate.
+- `:` on an empty line opens the command search, `::`, in Chinese too.
+- With a code half typed, Enter puts the code itself on the line and does
+  not run the command, as it does in Insert mode. Esc or `C-c` clears the
+  code, and a second Esc closes the line. Keys that edit the line or step
+  through its history, such as `C-u`, `C-w` and `C-p`, do nothing until the
+  code is finished or cleared.
+- If you delete everything on the line, it goes back to English, because
+  the next thing you type is usually a command name.
+
+The settings panel's `:` line does not take Chinese. If you use only your
+system's input method, with yumete's switched off, the system input method
+still stays out of the way on the `:` line, so `:w` is never caught by it.
+
+To open a file with a Chinese name you can also run `:open` with no path:
+that opens the file picker, where you can type Chinese to filter the list. The
+picker also matches pinyin and simplified or traditional forms of a name.
 
 ## The candidate panel
 
@@ -703,15 +732,17 @@ read the keys itself, and gives the keyboard back when it does not.
 
 ### When yumete stands it aside
 
-| Status line | Normal mode | Insert mode and other typing places |
+| Status line | Normal mode and the `:` line | Insert mode and other typing places |
 | --- | --- | --- |
 | `[中 靈明]` | stand aside | stand aside |
 | `[ABC]` | stand aside | stand aside |
 | nothing | stand aside | **leave it alone** |
 
 In Normal mode every letter is a command, so the system input method always
-stands aside. Where you type text, it stands aside only when yumete itself is
-typing for you.
+stands aside. The `:` line is a command too, from `:` to Enter, so it stands
+aside there as well, even when you switch the line to Chinese, and moving the
+cursor along the line never tells it anything. Where you type text, it stands
+aside only when yumete itself is typing for you.
 
 The bottom row is how you use a system input method in yumete. Run `:yume off`
 (or never load a table: with the default `[ime] start = false`, nothing is
