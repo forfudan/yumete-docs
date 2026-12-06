@@ -223,7 +223,8 @@ on their frame's right wall. `:view-scrollbar off` (or `[editor] scrollbar =
 false`) gives the column back to the text. Vertical pages have none.
 
 The scrollbar also marks lines elsewhere in the file: a thin `▐` at the right of
-a cell, drawn over the thumb without hiding it. A line's mark goes where its rows
+a cell, drawn over the thumb without hiding it. On the thumb a mark is drawn
+softer, half in the thumb's tint, so the thumb still reads as one band. A line's mark goes where its rows
 fall, measured the same way as the thumb, so the mark of a line on screen sits on
 the thumb. Out of the box it shows only what you have just asked for:
 
@@ -234,6 +235,11 @@ the thumb. Out of the box it shows only what you have just asked for:
 | red | a language server's error | `problems` is on |
 | amber | a language server's warning | `problems` is on |
 | green / blue | a line added / changed since `HEAD` (a cut counts as changed) | `changes` is on and `:view-diff` is on |
+
+In a [two-column comparison](/guide/files#diff-in-two-columns) `changes` marks
+its differences instead, without `:view-diff`: green for lines only the new text
+has, red for lines only the old text has, blue for lines both have but wrote
+differently.
 
 Where several fall in one cell, one is drawn: an error, then a search hit, then a
 listing's row, then a warning, then a change. Nothing is marked while the whole
