@@ -323,12 +323,12 @@ with a rule between them, each newest first:
 | --- | --- | --- |
 | unsaved | a change you have made since the last save (or since opening the file), one row a minute | the time, how many characters it added or removed, whether it is the current state, the text on disk or unsaved, and the first line it changed |
 | saved | a copy a save kept | its time, how many characters it added or removed, and its name |
-| commits | a git commit that changed the file | its time, the word `commit`, the first line of its message, and its short hash |
+| commits | a git commit that changed the file | its time, its short hash, and the first line of its message |
 
 A time is written `11-16 09:30`; a row from another year shows its date with
-the year instead, `2025-11-16`. The rows are what you search: typing `commit`
-leaves the commits, typing `11-1` narrows by date, and a word finds a commit
-by its message. The rules are drawn while nothing is typed.
+the year instead, `2025-11-16`. The rows are what you search: typing the first letters
+of a hash finds that commit, typing `11-1` narrows by date, and a word finds a
+commit by its message. The rules are drawn while nothing is typed.
 
 Each block is listed wherever it exists. The unsaved rows are kept in memory
 only and are gone when yumete closes. The commits come from git, so a file in
@@ -533,7 +533,7 @@ list's title names the commit and when it was written.
 
 `:git-changed` alone lists this branch's commits instead, newest first, the
 whole history, so you need not remember a hash. Each row reads as a commit in
-`:history` does: the time, the message's first line and the short hash, with
+`:history` does: the time, the short hash and the message's first line, with
 the branch and tag names on that commit in brackets, `[main, v0.27.0]`, as
 `git log --decorate` writes them. Local branches, tags and remote branches
 (`origin/main`) all follow one rule: a branch whose tip is in this branch's
