@@ -192,8 +192,9 @@ start, exits or never answers is written in the log with the last lines it
 printed; `:log-open` shows the log. Before opening anything, `ye --health` (or
 `ye --health rust`) says which servers are found on your PATH.
 
-A project's own `.yumete/config.toml` can set `[lsp.<name>]` too, so a repository can
-choose its servers for everyone who opens it.
+`[lsp.<name>]` is read from the global file only: a project's own
+`.yumete/config.toml` that sets it is ignored for that part, and says so at startup
+(see [What a project file cannot set](./configuration.md#what-a-project-file-cannot-set)).
 
 ## Servers for text files
 
@@ -267,4 +268,5 @@ folder and its name. `kind` says how the command runs:
 | `server` | keep it running; `:preview off` stops it |
 | `filter` | send the text on standard input and replace it with the output; `u` undoes it |
 
-As with servers, the command is not passed to a shell.
+As with servers, the command is not passed to a shell, and `[language.<name>]` is read
+from the global file only.

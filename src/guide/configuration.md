@@ -82,17 +82,21 @@ zong_length = 24     # characters to a column
 
 ### What a project file cannot set
 
-Two things are read from the global file only:
+Four things are read from the global file only:
 
 - the key tables (`[keys.normal]`, `[keys.helix.normal]`, `[keys.vim.normal]`
   and the rest), because a binding can run a command line;
-- `screenshot` under `[editor]`, because it runs through a shell.
+- `screenshot` under `[editor]`, because it runs through a shell;
+- `[lsp.*]`, because a server's program starts as soon as a file of its
+  language opens;
+- `[language.*]`, because each command is a program that runs when you press a
+  key.
 
 A project folder can come from anyone, and opening it should not run their
-commands. If a project file sets either one, yumete ignores that part and says
-so at startup. `[language.*]` and `[lsp.*]` are allowed in a project file:
-they never pass through a shell, and each placeholder such as `{file}` is handed
-to the program as a single argument.
+programs. If a project file sets any of these, yumete ignores that part and
+says so at startup. The whole section goes, `args` and `config` too: they
+decide what the program does, and a server's `config` can itself hold a command
+line.
 
 ### Screenshots: `[editor] screenshot`
 
