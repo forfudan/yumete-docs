@@ -82,6 +82,16 @@ say, without listing extensions.
 A chapter you open with `gf` from a Typst `#include` line is read as Typst
 whatever it is called.
 
+### Lists carry on
+
+In Markdown and Typst, `Enter` at the end of a list item starts the next item
+with the same indent and marker: `- `, `* `, `+ `, `1. ` (written as `2. `), a
+task's `- [ ] ` and a quote's `> `. In Typst, `+ ` comes down as `+ `, because
+Typst numbers those items itself, and a term's `/ ` comes down without the
+term. `Enter` on an item with nothing typed after its marker clears the marker
+and ends the list. A marker inside a code block, a raw block, a code body or an
+equation does not start an item.
+
 ## Markdown colouring
 
 Headings, `**bold**`, `*italic*`, `~~struck~~`, `==highlight==`, `` `code` ``,
