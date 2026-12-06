@@ -160,10 +160,9 @@ server for TSX files too needs `[lsp.tsx]` as well.
 
 ### Where yumete looks for the program
 
-For Python and Mojo, whose servers belong to the project's own environment, yumete
-looks inside the project before `PATH`. Every other language's server comes from
-`PATH`, so opening, say, a JSON file in a repository you do not trust does not run a
-program that repository contains. Starting from the file's folder and going up to the outermost git repository, it checks `.venv/bin`, `venv/bin`,
+yumete looks for a server inside the project before `PATH`, because package managers
+install tools there: a Python or Mojo server in the project's own environment, a
+TypeScript server or ESLint in `node_modules`. Starting from the file's folder and going up to the outermost git repository, it checks `.venv/bin`, `venv/bin`,
 `node_modules/.bin`, and the environments under `.pixi/envs/` and `.direnv/`. Of several
 pixi environments, the one you started yumete in (from `pixi shell`) comes first, then
 `default`, which is the one `pixi run` uses, then the rest by name. A copy
