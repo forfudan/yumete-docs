@@ -181,8 +181,9 @@ there under your server's name. The first time a file would start one, yumete as
 | `x` | never use the folder's programs, and never ask again |
 
 `Esc` is `n`. The question says where the program is, and says so when git shows the
-file came with the repository. It is asked only when a server is about to start, so
-writing a commit message or prose never asks. The answers are kept in yumete's data
+file came with the repository. It is asked only when a server is about to start, or a
+[`:format` or `:run` command](#formatting-and-other-commands) is about to run a program the project
+carries, so writing a commit message or prose never asks. The answers are kept in yumete's data
 folder, not in the project, as `workspace-trust.txt`; a folder moved elsewhere is asked
 about again. `:workspace-trust`, `:workspace-exclude` and `:workspace-untrust` (helix's
 names) say the same for the current file's project folder without waiting for the
@@ -286,4 +287,19 @@ folder and its name. `kind` says how the command runs:
 | `filter` | send the text on standard input and replace it with the output; `u` undoes it |
 
 As with servers, the command is not passed to a shell, and `[language.<name>]` is read
-from the global file only.
+from the global file only. Its program is looked for [as a server's is](#where-yumete-looks-for-the-program):
+in the project first, a copy the project carries only once you have trusted its
+folder, and a pixi one in its environment. A `:format` that would run an untrusted
+folder's copy asks the question instead and leaves the text as it was; answer it and
+run `:format` again.
+
+Mojo comes with a formatter filled in, helix's:
+
+```toml
+[language.mojo]
+format = { run = "mojo format -q -", kind = "filter" }
+```
+
+so `:format` works on a `.mojo` file as soon as Mojo is installed, whether pixi put
+`mojo` in `.pixi/envs/…` or uv or pip put it in `.venv/bin`. Writing a verb replaces
+that verb only, and `run = ""` takes it away.
