@@ -62,6 +62,12 @@ either way.
 In a sidebar there is no file to write: `:x` and `ZZ` close the sidebar and
 `:wq` refuses.
 
+A file you cannot write opens read-only, with `[read-only]` on the status
+line, so you find out before you type rather than at `:w`: one nobody may
+write (`chmod 444`), and one you may not, such as another user's file.
+`:readonly off` unlocks it for typing; the save is still refused. A file that
+does not exist yet opens unlocked.
+
 `:w` always writes, even when nothing changed, and that moves the file's
 modification time. Build tools and sync programs read that time, so an idle
 `:wq` over a dozen files you only looked at can make them all look rewritten.
