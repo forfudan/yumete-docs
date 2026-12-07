@@ -158,6 +158,28 @@ because `golangci-lint-langserver` needs settings yumete cannot pass to it. A la
 its list. `tsx` is its own name, separate from `typescript`, so changing the TypeScript
 server for TSX files too needs `[lsp.tsx]` as well.
 
+### A server for every language
+
+A spelling or grammar checker such as `harper-ls` or `typos-lsp` reads the comments
+of any language and plain prose. Write it once under `[lsp."*"]` (the quotes are
+TOML's) and it starts beside each language's own servers:
+
+```toml
+[lsp."*"]
+command = "harper-ls"
+args = ["--stdio"]
+except = ["toml", "text"]
+```
+
+`except` lists the languages it stays out of, and `text` is a file with no language,
+such as `notes.txt`. A language's own `command = ""` turns off only that language's
+servers, so `except` is how you keep the checker out of a language while keeping its
+own server. `[lsp."*"]` can be an array of tables like any other entry, each with its own
+`except`. It comes after each language's own servers, so questions sent only to the
+first server (documentation, definitions) still go to the language's own. A program
+already in a language's list starts once. Nothing is filled in: a checker you have
+installed for another editor is not started until you write this.
+
 ### Where yumete looks for the program
 
 yumete looks for a server inside the project before `PATH`, because package managers
