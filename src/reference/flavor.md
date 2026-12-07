@@ -11,7 +11,8 @@ item of the Yumete flavour, laid on top. Its level sets which items are on:
 - `full`: also the items that make a familiar key do something else. `d`
   and `c` delete without filling the register, and `A-d` and `A-c` become
   the keys that cut (helix keymap only; under vim, `"_d` does the same).
-  `Esc` also collapses the selections to one cursor.
+  `Esc` also collapses the selections to one cursor, and Insert mode takes
+  [the keys of a Windows editor](#the-windows-keys-in-insert-mode).
 
 ```toml
 [keys]
@@ -32,7 +33,8 @@ item back to what the level gives removes its line, and `r` does the same.
 
 ## The Windows keys in Insert mode
 
-One item is on at no level, only by name:
+A `full` item: `flavor = "full"` turns it on, and at a lower level a line
+of its own does:
 
 ```toml
 [keys.flavor_items]

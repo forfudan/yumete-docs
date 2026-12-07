@@ -43,11 +43,6 @@
 | [`delete_keeps_register`](#delete_keeps_register) | `d` `c` `A-d` `A-c` | — | 删除不进寄存器 |
 | [`esc_collapses`](#esc_collapses) | `Esc` | — | 收成一个光标 |
 | [`shift_tab_other_indent`](#shift_tab_other_indent) | `S-Tab` | `S-Tab` | 插入另一种缩进 |
-
-## 点名才开
-
-| 项 | helix | vim | 作用 |
-| --- | --- | --- | --- |
 | [`windows_keys`](#windows_keys) | `C-s` `C-z` `C-y` `C-v` `C-c` `C-x` `C-a` `S-left` `S-right` `S-up` `S-down` `S-home` `S-end` | `C-s` `C-z` `C-y` `C-v` `C-c` `C-x` `C-a` `S-left` `S-right` `S-up` `S-down` `S-home` `S-end` | 插入模式：Windows 的键 |
 
 ## 每一项改了什么
@@ -536,7 +531,7 @@ vim 键位下：
 
 ### `windows_keys` {#windows_keys}
 
-开：插入模式下 C-s 保存，C-z、C-y 按句撤销、重做，C-v 粘贴剪贴板，Shift 加方向键、Home、End 选字，打字替换选中的字，C-c 复制，C-x 剪切，C-a 全选。关：这些键照键位原样。哪一档都不会打开它，要点名才开。
+开：插入模式下 C-s 保存，C-z、C-y 按句撤销、重做，C-v 粘贴剪贴板，Shift 加方向键、Home、End 选字，打字替换选中的字，C-c 复制，C-x 剪切，C-a 全选。关：这些键照键位原样。
 
 它改变的是这些键的行为，而不是它们运行哪条命令。
 
