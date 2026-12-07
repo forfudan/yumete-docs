@@ -93,8 +93,8 @@ Chinese. The language model behind word motions (`w`, `b`, `e`) is loaded
 either way; it does not depend on the scheme.
 
 The table loads the first time you turn the input method on. The status line
-says "loading the 碼表…" for that moment. If you type Chinese every day, load it
-at start-up instead:
+says "loading the 碼表…" for that moment. If you type Chinese every day, start
+with the input method on instead, in Chinese, the table loaded:
 
 ```toml
 [ime]
@@ -842,7 +842,7 @@ input method group, and all of them in the config file; `[ime] lanes` and
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `[ime] scheme` | `"pinyin"` | The scheme to load: `lingming`, `xingchen`, `qingyun`, `riyue`, `pinyin`, or a `custom.…` tag. |
-| `[ime] start` | `false` | Load the code table at start-up. |
+| `[ime] start` | `false` | Start with the input method on, in Chinese. |
 | `[ime] commit` | `"default"` | Commit method: `default`, `delayed`, `unique` (or `auto`), `fluency`. `default` means the scheme decides. |
 | `[ime] charset` | `"all"` | Character filter: `all`, `common`, `tonggui` (simplified), `harmonic` (traditional). |
 | `[ime] charset_sort` | `"common"` | Character sort: `original`, `common`, `tonggui`, `harmonic`. |

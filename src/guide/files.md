@@ -459,7 +459,8 @@ the left and the buffer on the right, each under a heading that names it.
 Lines that match stand beside each other, a paragraph that was rewritten has
 its changed words marked, and where one side has lines the other lacks, the
 other shows empty rows. Two texts with little in common are shown side by
-side without marks.
+side without marks. The [scrollbar](/writing/page#soft-wrap-view-wrap) marks where
+the differences fall.
 
 | Key | Action |
 | --- | --- |
@@ -529,7 +530,8 @@ Choosing a file opens it beside its version at that commit, as
 `:git-diff <commit>` does; `Space '` brings the list back where you left it,
 for the next file. A renamed file is compared with the text under its
 old name, and a deleted file opens empty beside what it used to hold. The
-list's title names the commit and when it was written.
+list's title names the commit and when it was written, and says whether it
+counts from a branch's split point or its tip.
 
 `:git-changed` alone lists this branch's commits instead, newest first, the
 whole history, so you need not remember a hash. Each row reads as a commit in
@@ -539,7 +541,8 @@ the branch and tag names on that commit in brackets, `[main, v0.27.0]`, as
 (`origin/main`) all follow one rule: a branch whose tip is in this branch's
 history is named on its tip; one that went its own way is named on the
 commit where it split off, as `feature (split point)`. A branch that shares
-no history with this one is not named. Type a branch or tag name whole and
+no history with this one is not named, and neither is the branch you are on:
+its tip is the first row. Type a branch or tag name whole and
 its commit comes first, before commits whose message merely holds the word.
 
 | Key | In the list of commits |
@@ -548,7 +551,8 @@ its commit comes first, before commits whose message merely holds the word.
 | `A-t` | on a split point: the files changed since that branch's tip (`:git-changed feature`) |
 | `Enter` on no row | the query is the revision: `HEAD~3`, `main@{yesterday}`, `main...` |
 
-The preview shows the files `Enter` would list, each with its letter.
+The preview is headed by the commit, its short hash, author and whole message,
+above the files `Enter` would list, each with its letter.
 In the list of files, `C-o` goes back to the commits, on the commit it counted
 from. `Space B` opens the files changed since the commit you compared last,
 on the file you opened from it last; before you have compared one, it opens

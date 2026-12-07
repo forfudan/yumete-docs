@@ -185,7 +185,8 @@ installed for another editor is not started until you write this.
 yumete looks for a server inside the project before `PATH`, because package managers
 install tools there: a Python or Mojo server in the project's own environment, a
 TypeScript server or ESLint in `node_modules`. Starting from the file's folder and going up to the outermost git repository, it checks `.venv/bin`, `venv/bin`,
-`node_modules/.bin`, and the environments under `.pixi/envs/` and `.direnv/`. Of several
+`node_modules/.bin`, and the environments under `.pixi/envs/` and `.direnv/`. Outside a
+repository only the file's own folder is checked. Of several
 pixi environments, the one you started yumete in (from `pixi shell`) comes first, then
 `default`, which is the one `pixi run` uses, then the rest by name. A copy
 found there wins over one on `PATH`, because it matches the project's own interpreter

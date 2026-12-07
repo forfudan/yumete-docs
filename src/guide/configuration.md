@@ -295,7 +295,7 @@ document behind the panel.
 | --- | --- |
 | `j` `k` | move down and up, through every group. `gg` and `G` go to the top and bottom |
 | `h` `l` | go to the group before or after, as the column on the left lists them; a search's groups only, while it is in force |
-| `/` | search every setting by its name, its description or its TOML key, in either Chinese script or by its full pinyin (`yulan` finds 预览); the list narrows as you type, and the cursor lands on the setting the search names (`/theme` is the theme). `Enter` keeps the search, `Esc` in the list clears it |
+| `/` | search every setting by its name, its description or its TOML key, in either Chinese script or by its full pinyin (`yulan` finds 预览); the list narrows as you type, and the cursor lands on the setting the search names (`/theme` is the theme). A row that opens a page is found by what is on the page too (`/windows` finds the flavour items row by its Windows keys item), and opening it lists only what the search holds. `Enter` keeps the search, `Esc` in the list clears it |
 | `Enter` | change the setting: a switch flips; a choice opens a list with what each value means (`j` `k`, `Enter`, `Esc`), and a theme is shown as you move through the list; a number or text is edited in its cell (`CEL.NOR`) |
 | `Space` | flip a switch or step to the next choice; on a number or text, the same as `Enter` |
 | `c` | on a number or text: empty the cell and type a new value (`CEL.INS`) |
@@ -319,7 +319,7 @@ the values or the range it takes, appears under the setting. Whatever you did
 in a cell is one `u` on the rows.
 
 The panel takes no other `:` commands. `:` opens a line that takes what you type
-up to `Enter`, with no input method, as the editor's own `:` line: `:q`, `:wq`
+up to `Enter`, with no input method: `:q`, `:wq`
 and `:x` close the panel, as habit expects, `:settings editor.scrolloff` (or
 `:set editor.scrolloff`, or a setting's name as the panel shows it) goes to
 that setting, and anything else is answered that the panel takes no commands.

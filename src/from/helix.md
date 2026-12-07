@@ -56,6 +56,7 @@ With the flavour at `basic`, these keys are yumete's:
 | `X` | the selection's lines, whole | the line above, as `x` the line below; again, one more |
 | `G` | with a count, that line; alone, nothing | alone, the last line's start |
 | `H` `L` | not bound | previous and next sentence |
+| `!` | a command's output, before the selection | the command line at `:!`, to run a shell command; `:insert-output` is helix's `!` |
 | `M` `'` | not bound | `M a` names this place, `' a` goes back to it, across files |
 | `0` `^` | not bound | the line's start, its first character |
 | `D` `A-D` | not bound | delete to the line's end; `A-D` leaves the register alone |
@@ -65,9 +66,10 @@ With the flavour at `basic`, these keys are yumete's:
 | Insert `Enter` with the completion list open | accepts the entry | keeps the entry and starts a new line; `C-y` keeps it without one |
 
 With the flavour off, `` ` `` lowercases and `` A-` `` uppercases, as in helix.
-At `full`, three more: `d` and `c` delete without filling the register and
-`A-d` `A-c` cut, `Esc` also collapses the selections to one cursor, and
-Insert `S-Tab` types the other kind of indent.
+At `full`, four more: `d` and `c` delete without filling the register and
+`A-d` `A-c` cut, `Esc` also collapses the selections to one cursor,
+Insert `S-Tab` types the other kind of indent, and Insert mode takes the
+[Windows keys](../reference/flavor.md#windows_keys).
 
 helix keys yumete does not have yet:
 
@@ -113,7 +115,7 @@ These differ:
 - Added by the flavour: `n` for what the character under the cursor is (its readings and
   how it is written), `l` for the diagnostic on this line, `x` for the change on this line, `i` for the record of
   the table row the cursor is in, `t` for [tables](../writing/tables.md), `"`
-  for registers, `m` for a merge conflict, `o` for recent files and projects,
+  for registers, `B` for the files changed since the commit compared last, `m` for a merge conflict, `o` for recent files and projects,
   and `z` for the [input method](../writing/ime.md).
 - A capital shows the same thing in the sidebar instead of a popup: `N`, `K`,
   `L`, `X`, `I`.

@@ -286,7 +286,8 @@ also takes Visual `Q` away.
 - A macro is written in its register as helix writes it: `"ap` after `qaihello<Esc>q`
   gives `ihello<esc>`, where vim gives `ihello^[`. See
   [Registers](../reference/registers.md).
-- `gt` (no tab pages) and `gs` do nothing, and `!` does nothing yet. `&` is
+- `gt` (no tab pages) and `gs` do nothing. `!` opens the command line at `:!`
+  (the flavour's `shell_on_bang` item; with the flavour off it does nothing). `&` is
   nvim's `:&&` (the last `:s` again on this line, with its flags); `g&` runs it
   over every line with the last search's pattern. `:&` and `:s` alone run it
   without its flags, `:&&` with them. Under helix's keymap `:s` alone still
