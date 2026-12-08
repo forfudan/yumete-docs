@@ -23,7 +23,7 @@ all, such as the help.
 | `ye -r` | the files that were open last time in this project, each at the line you left |
 | `ye -R notes.md` | the file read-only, as `vim -R` opens it; `:readonly off` unlocks it |
 | `git log \| ye --pager` | a command's output, read-only, in the colours it sends (man's bold and underline too), shown while it is still arriving; `q` quits. `GIT_PAGER='ye --pager'` and `MANPAGER='ye --pager'` use it as the pager |
-| `cmd \| ye` | a command's output as an unnamed buffer you can edit, as helix and Neovim open it; `:w name` saves it. `cmd \| ye -` says the same, as `vim -` does |
+| `cmd \| ye` | a command's output as an unnamed buffer you can edit, as helix and Neovim open it; `:w name` saves it. `cmd \| ye -` says the same, as `vim -` does, and `cmd \| ye +12 -` opens it at line 12 |
 | `ye --tutor` | the lesson (see [below](#tutor)) |
 
 The fastest way in is the lesson. If you have five minutes, type `:tutor` and
