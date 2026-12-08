@@ -577,6 +577,45 @@ stay in the file you are writing, so you can read the two side by side.
 Asking again replaces that copy. When git has no answer, such as for a file
 never committed, git's own message is shown.
 
+### What git may run in a repository
+
+A repository's own settings (`.git/config`) can name programs for git to run,
+and yumete asks git about a repository as soon as you open a file in it. So
+it asks in a way that runs none of them: no file-system monitor, no hook, no
+pager, no external diff or text conversion, no check of a commit's signature,
+and nothing fetched. A submodule is compared by the commit it stands on and
+never looked into, so one with uncommitted changes of its own is not listed
+as changed; one on another commit is.
+
+**Filters** are the one kind that waits for your word. A filter is a program
+git runs on a file whenever it compares the file with what is stored:
+git-crypt and `git lfs install --local` each write one into the repository's
+settings. The first time you open a file in a repository that defines a
+filter of its own, yumete asks the [question it asks about a project's own
+language server](./languages.md#where-yumete-looks-for-the-program), naming
+the command git would run:
+
+| Key | Effect |
+| --- | --- |
+| `y` | trust the folder; git runs its filters from now on |
+| `n` | not this time; the next session asks again |
+| `x` | never run them, and never ask again |
+
+Until the answer is yes, git is told to leave those filters out, and it
+compares the stored form with the file as it lies: an encrypted file or one
+kept by LFS is listed as changed by `Space g` and `:git-changed`, and
+`:view-blame` has no notes for its lines. Once the folder is trusted they
+read as git means them to. It is the same answer as for the folder's own
+programs, kept in the same place, and `:workspace-trust`,
+`:workspace-exclude` and `:workspace-untrust` say or forget it without the
+question. The folder is the one whose `.git` holds the settings, which for a
+submodule or a second work tree is the main repository's.
+
+A filter in your own git configuration (`~/.gitconfig`, where a plain
+`git lfs install` writes it) is your own program and always runs, unless the
+repository defines one of the same name. A repository that defines no filter
+is never asked about.
+
 ## Sessions: `-r` and `:resume`
 
 yumete records which files are open, separately for each project (see

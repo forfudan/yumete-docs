@@ -214,6 +214,11 @@ about again. `:workspace-trust`, `:workspace-exclude` and `:workspace-untrust` (
 names) say the same for the current file's project folder without waiting for the
 question, or forget what was said.
 
+The same answer covers the filters a repository's own settings have git run (git-crypt,
+`git lfs install --local`): they wait for it too, and a repository that defines one is
+asked about when you open a file in it. See
+[What git may run in a repository](./files.md#what-git-may-run-in-a-repository).
+
 A server starts when you first open a saved file of its language. If none of the
 configured programs can be found, the status line says so once. `:diagnostics-all`
 names each running server and where its program is.
