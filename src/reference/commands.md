@@ -45,6 +45,8 @@ key.
 `!` in Normal mode opens the command line at `:!`, under either keymap: type the
 command and `Enter` hands it the terminal. It is the flavour's `shell_on_bang`; with it
 off, helix's `!` inserts the command's output before the selection, as in helix.
+Under the vim keymap `!` in Visual mode opens the command line at `:pipe` instead,
+to put the selected lines through a command, as vim's does.
 
 | Command | What happens |
 | --- | --- |

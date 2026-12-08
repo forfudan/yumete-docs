@@ -584,6 +584,7 @@
 | `vim_select_next_match` | 选中这一处或下一处匹配(vim 的 gn) |  | `gn` |  |
 | `vim_select_prev_match` | 选中这一处或上一处匹配(vim 的 gN) |  | `gN` |  |
 | `vim_match_brackets` | 跳到匹配的括号，不在括号上则找本行下一个(vim 的 %) |  | `%` |  |
+| `vim_filter_lines` | 用外部命令处理选中的各行并替换(vim 可视模式的 !) |  | `!` |  |
 | `vim_kill_to_line_start` | 删到这次插入开始的地方(vim 的 C-u) |  |  | `C-u` |
 | `vim_insert_indent` | 这一行缩进一级，取整到缩进宽度(vim 插入模式的 C-t) |  |  | `C-t` |
 | `vim_insert_unindent` | 这一行退一级缩进，取整到缩进宽度(vim 插入模式的 C-d) |  |  | `C-d` |

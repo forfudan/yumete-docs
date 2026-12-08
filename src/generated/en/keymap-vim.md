@@ -126,6 +126,7 @@
 | `u` | the selection to lowercase, leaving Visual mode (vim's u) | `vim_switch_to_lowercase` |
 | `U` | the selection to uppercase, leaving Visual mode (vim's U) | `vim_switch_to_uppercase` |
 | `y` `Y` | yank the selection, leaving Visual mode (vim's y) | `vim_yank` |
+| `!` | pipe the selected lines through a command, replacing them (vim's ! in Visual mode) | `vim_filter_lines` |
 | `<` | unindent, the cursor keeping its column (vim) | `vim_unindent` |
 | `>` | indent, the cursor keeping its column (vim) | `vim_indent` |
 | `A-b` | extend to the start of the enclosing node | `extend_parent_node_start` |

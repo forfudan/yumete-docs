@@ -126,6 +126,7 @@
 | `u` | 选区转小写并退出可视模式(vim 的 u) | `vim_switch_to_lowercase` |
 | `U` | 选区转大写并退出可视模式(vim 的 U) | `vim_switch_to_uppercase` |
 | `y` `Y` | 复制选区并退出可视模式(vim 的 y) | `vim_yank` |
+| `!` | 用外部命令处理选中的各行并替换(vim 可视模式的 !) | `vim_filter_lines` |
 | `<` | 减少缩进，光标留在原列(vim) | `vim_unindent` |
 | `>` | 增加缩进，光标留在原列(vim) | `vim_indent` |
 | `A-b` | 选区扩到所在节点开头 | `extend_parent_node_start` |

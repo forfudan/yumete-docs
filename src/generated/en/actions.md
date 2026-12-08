@@ -584,6 +584,7 @@
 | `vim_select_next_match` | select this or the next match (vim's gn) |  | `gn` |  |
 | `vim_select_prev_match` | select this or the previous match (vim's gN) |  | `gN` |  |
 | `vim_match_brackets` | the matching bracket, or the next one on the line (vim's %) |  | `%` |  |
+| `vim_filter_lines` | pipe the selected lines through a command, replacing them (vim's ! in Visual mode) |  | `!` |  |
 | `vim_kill_to_line_start` | delete back to where this Insert began (vim's C-u) |  |  | `C-u` |
 | `vim_insert_indent` | indent this line one level, rounded to the indent width (vim's Insert C-t) |  |  | `C-t` |
 | `vim_insert_unindent` | take one level of indent off this line, rounded to the indent width (vim's Insert C-d) |  |  | `C-d` |
