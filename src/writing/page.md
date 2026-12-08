@@ -186,7 +186,7 @@ characters.
 :view-centre           centre a page written to a measure, or not
 :view-scrollbar        a column at each window's right for the scrollbar, or not
 :view-scrollbar-marks           say which kinds of mark the scrollbar shows
-:view-scrollbar-marks changes   turn one kind on or off: search, listing, changes, problems
+:view-scrollbar-marks changes   turn one kind on or off: search, listing, selections, changes, problems
 ```
 
 With wrapping off the page follows the cursor sideways. vim's `zh` `zl` (a column),
@@ -242,6 +242,7 @@ the thumb. Out of the box it shows only what you have just asked for:
 | --- | --- | --- |
 | azure | a line with a search hit | the status line counts the hits (`[3/17]`): gone once the cursor leaves the hit or the text changes |
 | gold | a line the last listing points at (`:check-…`, `:diagnostics-all`, `:grep`) | the listing is open; like `]q`, its line numbers do not follow later edits |
+| the cursor's colour | the line each selection's cursor is on | there is more than one selection: a single cursor marks nothing |
 | red | a language server's error | `problems` is on |
 | amber | a language server's warning | `problems` is on |
 | green / blue | a line added / changed since `HEAD` (a cut counts as changed) | `changes` is on and `:view-diff` is on |
@@ -251,11 +252,15 @@ its differences instead, without `:view-diff`: green for lines only the new text
 has, red for lines only the old text has, blue for lines both have but wrote
 differently.
 
-Where several fall in one cell, one is drawn: an error, then a search hit, then a
-listing's row, then a warning, then a change. Nothing is marked while the whole
-file fits. `:view-scrollbar-marks problems on`, or
-`[editor] scrollbar_marks = ["search", "listing", "problems"]`, chooses the
-kinds; `:view-scrollbar-marks` alone says which are on.
+After `%s` or `C`, the selections' marks show where in the file the next key
+will land, off the page too; the pointer resting on one says how many
+selections its cell holds. A window that does not have the keys marks none.
+
+Where several fall in one cell, one is drawn: a selection, then an error, then a
+search hit, then a listing's row, then a warning, then a change. Nothing is
+marked while the whole file fits. `:view-scrollbar-marks problems on`, or
+`[editor] scrollbar_marks = ["search", "listing", "selections", "problems"]`,
+chooses the kinds; `:view-scrollbar-marks` alone says which are on.
 
 Why the column is kept and why only these marks are on: see
 [Why it works this way](/reference/why#the-scrollbar-keeps-its-column).
@@ -350,7 +355,7 @@ To keep it, set `measure` in the config:
 measure = 50   # wrap here; 0 is the window's width
 centre_measure = true   # the measured page stands in the middle; false keeps it at the left
 scrollbar = true        # a column at each window's right for the scrollbar
-scrollbar_marks = ["search", "listing"]   # marks on the scrollbar: search, listing, changes, problems
+scrollbar_marks = ["search", "listing", "selections"]   # marks on the scrollbar: search, listing, selections, changes, problems
 tint_past = 80     # only a cue: tint whatever runs past column 80
 rulers = [80, 100] # a faint stripe down each of these columns
 ```

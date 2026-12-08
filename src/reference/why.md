@@ -26,9 +26,10 @@ the whole file exactly would cost hundreds of milliseconds on a long one.
 
 ## The scrollbar marks only what you asked for
 
-Out of the box the scrollbar marks a search's hits and the rows of the last
-listing, and nothing else. Changes and language-server problems are there but
-off ([Page and wrap](/writing/page)).
+Out of the box the scrollbar marks a search's hits, the rows of the last
+listing, and your selections while there is more than one, and nothing else.
+Changes and language-server problems are there but off
+([Page and wrap](/writing/page)).
 
 - Marks for changes flood the bar in an edited file until the thumb is "almost
   invisible" ([Cursor forum](https://forum.cursor.com/t/scrollbar-almost-invisible-in-editor-with-many-diffs/163833)).
