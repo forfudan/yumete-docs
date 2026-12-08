@@ -231,7 +231,8 @@ with `C-e` and `C-y`, the cursor stays put until scrolloff would leave it
 behind, then rides along the edge. The cursor after a row that
 fills the window stands in that column. Markdown and Typst previews draw the bar
 on their frame's right wall. `:view-scrollbar off` (or `[editor] scrollbar =
-false`) gives the column back to the text. Vertical pages have none.
+false`) gives the column back to the text. A vertical page has its bar along
+its foot row instead, with the same marks.
 
 The scrollbar also marks lines elsewhere in the file: a thin `▐` at the right of
 a cell, drawn over the thumb without hiding it. On the thumb a mark is drawn
