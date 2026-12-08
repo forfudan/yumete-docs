@@ -195,7 +195,9 @@ in it is taken as a path.
 
 A copy found in the project is used only once you have trusted the folder that holds
 it (the one with `.venv` or `.pixi` in it), because a cloned folder can put any program
-there under your server's name. The first time a file would start one, yumete asks:
+there under your server's name. A copy your `PATH` already finds, as in an activated
+environment, is yours and is used without asking. The first time a file would start
+any other, yumete asks:
 
 | Key | Effect |
 | --- | --- |
