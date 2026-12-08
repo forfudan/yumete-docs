@@ -66,7 +66,11 @@ A file you cannot write opens read-only, with `[read-only]` on the status
 line, so you find out before you type rather than at `:w`: one nobody may
 write (`chmod 444`), and one you may not, such as another user's file.
 `:readonly off` unlocks it for typing; the save is still refused. A file that
-does not exist yet opens unlocked.
+does not exist yet opens unlocked. A file you may write in a folder where you
+may not create files opens read-only too, and after `:readonly off` it is saved
+in place. `:reload` asks the disk again: a file made writable since it was
+opened (`chmod u+w`) is unlocked by it, unless you set the lock yourself with
+`:readonly`.
 
 `:w` always writes, even when nothing changed, and that moves the file's
 modification time. Build tools and sync programs read that time, so an idle
