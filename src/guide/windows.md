@@ -267,6 +267,33 @@ count (see [Folds](../reference/folds.md#in-the-outline)). In
 a Typst file, the outline also reads the files the document `#include`s, and
 `Enter` on one of their headings opens that file.
 
+## The heading path
+
+`:view-heading-path` (or `[editor] heading_path = true`) keeps the top row of
+each Markdown or Typst window for the path of the heading the cursor is under:
+the headings above the cursor's line, the outermost first, with `›` between
+them.
+
+```
+ 第二卷 霧中… › 第七章 守燈… › 第3節 潮水退去以後留在灘上的東西
+```
+
+It is always one row, so the text under it does not move as the cursor crosses
+a heading; before the first heading the row is blank. A path wider than the
+window is shortened in this order: the levels above the innermost are cut on
+their right with `…`, the longest first, to no less than eight cells; then the
+levels between the first and the innermost become a single `…`; then the first
+goes too; and last the innermost itself is cut on its right. Headings keep
+their beginning, where 「第3節」 is.
+
+The levels above the innermost are drawn quietly and the innermost in the
+colour of its heading level. A click on a heading in the row goes to it (`C-o`
+comes back), and the pointer resting on a piece that was cut shows it whole.
+Each window of a split has its own row for its own cursor, and a vertical
+window writes it across its top as it writes its status line. Previews, zen
+(`:view-zen`), a two-column comparison and windows of plain text or code have
+no such row. It is off by default; the session keeps it once you turn it on.
+
 ## The Info panel
 
 The right sidebar holds one panel, Info, which shows one kind of answer at a

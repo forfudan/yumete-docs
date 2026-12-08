@@ -187,6 +187,7 @@ characters.
 :view-scrollbar        a column at each window's right for the scrollbar, or not
 :view-scrollbar-marks           say which kinds of mark the scrollbar shows
 :view-scrollbar-marks changes   turn one kind on or off: search, listing, selections, changes, problems
+:view-heading-path     a row at each window's top for the path of the current heading, or not
 ```
 
 With wrapping off the page follows the cursor sideways. vim's `zh` `zl` (a column),
@@ -355,6 +356,7 @@ To keep it, set `measure` in the config:
 measure = 50   # wrap here; 0 is the window's width
 centre_measure = true   # the measured page stands in the middle; false keeps it at the left
 scrollbar = true        # a column at each window's right for the scrollbar
+heading_path = false    # a row at each window's top for the path of the current heading
 scrollbar_marks = ["search", "listing", "selections"]   # marks on the scrollbar: search, listing, selections, changes, problems
 tint_past = 80     # only a cue: tint whatever runs past column 80
 rulers = [80, 100] # a faint stripe down each of these columns

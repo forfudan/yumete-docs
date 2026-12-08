@@ -14,6 +14,7 @@
 | `[editor] measure` | `0` | **text width** — lines wrap here; the rest is margin (0–400; 0 = as wide as the window) |
 | `[editor] centre_measure` | `true` | **centre the text** — with a text width set, the text and its line numbers stand in the middle of the window, equal margins either side; off keeps them at the left |
 | `[editor] scrollbar` | `true` | **scrollbar** — each window and preview keeps a column at its right, a tinted run in it showing where the page is in the file; blank while the whole file fits. Off gives the column back to the text |
+| `[editor] heading_path` | `false` | **heading path** — each Markdown or Typst window keeps a row at its top naming the headings the cursor is under, the outermost first; a click on one goes to it. Previews, zen and code files have none |
 | `[editor] hard_wrap` | `0` | **hard-wrap width** — what a bare :hard-wrap fills to; it rewrites the file's line breaks, not the display (1–400; 0 = unset) |
 | `[editor] rulers` | `[]` | **rulers** — a faint stripe down each of these columns, such as 80 100 (1–400) |
 | `[editor] tint_past` | `0` | **tint past** — a guide, not a break: everything past this column is tinted (0–400; 0 = no tint) |
