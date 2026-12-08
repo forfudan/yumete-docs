@@ -768,14 +768,14 @@ yumete gives the keyboard back:
 
 - when you quit, including after a crash, and on macOS when the terminal
   window closes;
-- when `:!` hands the screen to another program;
-- when the terminal loses focus, so that typing in another window works.
+- when `:!` hands the screen to another program.
 
 If yumete is killed without a chance to say so (for example, with `kill -9`),
 宇浩 on macOS notices that the program is gone and resumes on
 its own.
 
-Losing focus depends on the terminal reporting it. Most modern terminals do.
+Switching to another window gives nothing back and needs nothing: 宇浩 stands
+aside for the terminal alone.
 
 ### Other input methods, and Linux
 
