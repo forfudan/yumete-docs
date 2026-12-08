@@ -25,6 +25,11 @@ after either, as in helix.
 | `C-w t` | turn the split this window is in: beside becomes below, below becomes beside |
 | `C-w H` `C-w J` `C-w K` `C-w L` | swap this window with the one in that direction; the keys stay in this one |
 | `C-w f` `C-w F` | open the file under the cursor, as `gf` does, in a new window below or beside |
+| `C-w +` `C-w -` | make this window a row taller / shorter; with a count, that many rows |
+| `C-w >` `C-w <` | make this window a column wider / narrower; with a count, that many columns |
+| `C-w _` `C-w \|` | make this window as tall / as wide as its neighbours allow; with a count, that many rows / columns |
+| `C-w =` | share every row and column of windows equally again |
+| `C-w m` | zoom this window over the whole text area, or bring the others back |
 
 You can keep `Ctrl` held: `C-w C-w` is the same as `C-w w`, and so on for the
 other letters. The arrow keys work in place of `h` `j` `k` `l`.
@@ -75,9 +80,9 @@ vim key preset `C-w n` (or `C-w C-n`) opens the blank window at once, below.
 | `C-w ^` | open the file before this one in a new window below |
 | `C-w :` | the command line |
 
-vim's size keys (`=` `+` `-` `<` `>` `_` `|`) are not there, since the
-windows always share the room equally; nor are its tab, preview-window and
-tag keys.
+vim's size keys (`=` `+` `-` `<` `>` `_` `|`) are in the first table, since
+they are the same under both keymaps (see [Sizes](#sizes)). Its tab,
+preview-window and tag keys are not there.
 
 The words are positions, not directions: on a vertical page, where the text
 itself runs down the columns, "beside" still means side by side and "below"
@@ -88,10 +93,11 @@ switching the layout never moves a window. A click in a window gives it the keys
 the buffer picker in it. A preview always opens on the
 right.
 
-Windows side by side, or one above another, share the room equally, as in
-vim and helix, and you may go on splitting until a window would be too
-narrow for its text. `C-w q` and `:q` close the window you are in and the
-others share its room; the file stays open, changes and all. The keys go back to the window you were in
+Windows side by side, or one above another, share the room equally until you
+size one (see [Sizes](#sizes)), as in vim and helix, and you may go on
+splitting until a window would be too narrow for its text. `C-w q` and `:q`
+close the window you are in and the others share its room; the file stays
+open, changes and all. The keys go back to the window you were in
 before this one, as in VS Code and tmux. If that window has closed too, they
 go to the window that takes the room, as in vim. In the last window `:q` works as usual (see
 [Saving and quitting](./files.md#saving-and-quitting)); a window showing a
@@ -117,8 +123,8 @@ long lines fold to each window's own width. A window showing a table keeps it
 as a table, with its own scroll and the cell you left it on (see
 [Tables](../writing/tables.md)).
 
-The session remembers the windows and the sidebars, so `ye -r` opens them as
-you left them (see "Sessions" in [Files](./files.md)).
+The session remembers the windows, their sizes and the sidebars, so `ye -r`
+opens them as you left them (see "Sessions" in [Files](./files.md)).
 
 Some commands use another window to show you something without moving you:
 
@@ -128,6 +134,63 @@ Some commands use another window to show you something without moving you:
   [Files, saving and changes](./files.md)).
 
 They use the window next to yours, opening one below if there is none.
+
+### Sizes
+
+A window's size is changed from the keyboard or with the mouse, by the cell.
+
+```
+C-w +   C-w -          a row taller, shorter          5 C-w +  five rows
+C-w >   C-w <          a column wider, narrower       5 C-w >  five columns
+C-w _                  as tall as the others allow    12 C-w _  twelve rows
+C-w |                  as wide as the others allow    40 C-w |  forty columns
+C-w =                  every row and column equal again
+:window-width 40       forty columns; +5 and -5 change it; bare, it says the width
+:window-height 12      twelve rows, the status line counted; vim's :resize, :res
+:window-equal          the same as C-w =
+```
+
+These are vim's keys with vim's counts, and they do the same under the helix
+keys, where they are an item of the flavour (`window_sizes`; see
+[The yumete flavour](../reference/flavor.md)). The count goes before `C-w`.
+
+The room comes from the next window of the row or column, or from the one
+before when the window is the last; shrinking gives the room to the same one.
+No window is made smaller than a split would leave it, 8 columns and 3 rows,
+and a window that is itself split keeps room for all it holds. A change stops
+there: it does not push further windows along. A width set on a window that
+stands in a column changes the whole column's width, as in vim. `C-w _` and
+`C-w |` without a count leave every other window of the row at that smallest
+size.
+
+With the mouse, drag the `│` between two windows side by side; the two `⣿` at
+its middle mark it as a handle, and any row of it will do. Between two windows
+one above the other, drag the upper window's status line, anywhere along it;
+the status line of the lowest window has nothing under it to size. Only the
+two windows either side of the edge change, and the edge beside a column of
+windows moves the whole column. A drag that begins in the text is a selection
+as always. A double click on an edge shares that row or column equally again.
+
+Sizes are shares of the room, so when the terminal is resized each window
+keeps its proportion, and comes back to the same cells when the terminal
+does. A row nobody has sized stays equal as windows open and close in it. In
+a row you have sized, a split halves only the window you split, and closing a
+window gives its room to the window beside it. Turning a split (`C-w t`)
+keeps the two sizes, and swapping moves the windows and not the sizes.
+
+### Zoom
+
+`C-w m` or `:window-zoom` lays the window you are in over the whole text
+area. The other windows are not drawn, the layout and every size are kept,
+and the same key brings them back; `:window-zoom on` and `:window-zoom off`
+say which you want. The zoomed window's status line says which window it is,
+as in `zoom 2/3`. With one window there is nothing to zoom.
+
+Going to another window ends the zoom first, and so does anything that
+splits, closes, moves or sizes a window, or opens a window of its own. Going
+into a sidebar and back does not. A zoom is not kept in the session.
+`:view-zen` is another thing: it hides the status line, the tabs and the
+sidebars and leaves the windows as they are, and the two can be on together.
 
 ### Status lines
 
@@ -140,7 +203,7 @@ windows show only their file name, `[+]` and `[read-only]`, in faded ink, with
 the mode's place left blank so the name stays put as the keys move. Windows
 one above another have no rule between them: the upper window's status line
 is the boundary. Windows side by side have a `│` between them, running through
-the status-line row. `[editor] inactive_status = "rule"` draws the other
+the status-line row, with a `⣿` grip at its middle (see [Sizes](#sizes)). `[editor] inactive_status = "rule"` draws the other
 windows' lines as a thin rule with the name and `[+]` in it. A sidebar has no
 status line; its frame reaches the command line. The command line stays one,
 across the screen; its right end shows the keys typed so far, `@q` while a

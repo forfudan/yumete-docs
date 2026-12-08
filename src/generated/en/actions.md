@@ -325,6 +325,14 @@
 | `new_window_right_pick` | new window on the right, picking a buffer | `C-w n L` |  |  |
 | `wclose` | close window | `C-w q` | `C-w q` |  |
 | `wonly` | keep only this window | `C-w o` | `C-w o` |  |
+| `window_taller` | taller | `C-w +` | `C-w +` |  |
+| `window_shorter` | shorter | `C-w -` | `C-w -` |  |
+| `window_wider` | wider | `C-w >` | `C-w >` |  |
+| `window_narrower` | narrower | `C-w <` | `C-w <` |  |
+| `window_height` | height to the count, or the most | `C-w _` | `C-w _` |  |
+| `window_width` | width to the count, or the most | `C-w \|` | `C-w \|` |  |
+| `window_equal` | equal sizes | `C-w =` | `C-w =` |  |
+| `window_zoom` | zoom this window, or back | `C-w m` | `C-w m` |  |
 | `transpose_view` | flip the split: beside / below | `C-w t` |  |  |
 | `swap_view_left` | swap with the region on the left | `C-w H` |  |  |
 | `swap_view_down` | swap with the region below | `C-w J` |  |  |

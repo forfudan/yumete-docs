@@ -305,6 +305,13 @@
 | `C-w n` | new blank window below |
 | `C-w q` | close window |
 | `C-w o` | keep only this window |
+| `C-w +` | taller |
+| `C-w -` | shorter |
+| `C-w >` | wider |
+| `C-w <` | narrower |
+| `C-w _` | height to the count, or the most |
+| `C-w \|` | width to the count, or the most |
+| `C-w =` | equal sizes |
 | `C-w f` | open file under cursor below |
 
 ## new blank window (`C-w n`, `\wn`)

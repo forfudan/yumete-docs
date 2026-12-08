@@ -328,6 +328,14 @@ also takes Visual `Q` away.
   right, as with vim's `splitbelow` and `splitright`, under either keymap. `C-w n` opens a blank window below at once; `:new` is helix's: a new empty buffer in this window,
   and the split versions are `:hsplit-new` and `:vsplit-new` (`:hnew`, `:vnew`). `:q` closes the window you
   are in, and quits in the last one, as vim's `:q` does.
+- `C-w +` `-` `<` `>` `=` `_` `|` size windows as in vim, counts included,
+  and `:resize` (`:res`) is `:window-height`; the width is `:window-width`,
+  since there is no `:vertical`. Windows behave as with `noequalalways`: a row
+  you have sized keeps its sizes when a window in it is split or closed, and
+  a row you have not stays equal. A size takes room from the next window only,
+  and no window goes under 8 columns or 3 rows (vim pushes on through the
+  others, down to `winminheight`). `C-w m` zooms a window, which vim has no
+  key for. See [Sizes](../guide/windows.md#sizes).
 - `:set` is `:settings`, which takes what a modeline takes, for this file: `ft`, `ts`, `sw`, `et`
   and `tw`, as in `:set ft=python ts=2 sw=2 et`; `:setf python` is `:syntax
   python`. `:set ts?`, or `:set ts` alone for an option with a value,

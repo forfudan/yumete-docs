@@ -22,6 +22,7 @@
 | [`sidebars`](#sidebars) | `C-w e` `C-w i` `C-w E` `C-w I` | `C-w e` `C-w i` `C-w E` `C-w I` | 侧栏 |
 | [`goto_extras`](#goto_extras) | `gz` `gZ` `g/` `gL` `gx` | `gz` `gZ` `g/` `gL` `gW` | 跳转、搜索当前词、链接 |
 | [`window_sides`](#window_sides) | `C-w n h` `C-w n j` `C-w n k` `C-w n l` `C-w n H` `C-w n J` `C-w n K` `C-w n L` | — | 朝一边新建窗口 |
+| [`window_sizes`](#window_sizes) | `C-w +` `C-w -` `C-w <` `C-w >` `C-w =` `C-w _` `C-w \|` `C-w m` | `C-w m` | 窗口大小与放大 |
 | [`split_join`](#split_join) | `gS` | `gS` | 拆开/合并括号 |
 | [`insert_extras`](#insert_extras) | `C-a` `C-e` `C-n` `C-g` | — | 插入模式：行首行尾、补全、撤销点 |
 | [`insert_ctrl_c`](#insert_ctrl_c) | `C-c` | — | 插入模式：退出 |
@@ -338,6 +339,29 @@ vim 键位下：
 | 新建空白窗口 | `C-w n J` | 下方新建窗口并选择缓冲区 |  |
 | 新建空白窗口 | `C-w n K` | 上方新建窗口并选择缓冲区 |  |
 | 新建空白窗口 | `C-w n L` | 右侧新建窗口并选择缓冲区 |  |
+
+### `window_sizes` {#window_sizes}
+
+开：C-w（␣w）组里 + - 增减高度，> < 增减宽度，= 平分，_ \| 设高度、宽度，m 放大此窗口；vim 键位下前七个键是 vim 自带的，本项只管 m。关：未绑定。
+
+helix 键位下：
+
+| 位置 | 键 | 开启此项 | 关闭此项 |
+| --- | --- | --- | --- |
+| 区域 | `C-w +` | 增加高度 |  |
+| 区域 | `C-w -` | 减小高度 |  |
+| 区域 | `C-w >` | 增加宽度 |  |
+| 区域 | `C-w <` | 减小宽度 |  |
+| 区域 | `C-w _` | 高度设为计数；无计数则最高 |  |
+| 区域 | `C-w \|` | 宽度设为计数；无计数则最宽 |  |
+| 区域 | `C-w =` | 各窗口平分 |  |
+| 区域 | `C-w m` | 放大此窗口，再按还原 |  |
+
+vim 键位下：
+
+| 位置 | 键 | 开启此项 | 关闭此项 |
+| --- | --- | --- | --- |
+| 区域 | `C-w m` | 放大此窗口，再按还原 |  |
 
 ### `split_join` {#split_join}
 

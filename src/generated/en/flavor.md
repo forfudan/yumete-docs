@@ -22,6 +22,7 @@
 | [`sidebars`](#sidebars) | `C-w e` `C-w i` `C-w E` `C-w I` | `C-w e` `C-w i` `C-w E` `C-w I` | sidebars |
 | [`goto_extras`](#goto_extras) | `gz` `gZ` `g/` `gL` `gx` | `gz` `gZ` `g/` `gL` `gW` | jumps, word search, links |
 | [`window_sides`](#window_sides) | `C-w n h` `C-w n j` `C-w n k` `C-w n l` `C-w n H` `C-w n J` `C-w n K` `C-w n L` | — | new window on a side |
+| [`window_sizes`](#window_sizes) | `C-w +` `C-w -` `C-w <` `C-w >` `C-w =` `C-w _` `C-w \|` `C-w m` | `C-w m` | window sizes and zoom |
 | [`split_join`](#split_join) | `gS` | `gS` | split and join brackets |
 | [`insert_extras`](#insert_extras) | `C-a` `C-e` `C-n` `C-g` | — | Insert: line ends, completion, undo step |
 | [`insert_ctrl_c`](#insert_ctrl_c) | `C-c` | — | Insert: leave |
@@ -338,6 +339,29 @@ On: in the C-w n (Space w n) group, h j k l open a blank window on the left, bel
 | new blank window | `C-w n J` | new window below, picking a buffer |  |
 | new blank window | `C-w n K` | new window above, picking a buffer |  |
 | new blank window | `C-w n L` | new window on the right, picking a buffer |  |
+
+### `window_sizes` {#window_sizes}
+
+On: in the C-w (Space w) group, + and - change the height, > and < the width, = shares equally, _ and \| set the height and the width, and m zooms the window; under the vim keys the first seven are vim's own and this is only m. Off: unbound.
+
+Under helix:
+
+| Where | Key | With the item | Without it |
+| --- | --- | --- | --- |
+| region | `C-w +` | taller |  |
+| region | `C-w -` | shorter |  |
+| region | `C-w >` | wider |  |
+| region | `C-w <` | narrower |  |
+| region | `C-w _` | height to the count, or the most |  |
+| region | `C-w \|` | width to the count, or the most |  |
+| region | `C-w =` | equal sizes |  |
+| region | `C-w m` | zoom this window, or back |  |
+
+Under vim:
+
+| Where | Key | With the item | Without it |
+| --- | --- | --- | --- |
+| region | `C-w m` | zoom this window, or back |  |
 
 ### `split_join` {#split_join}
 

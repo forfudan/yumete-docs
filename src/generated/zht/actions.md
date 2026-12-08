@@ -325,6 +325,14 @@
 | `new_window_right_pick` | 右側新建窗口並選擇緩衝區 | `C-w n L` |  |  |
 | `wclose` | 關閉窗口 | `C-w q` | `C-w q` |  |
 | `wonly` | 只保留此窗口 | `C-w o` | `C-w o` |  |
+| `window_taller` | 增加高度 | `C-w +` | `C-w +` |  |
+| `window_shorter` | 減小高度 | `C-w -` | `C-w -` |  |
+| `window_wider` | 增加寬度 | `C-w >` | `C-w >` |  |
+| `window_narrower` | 減小寬度 | `C-w <` | `C-w <` |  |
+| `window_height` | 高度設爲計數；無計數則最高 | `C-w _` | `C-w _` |  |
+| `window_width` | 寬度設爲計數；無計數則最寬 | `C-w \|` | `C-w \|` |  |
+| `window_equal` | 各窗口平分 | `C-w =` | `C-w =` |  |
+| `window_zoom` | 放大此窗口，再按還原 | `C-w m` | `C-w m` |  |
 | `transpose_view` | 並排與上下互換 | `C-w t` |  |  |
 | `swap_view_left` | 和左邊那一區對調 | `C-w H` |  |  |
 | `swap_view_down` | 和下面那一區對調 | `C-w J` |  |  |

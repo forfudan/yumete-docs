@@ -48,6 +48,10 @@
 | `:quit` `:q` |  | close this region; in the last window, quit the editor (`quit!` discards changes) |
 | `:quit-window` `:close` `:clo` |  | close this region, but never the last window (vim's `:close`, short: `:clo`) |
 | `:quit-others` `:only` `:on` |  | keep only this window; close other windows and sidebars (vim's `:only`, short: `:on`) |
+| `:window-width` | `<N｜+N｜-N>` | this window's width in columns; `40` sets it, `+5` and `-5` change it, bare says it |
+| `:window-height` `:resize` `:res` | `<N｜+N｜-N>` | this window's height in rows; `12` sets it, `+3` and `-3` change it, bare says it (vim's `:resize`, short: `:res`) |
+| `:window-equal` |  | share every row and column of windows equally again |
+| `:window-zoom` | `on｜off` | zoom this window: it takes the whole text area, the other windows are not drawn, and the layout is kept |
 | `:quit-all` `:qa` |  | close all files and quit (short: :qa) |
 | `:quit-error` `:cquit` `:cq` | `<0–255>` | quit with an exit status (1 if not given), so the program that opened yumete gives up — git aborts the commit; every unsaved change is discarded |
 | `:write-quit` `:wq` | `<path>` | always save, then quit (short: :wq; :x saves only if changed) |
