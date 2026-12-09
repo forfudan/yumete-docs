@@ -45,52 +45,36 @@ motion is told so.
 | text objects | `i` and `a` with an object: `diw`, `ci"`, `ya(`, `dap` |
 | the whole line | the operator again: `dd` `yy` `cc` `>>`, or `d_` |
 
-`d`, `c` and `y` all write to a register, as in vim, so `ddp` swaps two lines
-and `p` after `dw` puts the word back.
-
-`w`, `b` and `e` go through a Chinese segmenter, so in Chinese they stop at
-word edges rather than at spaces. See [CJK motions](../writing/cjk.md). As in
+In Chinese `w`, `b` and `e` stop at word edges ([CJK motions](../writing/cjk.md)). As in
 vim, `w` `W` `b` `B` stop on an empty line, and `e` passes it by.
 
 ### Case and fill operators
 
 `gu`, `gU` and `g~` change case and wait for a motion: `guw` lowers a word,
-`gUU` raises the whole line. `gUgU`, `gugu`, `g~g~` and `gqgq` are the line
-too, as in vim.
+`gUU` raises the whole line, as do `gUgU`, `gugu`, `g~g~` and `gqgq`.
 
 `gq` fills lines to 79 columns, as vim's `gq` does with its factory settings,
-or to the file's `tw` (`:set tw=60` or a modeline), as vim's `textwidth`
-(for a filler that knows what Markdown, Typst and code comments mean, see
-[`:hard-wrap`](../writing/page#hard-wrap-hard-wrap)):
-`gqip` a paragraph, `gqq` a line, `gq` on a visual selection. A blank line
-ends a paragraph. A `>` quote marker, and in code a comment leader such as
-`//` or `#`, is written again on each filled line, and a list item's lines
-hang under its text. A run of Chinese has no spaces to break at, so `gq`
-leaves it whole, as vim does. Two lines joined between Chinese characters get
-no space. A line that opens with the two-square indent (U+3000) is a paragraph
-of its own: it is never joined to the line before it, and the lines filled
-after it carry no indent.
+or to the file's `tw` (`:set tw=60` or a modeline), as vim's `textwidth` (for a
+filler that knows what Markdown, Typst and code comments mean, see
+[`:hard-wrap`](../writing/page#hard-wrap-hard-wrap)): `gqip`, `gqq`, or a
+visual selection. A `>` quote marker, and in code a comment leader such as `//`
+or `#`, is written again on each filled line, and a list item's lines hang
+under its text. A run of Chinese is left whole, as vim does. Two lines joined
+between Chinese characters get no space. A line that opens with the two-square
+indent (U+3000) is a paragraph of its own: it is never joined to the line
+before it, and the lines filled after it carry no indent.
 
 `v` or `V` and then `Esc` leaves nothing selected, with the cursor where it
 stood, as in vim.
 
 ## Counts
 
-A count can go before the operator, before the motion, or both: `3dw` and
-`d3w` delete three words, and `2d3w` deletes six. `3dd` deletes three lines
-and `2x` two characters.
-
-Other keys take a count too. `3p` pastes three copies as one piece. `3rx`
-writes `x` over three characters, and changes nothing when the line has fewer
-left. `3~` changes the case of three characters.
-
-A count before `i`, `a`, `I`, `A`, `o` or `O` types the text that many times:
-`5ix` then `Esc` gives five `x`, and `3o甲` then `Esc` gives three lines of
-甲. One `u` takes it all back.
-
-Vim's `relativenumber` option is `:line-numbers relative`: the cursor line shows
-its own number and the rest their distance, so the count for `k` and `j`
-is on the gutter (see [Line numbers](../writing/page#line-numbers-line-numbers)).
+Counts are vim's: before the operator, the motion or both (`2d3w` deletes six
+words), and on `x`, `p` (`3p` pastes three copies as one piece), `r` (`3rx`
+changes nothing when the line has fewer than three left), `~`, and `i` `a`
+`I` `A` `o` `O` (`3o甲` `Esc` gives three lines of 甲, one `u` takes it all
+back). Vim's `relativenumber` is `:line-numbers relative`
+([Line numbers](../writing/page#line-numbers-line-numbers)).
 
 ## Text objects
 
@@ -129,10 +113,8 @@ puts the lines inside braces on lines of their own, indented, and in a block
 
 ## Visual mode
 
-`v` starts a selection, `V` selects the whole line, and `gv` selects the last
-selection again. In visual mode `o` goes to the other end, `d` or `x` deletes,
-`c` or `s` changes, `u` `U` `~` change case, and `p` replaces the selection
-with the register.
+`v`, `V`, `gv`, and in visual mode `o`, `d` `x`, `c` `s`, `u` `U` `~` and `p`
+are vim's.
 
 A count before `.` replaces the count the change was made with: after `rx`,
 `3.` writes `x` over three characters, and a bare `.` after that writes three
@@ -142,10 +124,10 @@ again.
 vim. `>` and `<` keep the cursor's column, as nvim's do. `.` repeats a visual
 `J`, `>` or `<` on as many lines.
 
-`C-v` starts blockwise visual. The motions grow a rectangle, and the status
-line says `SEL`. As in vim, its corner can stand just past the end of a short
-line, so the rectangle's width follows the cursor: `C-v j l` from the start of
-`abc` down onto `d` is two columns wide.
+`C-v` starts blockwise visual (`SEL` on the status line). As in vim, its corner
+can stand just past the end of a short line, so the rectangle's width follows
+the cursor: `C-v j l` from the start of `abc` down onto `d` is two columns
+wide.
 
 - `I` and `A` write before or after the block on every line. `I` skips a line
   too short to reach the block, `A` pads one with spaces, and `$A` writes at
@@ -221,26 +203,21 @@ takes vim's `whichwrap` letters (`b` `h` `l` `<` `>` `~`); only `b`, for
 
 ## Your vim or Neovim config
 
-`ye --import vim` reads your vimrc, and `ye --import nvim` your Neovim
-config, by running the editor headless on a copy of it in a temporary
-directory (see
-[Bringing a config](../guide/configuration.md#bringing-a-config-from-helix-vim-neovim-or-lazyvim)).
-Nothing your config does reaches your own files: it writes into the copy, git
-stays inside it, and what your editor starts is stopped with it, also when
-you press Ctrl-C. A link in your config to a folder outside it is left out of
-the copy, and the import says which, so a config that sources files from
-elsewhere through such a link may come over without them; links that stay
-inside the config work as they do at home. It gives up after 10 seconds.
-If your config stops at an error part way, what it sets after the error is
-never read; the file says so at the top, under what the editor said.
+`ye --import vim` reads your vimrc, and `ye --import nvim` your Neovim config,
+by running the editor headless on a copy of it (how, and what is kept safe:
+[Bringing a
+config](../guide/configuration.md#bringing-a-config-from-helix-vim-neovim-or-lazyvim)).
+A config that sources files through a link to a folder outside it may come over
+without them. If your config stops at an error part way, what it sets after the
+error is never read; the file says so at the top, under what the editor said.
 What comes over:
 
-- **Settings you changed**: `number` and `relativenumber` (as
-  `line_numbers`), `tabstop`, `shiftwidth`, `expandtab`, `textwidth`,
-  `colorcolumn` (every column, as `rulers`, `+1` counted from `textwidth`),
-  `scrolloff`, `wrap`, `ignorecase` with `smartcase`, `whichwrap`,
-  `modeline`, `fixendofline`, `autoread`, `ambiwidth`, `pumheight` and
-  Neovim's `mousescroll`, and `mouse` emptied (as `mouse = false`). A setting left at the editor's default is not
+- **Settings you changed**: `number` and `relativenumber` (as `line_numbers`),
+  `tabstop`, `shiftwidth`, `expandtab`, `textwidth`, `colorcolumn` (every
+  column, as `rulers`, `+1` counted from `textwidth`), `scrolloff`, `wrap`,
+  `ignorecase` with `smartcase`, `whichwrap`, `modeline`, `fixendofline`,
+  `autoread`, `ambiwidth`, `pumheight` and Neovim's `mousescroll`, and `mouse`
+  emptied (as `mouse = false`). A setting left at the editor's default is not
   written, even where yumete's default differs.
 - **`yank_flash`**, when a `TextYankPost` autocommand mentions yanking (the
   line says so), and `indent_guides` when indent-blankline is loaded; one
@@ -264,15 +241,15 @@ What comes over:
   comment.
 - A deleted Neovim `Y` brings vim's `Y` back (`"@yy"`).
 
-What is listed instead, one line a map: a map to a Lua function of your
-own, an expression map, a plugin's own key (`<Plug>`), keys yumete cannot
-bind (`<Esc>`, `<F5>`), a run of keys in Insert mode, an Ex map that uses
-`%`, `#` or a shell command (`:w !sudo tee %`, `:e #`), a map of the Space
-key itself (the Space menu stays), Operator-pending,
-command-line and terminal maps, per-language `FileType` settings, and any
-option yumete has no counterpart for. Your colour scheme is listed too:
-themes are not carried over; pick one with `:theme`. A map that already does in yumete what
-it does in vim is counted, not written.
+What is listed instead, one line a map: a map to a Lua function of your own, an
+expression map, a plugin's own key (`<Plug>`), keys yumete cannot bind
+(`<Esc>`, `<F5>`), a run of keys in Insert mode, an Ex map that uses `%`, `#`
+or a shell command (`:w !sudo tee %`, `:e #`), a map of the Space key itself
+(the Space menu stays), Operator-pending, command-line and terminal maps,
+per-language `FileType` settings, and any option yumete has no counterpart for.
+Your colour scheme is listed too: themes are not carried over; pick one with
+`:theme`. A map that already does in yumete what it does in vim is counted, not
+written.
 
 An `@` run presses yumete's vim keys, not your own maps: a `nmap` that relied
 on another map of yours loses it. A `[keys.vim.normal]` line holds in Visual
@@ -323,40 +300,32 @@ also takes Visual `Q` away.
   `:2-5sort`); `r /pat/` is not taken.
 - `:sp` is `:search-project`, not a split. Split with `C-w s` or `:hsplit`,
   side by side with `C-w v` or `:vsplit`; new windows open below and to the
-  right, as with vim's `splitbelow` and `splitright`, under either keymap. `C-w n` opens a blank window below at once; `:new` is helix's: a new empty buffer in this window,
-  and the split versions are `:hsplit-new` and `:vsplit-new` (`:hnew`, `:vnew`). `:q` closes the window you
-  are in, and quits in the last one, as vim's `:q` does.
-- `C-w +` `-` `<` `>` `=` `_` `|` size windows as in vim, counts included,
-  before `C-w` or after it (`5 C-w +`, `C-w 5 +`, and `2 C-w 3 +` for six),
-  and `:resize` (`:res`) is `:window-height`; the width is `:window-width`,
-  since there is no `:vertical`. `:resize 12` and `12 C-w _` give twelve rows
-  above the status line, as in vim, a `winbar`-like heading row among them.
-  Windows behave as with `noequalalways`: a row you have sized keeps its sizes
-  when a window in it is split or closed, a closed window's room going to the
-  one before it as with `splitbelow` and `splitright`, and a row you have not
-  sized stays equal. A size takes room from the next window only, and no
-  window goes under 8 columns or 2 rows of text (vim pushes on through the
-  others, down to `winminheight`). `C-w m` zooms a window, which vim has no
-  key for. See [Sizes](../guide/windows.md#sizes).
-- A count before or after `C-w` is read by the size keys and by `w`, `W`, `x`
-  and `c` (window *N*). The other keys of the group take none: `3 C-w j` goes
-  one window down, `10 C-w s`, `30 C-w v` and `10 C-w n` open the window they
-  open without a count, `2 C-w q` and `2 C-w o` act on the window you are in,
-  and `2 C-w r` and `2 C-w R` turn once.
-- `:set` is `:settings`, which takes what a modeline takes, for this file: `ft`, `ts`, `sw`, `et`
-  and `tw`, as in `:set ft=python ts=2 sw=2 et`; `:setf python` is `:syntax
-  python`. `:set ts?`, or `:set ts` alone for an option with a value,
-  says its value, as in vim. `tw` is the width `gq`, `gw` and `:hard-wrap`
-  fill to; lines are not broken while you type. Other options are their own
-  commands or config keys: `:set nu` or `:set nowrap` is refused on the status
-  line, saying what `:set` takes. `:set` on its own opens the settings panel,
-  and `:set` with a setting's name opens it on that row. See [Settings](../reference/settings.md).
-  `:setl` (`:setlocal`) is `:settings-buffer`, the same, since these options are the file's
-  anyway; on its own it says their values.
-- There are no tab pages, so no `:tabnew`: `:ene` is `:new`, a buffer with
-  no name in this window, and a file by its name, whether it is on disk yet
-  or not, is `:e` (`:open`), or `:hsplit`/`:vsplit` in a new window. vim's `tabn` and `tabp` are not there; typed,
-  they point to `:buffer-next` and `:buffer-previous`.
+  right, as with vim's `splitbelow` and `splitright`, under either keymap. `C-w
+  n` opens a blank window below at once; `:new` is helix's: a new empty buffer
+  in this window, and the split versions are `:hsplit-new` and `:vsplit-new`
+  (`:hnew`, `:vnew`). `:q` closes the window you are in, and quits in the last
+  one, as vim's `:q` does.
+- `C-w +` `-` `<` `>` `=` `_` `|` size windows as in vim, counts included
+  (`2 C-w 3 +` is six), and `:resize` (`:res`) is `:window-height`; the width
+  is `:window-width`, since there is no `:vertical`. Windows behave as with
+  `noequalalways`, and a size takes room from the next window only, never
+  taking one under 8 columns or 2 rows (vim pushes on through the others,
+  down to `winminheight`). Only the size keys and `w`, `W`, `x` and `c` read a
+  count. `C-w m` zooms a window, which vim has no key for. See
+  [Windows](../guide/windows.md#sizes).
+- `:set` is `:settings`, which takes what a modeline takes, for this file:
+  `ft`, `ts`, `sw`, `et` and `tw`, as in `:set ft=python ts=2 sw=2 et`; `:setf
+  python` is `:syntax python`. `:set ts`, alone for an option with a value,
+  says its value, as in vim. `tw` is the width `gq`, `gw` and `:hard-wrap` fill
+  to; lines are not broken while you type. Other vim options are their own
+  commands or config keys: `:set nu` or `:set nowrap` is refused, saying what
+  `:set` takes. `:setl` (`:setlocal`) is `:settings-buffer`. The rest of `:set`
+  is in [Configuration](../guide/configuration.md#the-settings-panel).
+- There are no tab pages, so no `:tabnew`: `:ene` is `:new`, a buffer with no
+  name in this window, and a file by its name, whether it is on disk yet or
+  not, is `:e` (`:open`), or `:hsplit`/`:vsplit` in a new window. vim's `tabn`
+  and `tabp` are not there; typed, they point to `:buffer-next` and
+  `:buffer-previous`.
 - There is no `:g`.
 - `:normal` (`:norm`) runs keys as typed in Normal mode: once at the cursor,
   or at the start of each line of a range or of the selection, as
