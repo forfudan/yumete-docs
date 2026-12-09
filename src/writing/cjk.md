@@ -26,7 +26,7 @@ helix.
 do by English word, and the sentence motions are `(` and `)`. As in vim, `w`
 and `b` stop on an empty line, and `e` passes it by.
 
-A sentence ends after `。` `！` `？` or `…`, and after any closing quote or
+A sentence ends after `。` `．` `！` `？` `!` `?` or `…`, and after any closing quote or
 bracket that follows: in `「不。」他說。` the first sentence ends after the `」`.
 A half-width `.` ends a sentence only when a space or the end of the line
 follows, so `3.14` does not. When there is no next sentence in the paragraph,
