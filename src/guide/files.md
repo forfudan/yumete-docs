@@ -258,6 +258,8 @@ A template is a plain text file a new file starts from. Keep them in
 in a project's `.yumete/templates/`; a project's template comes before
 yours of the same name. A template's name is its file name.
 
+<div v-pre>
+
 When you open a file by a name that does not exist yet — `ye 第三章.md`,
 `:e 夜雨.md`, `:vsplit 夜雨.md` — and there is a template called
 `new.` and that file's extension (`new.md` for `第三章.md`), the file starts
@@ -293,6 +295,8 @@ is enough: `:template new` takes `new.md` in a Markdown file and `new.typ`
 in a Typst one when there are both. `:template` alone lists the templates,
 a project's marked, with the highlighted one shown beside the list. A
 template goes in with the file's line endings, whichever its own are.
+
+</div>
 
 ## When the file changes outside
 
