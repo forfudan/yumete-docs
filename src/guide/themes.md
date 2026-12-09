@@ -28,12 +28,10 @@ it lasts for this run, and `ye -r` or `:resume` brings it back next time.
 | `dracula` | | no | yes | Dracula |
 
 In the config file the Chinese names also work: 墨香 for `ink`, 黑白 for `bw`, 莫蘭迪 for
-`morandi`. On the command line, use the names in the first column, since the input
-method is not active there.
+`morandi`. On the command line, use the names in the first column.
 
 The last seven are borrowed: their code and Markdown colours are copied value for value
-from the theme they are named after, so keywords and headings are where you expect them.
-The first three are yumete's own, described below.
+from the theme they are named after. The first three are yumete's own, described below.
 
 Here is the same short file in each theme, dark first, then light:
 
@@ -96,17 +94,16 @@ Here is the same short file in each theme, dark first, then light:
 
 ## Light and dark
 
-Light or dark is a separate choice from the theme. Every theme with both modes has a
-light and a dark version; the three dark-only themes stay dark whatever you ask for.
+Light or dark is a separate choice from the theme; the three dark-only themes stay
+dark whatever you ask for.
 
 ```toml
 [theme]
 mode = "auto"   # "auto" (the default), "dark" or "light"
 ```
 
-`auto` asks the terminal what colour its background is and follows it. This is the
-terminal's background, not the desktop's: a dark terminal on a light desktop gets the
-dark mode. A terminal that does not answer gets dark.
+`auto` follows the terminal's background, not the desktop's. A terminal that does not
+answer gets dark.
 
 To switch for the moment, use `:theme-mode`:
 
@@ -117,16 +114,15 @@ To switch for the moment, use `:theme-mode`:
 | `:theme-mode system` | back to what the terminal said at startup |
 | `:theme-mode` | say which mode is in force |
 
-`:theme` only takes a theme's name, and `:theme-mode` only takes a mode. Neither writes
+`:theme` only takes a theme's name, and `:theme-mode` only takes a mode; neither writes
 to the config file.
 
 ## How the house themes are built
 
-`ink`, `bw` and `morandi` are each defined by a handful of colours. The two that matter
-most are the **ink** (the colour of the text) and the **paper** (the background). Every
-grey on the screen is a step between those two: line numbers, borders, the selection,
-the cursor's row in a table, a quoted block. Change the ink or the paper and every grey
-moves with them, so the relations between them still hold.
+`ink`, `bw` and `morandi` are each defined by a handful of colours, first the **ink**
+(the text) and the **paper** (the background). Every grey on the screen (line numbers,
+borders, the selection, the cursor's row in a table, a quoted block) is a step between
+those two, and moves when either changes.
 
 On top of the greys, each colour has one job:
 
@@ -140,15 +136,10 @@ On top of the greys, each colour has one job:
 | yellow | `amber` | `::: warning` blocks, and types in code |
 
 In ink, bold is a deep rose and italic a pale rose of the same family (bold italic takes
-the bold), so the two read as one kind of emphasis and stay apart where a Chinese font
-barely slants; both are kept well away from the red. Headings take gold, then orange,
-then yellow-green, the deeper levels fading back toward the ink; the `#` stays grey.
-These prose colours are not config keys. `bw` and `morandi` give bold, italic and body
-text no colour of their own. The order of the colours follows
-the ranks of official robes in imperial China: gold for the writer's own top headings,
-purple for code where not one character may change, green for other people's words,
-blue for an address. Red never marks emphasis; it always means "this is wrong". Your
-own `==highlighted==` text sits on a pale wash of the gold, not the red.
+the bold). Headings take gold, then orange, then yellow-green, the deeper levels fading
+back toward the ink; the `#` stays grey. These prose colours are not config keys. `bw`
+and `morandi` give bold, italic and body text no colour of their own. Red never marks
+emphasis, and `==highlighted==` text sits on a pale wash of the gold.
 
 Code uses the same colours, plus four second tones that appear only in code:
 
@@ -185,8 +176,7 @@ gold text is brighter than the body text, and red is brighter still.
 `fill` can also be changed for the session with `:theme-fill on` or `:theme-fill off`;
 `:theme-fill` alone turns it round.
 
-With `ground = "terminal"`, yumete cannot promise any contrast, because it does not know
-your background. Use it if you have tuned your terminal's colours and want to keep them.
+With `ground = "terminal"` no contrast is promised.
 
 The same keys are in the settings panel (`:settings`), under colours.
 
@@ -214,6 +204,5 @@ reported too. In both cases the rest of the config still applies.
 
 The settings panel (`:settings`) has all 24 under colours → custom colours, each named by
 what it paints, with a swatch of its colour and its key on the line below; an empty value
-goes back to the theme's own. The seven borrowed themes (Dracula, Monokai and the rest)
-colour code from their own tables, so the code colours on that page do not apply to them,
-and the page says so.
+goes back to the theme's own. The code colours there do not apply to the seven borrowed
+themes, and the page says so.
