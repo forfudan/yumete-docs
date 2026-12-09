@@ -331,12 +331,20 @@ also takes Visual `Q` away.
 - `C-w +` `-` `<` `>` `=` `_` `|` size windows as in vim, counts included,
   before `C-w` or after it (`5 C-w +`, `C-w 5 +`, and `2 C-w 3 +` for six),
   and `:resize` (`:res`) is `:window-height`; the width is `:window-width`,
-  since there is no `:vertical`. Windows behave as with `noequalalways`: a row
-  you have sized keeps its sizes when a window in it is split or closed, and
-  a row you have not stays equal. A size takes room from the next window only,
-  and no window goes under 8 columns or 3 rows (vim pushes on through the
+  since there is no `:vertical`. `:resize 12` and `12 C-w _` give twelve rows
+  above the status line, as in vim, a `winbar`-like heading row among them.
+  Windows behave as with `noequalalways`: a row you have sized keeps its sizes
+  when a window in it is split or closed, a closed window's room going to the
+  one before it as with `splitbelow` and `splitright`, and a row you have not
+  sized stays equal. A size takes room from the next window only, and no
+  window goes under 8 columns or 2 rows of text (vim pushes on through the
   others, down to `winminheight`). `C-w m` zooms a window, which vim has no
   key for. See [Sizes](../guide/windows.md#sizes).
+- A count before or after `C-w` is read by the size keys and by `w`, `W`, `x`
+  and `c` (window *N*). The other keys of the group take none: `3 C-w j` goes
+  one window down, `10 C-w s`, `30 C-w v` and `10 C-w n` open the window they
+  open without a count, `2 C-w q` and `2 C-w o` act on the window you are in,
+  and `2 C-w r` and `2 C-w R` turn once.
 - `:set` is `:settings`, which takes what a modeline takes, for this file: `ft`, `ts`, `sw`, `et`
   and `tw`, as in `:set ft=python ts=2 sw=2 et`; `:setf python` is `:syntax
   python`. `:set ts?`, or `:set ts` alone for an option with a value,

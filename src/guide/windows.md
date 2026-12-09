@@ -80,7 +80,11 @@ vim key preset `C-w n` (or `C-w C-n`) opens the blank window at once, below.
 | `C-w ^` | open the file before this one in a new window below |
 | `C-w :` | the command line |
 
-*N* can follow `C-w` as well: `C-w 3 w` is `3 C-w w`.
+*N* can follow `C-w` as well: `C-w 3 w` is `3 C-w w`. A count is read by
+`w`, `W`, `x`, `c` and the size keys, and by no other key of the group: `h`
+`j` `k` `l`, `s` `v` `n`, `q` `o`, `r` and `R` do with a count what they do
+without one, where vim's go that many windows over, give the new window that
+size, name the window, or turn that many times.
 
 vim's size keys (`=` `+` `-` `<` `>` `_` `|`) are in the first table, since
 they are the same under both keymaps (see [Sizes](#sizes)). Its tab,
@@ -148,7 +152,7 @@ C-w _                  as tall as the others allow    12 C-w _  twelve rows
 C-w |                  as wide as the others allow    40 C-w |  forty columns
 C-w =                  every row and column equal again
 :window-width 40       forty columns; +5 and -5 change it; bare, it says the width
-:window-height 12      twelve rows, the status line counted; vim's :resize, :res
+:window-height 12      twelve rows of text; vim's :resize, :res
 :window-equal          the same as C-w =
 ```
 
@@ -158,14 +162,21 @@ keys, where they are an item of the flavour (`window_sizes`; see
 under the vim keys it can follow it too, `C-w 5 +`, and a count before and one
 after multiply, as in vim.
 
+A height is the rows above the window's status line, as in vim:
+`:window-height 12` and `12 C-w _` leave twelve rows of text, and the bare
+command says the same number. Where a window keeps its top row for the
+heading path (`:view-heading-path`), that row is one of the twelve, as vim
+counts a window's `winbar`.
+
 The room comes from the next window of the row or column, or from the one
 before when the window is the last; shrinking gives the room to the same one.
-No window is made smaller than a split would leave it, 8 columns and 3 rows,
-and a window that is itself split keeps room for all it holds. A change stops
-there: it does not push further windows along. A width set on a window that
-stands in a column changes the whole column's width, as in vim. `C-w _` and
-`C-w |` without a count leave every other window of the row at that smallest
-size.
+No window is made smaller than a split would leave it, 8 columns and 2 rows
+above its status line, and a window that is itself split keeps room for all
+it holds. A change stops there: it does not push further windows along. A
+width set on a window that stands in a column changes the whole column's
+width, as in vim. `C-w _` and `C-w |` without a count leave every other
+window of the row at that smallest size. A size the window already has
+changes nothing, and a row nobody has sized stays one.
 
 With the mouse, drag the `│` between two windows side by side; the two `⣿` at
 its middle mark it as a handle, and any row of it will do. Between two windows
@@ -177,10 +188,17 @@ as always. A double click on an edge shares that row or column equally again.
 
 Sizes are shares of the room, so when the terminal is resized each window
 keeps its proportion, and comes back to the same cells when the terminal
-does. A row nobody has sized stays equal as windows open and close in it. In
-a row you have sized, a split halves only the window you split, and closing a
-window gives its room to the window beside it. Turning a split (`C-w t`)
-keeps the two sizes, and swapping moves the windows and not the sizes.
+does. When the room shrinks — a smaller terminal, a sidebar opened — no
+window is drawn under the smallest size while its row can give every window
+that much: the larger ones give up the room, and have their shares again when
+it is back. A row too small even for that is shared equally. A row nobody has
+sized stays equal as windows open and close in it. In a row you have sized, a
+split halves only the window you split, and closing a window gives its room
+to the window before it (to the next one, for the first), as in vim with
+`splitbelow` and `splitright`; so a window split and closed again leaves
+every size as it was. Turning a split (`C-w t`) keeps the two sizes, the
+smaller drawn at the smallest size where its share would fall short, and
+swapping moves the windows and not the sizes.
 
 ### Zoom
 
@@ -191,8 +209,11 @@ say which you want. The zoomed window's status line says which window it is,
 as in `zoom 2/3`. With one window there is nothing to zoom.
 
 Going to another window ends the zoom first, and so does anything that
-splits, closes, moves or sizes a window, or opens a window of its own. Going
-into a sidebar and back does not. A zoom is not kept in the session.
+splits, closes, moves or sizes a window, or opens a window of its own. A
+command that ends up doing nothing leaves it on: a split there is no room
+for, `C-w f` on a line that names no file, a height where no window stands
+above or below. Going into a sidebar and back does not end it either. A zoom
+is not kept in the session.
 `:view-zen` is another thing: it hides the status line, the tabs and the
 sidebars and leaves the windows as they are, and the two can be on together.
 
