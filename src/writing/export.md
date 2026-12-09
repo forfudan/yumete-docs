@@ -57,11 +57,10 @@ path, in any order:
 | `page=A5`, `page=130x184` | `page` |
 | `font=Songti`, `font='"Songti SC", serif'` | `font_family` |
 
-A word runs to the next space. A font list with a space or a comma in it is
+A word runs to the next space; a font list with a space or a comma in it is
 quoted whole: `font='"Songti SC", serif'`, or `font="Songti SC, serif"`. A
-word that ends in a comma is reported, not read on into the next one, so
-`font=Songti, book.html` is a mistake said, not a font named `book.html`. A
-word yumete does not know is reported, not taken as a file name. A path has
+word that ends in a comma (`font=Songti, book.html`), and a word yumete does
+not know, are reported, not read on or taken as a file name. A path has
 a `/`, an extension, or quotes; write a file called `vertical` as
 `./vertical`.
 
@@ -78,15 +77,14 @@ styles for the paper `[export] page` names and its margins, sets the text in
 being left alone at the foot of a page. The paper then decides how many
 characters a line or a column holds: 44 down an A5 page, for example.
 
-There are no page numbers or running heads. Browsers do not support the CSS
-that would place them, so use the print dialog's header and footer.
+There are no page numbers or running heads; use the print dialog's header and
+footer.
 
 ### Fonts
 
-The page asks for the fonts in `[export] font_family`, written the way VS
-Code's `markdown.preview.fontFamily` is, so you can paste that line in. The
-default is VS Code's default, which is your system's own fonts. To print a
-Chinese book in a serif face, name one:
+The page asks for the fonts in `[export] font_family`, written as VS Code's
+`markdown.preview.fontFamily` is; the default is VS Code's, your system's own
+fonts. To print a Chinese book in a serif face, name one:
 
 ```toml
 [export]
@@ -94,10 +92,9 @@ font_family = '"Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", serif'
 ```
 
 The Markdown preview beside the text (`:preview on`) is set in the same
-fonts, followed by the Chinese or Japanese face that suits the document. To
-read in one face and print in another, give the preview its own list in
-`[editor] preview_font_family`, written the same way. Left empty, as it is
-at first, the preview follows `[export] font_family`. `:export` and
+fonts, followed by the Chinese or Japanese face that suits the document, or
+in its own list, `[editor] preview_font_family`, written the same way; left
+empty, as it is at first, it follows `[export] font_family`. `:export` and
 `ye --export` never read it.
 
 ```toml
@@ -114,7 +111,7 @@ its square.
 ### A vertical page
 
 A page is vertical when `[export] vertical` is on, or with the word
-`vertical`. It is set the way a printed vertical book is.
+`vertical`.
 
 **Latin letters and digits** follow `[export] vertical_latin`:
 
@@ -132,51 +129,45 @@ A page is vertical when `[export] vertical` is on, or with the word
 | `$x^2+1$` | turned | turned |
 | `` `count` ``, `` `取值(x)` `` (code) | turned whole | turned whole |
 
-`turn` turns every run of half-width letters and digits on its side, with
-the marks joined to it, so `5%` and `don’t` turn as one piece. `jlreq` follows
-the W3C requirements for Japanese and Chinese layout (JLREQ and clreq). A
-single letter stands upright under `jlreq`, a small one as a capital does,
-as `$x$` does, and so does a letter with a mark joined to it: in `x.` and
-`(x)` the letter stands and the marks are set as marks on their own are.
-A letter with an accent typed apart from it (`e` and a combining acute)
-stands whole, as `é` does. `x, y` is two letters, each upright, not a
-phrase.
+`turn` turns every run of half-width letters and digits on its side with the
+marks joined to it. `jlreq` follows the W3C requirements for Japanese and
+Chinese layout (JLREQ and clreq); under it the marks beside an upright letter
+are set as marks on their own are, and a letter with an accent typed apart
+from it (`e` and a combining acute) stands whole, as `é` does.
 
-**Curly quotes round Chinese become corner brackets** on a Chinese page:
-`“”` as `『』` and `‘’` as `「」`. They are real characters, so a copy from the
-page is still Chinese. Quotes round Western words keep their own marks, as
-clreq has quoted Western text keep them: in `他说“go”`, `“go”` stays — a pair
-stays curly when it holds a Latin letter and no Chinese. A pair that holds no
-letter at all, only marks, digits or code (`“……”`, `“——”`, `“1949”`,
-``“`走`”``), follows the text round it, so in a Chinese sentence it becomes
-`『』`. A quote whose partner is in another paragraph (a quotation running on
-over several) goes by the first letter inside it. A page is Chinese when its
-prose is, as its `lang` says (see [Language and line breaks](#language-and-line-breaks));
-the vertical Markdown preview asks the same question. An apostrophe inside an English word stays an
-apostrophe. Other punctuation is left as you wrote it, and the font turns it;
-a half-width mark on its own, such as `×` or `±`, stands as the browser's
-vertical text sets it (upright for those two, turned for `·` or `/`).
+**Curly quotes round Chinese become corner brackets** on a Chinese page: `“”`
+as `『』` and `‘’` as `「」`. They are real characters, so a copy from the page is
+still Chinese. Quotes round Western words keep their own marks: in `他说“go”`,
+`“go”` stays — a pair stays curly when it holds a Latin letter and no Chinese.
+A pair that holds no letter at all, only marks, digits or code (`“……”`, `“——”`,
+`“1949”`, ``“`走`”``), follows the text round it, so in a Chinese sentence it
+becomes `『』`. A quote whose partner is in another paragraph (a quotation
+running on over several) goes by the first letter inside it. A page is Chinese
+when its prose is, as its `lang` says (see [Language and line
+breaks](#language-and-line-breaks)); the vertical Markdown preview asks the
+same question. An apostrophe inside an English word stays an apostrophe. Other
+punctuation is left as you wrote it, and the font turns it; a half-width mark
+on its own, such as `×` or `±`, stands as the browser's vertical text sets it
+(upright for those two, turned for `·` or `/`).
 
 **A formula on a line of its own** is turned on its side and starts two
 characters below the top of its column.
 
-**A table is a vertical table**, like a chronology in an old Chinese book.
-Each row of the source becomes a column, read from right to left, with the
-header row on the right. The caption runs down beside it. A short cell stays
-on one line; a long one wraps, and a long word or address in it breaks
-anywhere, and a formula in it is held to the cell, so the table is never
-taller than a column.
+**A table is a vertical table**: each row of the source becomes a column, read
+from right to left, with the header row on the right. The caption runs down
+beside it. A short cell stays on one line; a long one wraps, and a long word or
+address in it breaks anywhere, and a formula in it is held to the cell, so the
+table is never taller than a column.
 
 **A picture alone in its paragraph is a figure**. The picture stays upright,
 and its text becomes a caption beside it.
 
-**Code is turned on its side whole**, Chinese in it too: it is
-verbatim, so nothing in it stands upright and its columns stay lined up.
-Inline code turns as one word under `turn` and `jlreq` alike. In a code
+**Code is turned on its side whole**, Chinese in it too, so its columns stay
+lined up. Inline code turns as one word under `turn` and `jlreq` alike. In a code
 block each line runs down the page and the next is to its left; a line
 longer than the column wraps at the foot of the column and goes on two
-characters in, after a small hook. The page has no fixed column length,
-so where a line wraps follows the window, as the columns of text do.
+characters in, after a small hook; where it wraps follows the window, as the
+columns of text do.
 Copying from the page gives the code exactly as written.
 
 ## Formulas
@@ -229,8 +220,8 @@ as a `#figure`, and a figure as its caption's words.
 
 ## Typst
 
-`:export typst` writes Typst source, always horizontal, because Typst has no
-vertical layout; a vertical export says so at the top of the file.
+`:export typst` writes Typst source, always horizontal; a vertical export says
+so at the top of the file.
 It is set on the paper `[export] page` names, and in the fonts
 `font_family` names; CSS's words for the system's fonts (`serif`,
 `system-ui`, `-apple-system`…) mean nothing to Typst and are left out,
@@ -251,7 +242,7 @@ page. A vertical page becomes a vertical book that turns from right to left,
 as a Chinese or Japanese book does, whatever language the page is in.
 Formulas, figures and pictures in a line go in as pictures,
 and the headings become the table of contents. Each chapter is a page of its
-own, so a reader opens a long book quickly: a chapter starts at each heading of
+own: a chapter starts at each heading of
 the highest level the file uses, but when one such heading comes first and the
 rest are lower (`# 书名`, then `## 第一章`…), it is the book's title and the
 chapters are the `##` headings. Links to a heading in another chapter still
@@ -262,22 +253,20 @@ or the file's name.
 Open it in Apple Books, Thorium or any EPUB 3 reader. How a reader sets
 vertical text is up to the reader; older ones set every book horizontally.
 
-Control characters an XML page cannot hold (a form feed, say) are left out,
-so a strict reader opens the book. A picture shown more than once is in the
-book once. A link to a file beside the manuscript, `[第二章](ch2.html)`, which
-the book does not hold, keeps its words with the target as their tooltip,
-and so does a link in any scheme but `http`, `https` and `mailto`
-(`file:///…`), which a reader cannot follow from inside a book; links to
-the web, mail addresses, footnotes and headings stay links. HTML typed
-into the text goes into the book as XML: a tag closed in its place stays
-a tag, one left open (`<span>` with no `</span>`), closing nothing, or a
-block such as `<div>` typed in a line of text goes in as the words it
-was typed as, and a picture written as
-`<img src="a.png">` goes inside the book like any other, or leaves its
-`alt` when it cannot be read. HTML's `align`, which a book's XHTML does not
-have, goes in as the style it means. A heading that is only a picture is
-named in the table of contents by the picture's words. The book's
-language is read from its prose; code and links are not counted.
+Control characters an XML page cannot hold (a form feed, say) are left out. A
+picture shown more than once is in the book once. A link to a file beside the
+manuscript, `[第二章](ch2.html)`, which the book does not hold, keeps its words
+with the target as their tooltip, and so does a link in any scheme but `http`,
+`https` and `mailto` (`file:///…`); links to the web, mail addresses, footnotes
+and headings stay links. HTML typed into the text goes into the book as XML: a
+tag closed in its place stays a tag, one left open (`<span>` with no
+`</span>`), closing nothing, or a block such as `<div>` typed in a line of text
+goes in as the words it was typed as, and a picture written as `<img
+src="a.png">` goes inside the book like any other, or leaves its `alt` when it
+cannot be read. HTML's `align`, which a book's XHTML does not have, goes in as
+the style it means. A heading that is only a picture is named in the table of
+contents by the picture's words. The book's language is read from its prose;
+code and links are not counted.
 
 ## Word
 
@@ -399,9 +388,8 @@ Chinese characters is set as English: `lang="en"`, and
 paragraphs spaced apart instead of indented. Kana make it Japanese. Otherwise it
 is set as Chinese, with a first-line indent.
 
-A line break inside a paragraph is kept between lines of Chinese, where it is
-usually meant. Between two lines of Latin text it becomes a space, as CommonMark
-reads it, so a hard-wrapped English paragraph comes out as one paragraph.
+A line break inside a paragraph is kept between lines of Chinese; between two
+lines of Latin text it becomes a space, as CommonMark reads it.
 
 ## Tables as CSV or TSV
 
@@ -430,15 +418,14 @@ list whole: `font='"Songti SC", serif'`. `--vertical` is the editor's
 layout for that run and does not make the export vertical; the word
 `vertical` does.
 
-The path written is printed, one a line, so a script can pick it up; several
-files may be named at once. A file whose output would land on another file
-named on the line, or on another's output (`a.md` and `a.typ` both making
-`a.html`), is refused before anything is written, and the rest are
-exported; use `--out` for one of them. `pdf` needs the [Typst](https://typst.app)
-compiler on the PATH (`brew install typst`): a `.typ` file is compiled as it
-is, with `#include` and images resolved from its own folder; a Markdown file
-goes through the Typst export above first. Your config's `[export]` settings
-apply, as they do to `:export`.
+The paths written are printed, one a line; several files may be named at once.
+A file whose output would land on another file named on the line, or on
+another's output (`a.md` and `a.typ` both making `a.html`), is refused before
+anything is written, and the rest are exported; use `--out` for one of them.
+`pdf` needs the [Typst](https://typst.app) compiler on the PATH (`brew install
+typst`): a `.typ` file is compiled as it is, with `#include` and images
+resolved from its own folder; a Markdown file goes through the Typst export
+above first. Your config's `[export]` settings apply, as they do to `:export`.
 A `.typ` file sets its own page and fonts, so `page=`, `font=` and the other
 words do not apply to it; the run says they were left out.
 
@@ -452,8 +439,7 @@ yumete itself. The Markdown preview draws readings by the same three
 
 ## Exporting what the preview shows
 
-`:export-as-preview` writes the file the way its preview draws it, so what
-you see is what you get.
+`:export-as-preview` writes the file the way its preview draws it.
 
 ```
 :export-as-preview              chapter.md → chapter.html, book.typ → book.pdf
@@ -489,17 +475,16 @@ source.
 the preview lays it out, with the same fonts, sizes, colours, line breaks and
 direction, as wide as the preview's window when one shows it, else an A4
 sheet's width. Its type is text in embedded fonts, so it can be selected and
-searched; formulas and images are pictures. The document is one long page,
-cut into several only where a page would pass 200 inches, which many PDF
-readers will not open: between blocks, or between the lines of a block longer
-than that. Links work: a web or mail address opens, a reference link and a
-bare URL included; `[…](#heading)` goes to that heading, named as the HTML
-export names it (a second heading of the same words takes `-1`), and every
-heading can be reached from elsewhere as `book.pdf#heading`; a link to a
-file opens that path, a relative one as written, so it finds the file the
-source names when the PDF is beside the source. A link that wraps is
-clickable on each of its lines. A wiki link (`[[page]]`) is not a link in
-the PDF.
+searched; formulas and images are pictures. The document is one long page, cut
+into several only where a page would pass 200 inches: between blocks, or
+between the lines of a block longer than that. Links work: a web or mail
+address opens, a reference link and a bare URL included; `[…](#heading)` goes
+to that heading, named as the HTML export names it (a second heading of the
+same words takes `-1`), and every heading can be reached from elsewhere as
+`book.pdf#heading`; a link to a file opens that path, a relative one as
+written, so it finds the file the source names when the PDF is beside the
+source. A link that wraps is clickable on each of its lines. A wiki link
+(`[[page]]`) is not a link in the PDF.
 
 **A Typst file** becomes the PDF of the document its preview typesets: the
 file itself, or, for a chapter, the book that includes it (the main file of
