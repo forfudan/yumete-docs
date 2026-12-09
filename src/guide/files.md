@@ -187,6 +187,48 @@ file's own indentation chose it.
 outranks it for that file, and `:reload` reads it again. `:info` shows what
 the modeline said. `[editor] modeline = false` turns them off.
 
+## EditorConfig
+
+An `.editorconfig` file says how the files in its folder and the folders
+below it are indented and saved. yumete reads them when a file is opened, as
+helix and Neovim do: the one beside the file, then each one above it, up to
+one that says `root = true`. A closer file wins over one further up, and a
+later section over an earlier one.
+
+```ini
+root = true
+
+[*]
+insert_final_newline = true
+
+[*.md]
+indent_style = space
+indent_size = 2
+max_line_length = 80
+```
+
+yumete takes these:
+
+- `indent_style`, `indent_size` and `tab_width`: whether Tab types spaces,
+  the indent width and the tab stop. `indent_size = tab` is the tab stop,
+  and each of the two widths stands in for the other when only one is given.
+- `max_line_length`: the width `:hard-wrap` and `gq` fill to (`off` is no
+  width). The text width of the page and how it wraps are not changed.
+- `insert_final_newline`: `true` adds a line break at the end on saving;
+  `false` adds none, and never takes away one the file has.
+- `end_of_line` and `charset`, for a new file only. A file with text in it
+  keeps its line endings and its encoding.
+
+`unset` takes a value back. Every other key, `trim_trailing_whitespace`
+among them, is passed over without a word. Nothing in the file is ever run,
+so it needs no question first.
+
+A modeline and a setting typed for the file come first, then EditorConfig,
+then the indentation the file itself shows, then your settings. `:reload`
+and renaming the file read it again. `:info` names the files and what was
+taken from them, and any it skipped because it could not read them.
+`[editor] editorconfig = false` turns it off.
+
 ## When the file changes outside
 
 Another program can change a file you have open: a git checkout, a sync

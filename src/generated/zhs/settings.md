@@ -153,6 +153,7 @@
 | `[editor] history` | `true` | **保存时留下历史版本** — 每次保存在书的 .yumete/history/ 里留一份（书外的文件留在数据目录里）：当天的全留，七天内每小时一份，六十天内每天一份，起了名字的一直留。--private 或不记住打开过的文件时不留 |
 | `[editor] insert_final_newline` | `true` | **文末添加换行符** — 保存时在文末补上缺少的换行符，使用该文件自己的行尾(CRLF 文件补 CRLF)。空文件不补 |
 | `[editor] modeline` | `true` | **读 vim 的 modeline** — 文件首尾五行内的 vim: set ft=… ts=…: 可设置文件类型、缩进和硬换行宽度 |
+| `[editor] editorconfig` | `true` | **读 .editorconfig** — 文件所在及以上各文件夹的 .editorconfig 可设置缩进、硬换行宽度和文件末尾换行；新文件还取换行符和编码 |
 
 ### 导出
 
