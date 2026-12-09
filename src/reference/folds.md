@@ -10,7 +10,7 @@ There are two kinds:
 
 - **Heading folds.** In Markdown and Typst every heading is a fold over its section,
   down to the next heading of the same level or higher, all open when a file is
-  opened. `[editor] heading_folds` (on by default) turns them off.
+  opened. `[editor] heading_folds = false` turns them off.
 - **Folds you make**, with `zf` under the vim keymap. They are kept with the text as it
   changes: lines written inside a fold are in it, lines above push it down, and a fold
   whose lines are all deleted goes. `u` brings back a fold that an edit took away.
