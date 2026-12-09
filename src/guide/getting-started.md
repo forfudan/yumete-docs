@@ -9,11 +9,6 @@ ye notes.md
 Name several to open them all, or none to start on a blank page. A file that
 does not exist yet opens empty and is created when you save it.
 
-Each open file is held in a *buffer*: the editor's own copy of the text. You
-edit the buffer, and the file on the disk changes only when you save. A buffer
-can also have no file behind it yet, or show something that is not a file at
-all, such as the help.
-
 | Command | What it opens |
 | --- | --- |
 | `ye ch01.md ch02.md` | both files, one buffer each |
@@ -26,13 +21,9 @@ all, such as the help.
 | `cmd \| ye` | a command's output as an unnamed buffer you can edit, as helix and Neovim open it; `:w name` saves it. `cmd \| ye -` says the same, as `vim -` does, and `cmd \| ye +12 -` opens it at line 12 |
 | `ye --tutor` | the lesson (see [below](#tutor)) |
 
-The fastest way in is the lesson. If you have five minutes, type `:tutor` and
-`Enter` now, and come back to this page later.
+The fastest way in is the lesson: `:tutor`.
 
 ## Modes
-
-yumete is a modal editor, like helix and vim. The same key does different
-things depending on the mode you are in.
 
 | Mode | How to get in | What keys do |
 | --- | --- | --- |
@@ -44,12 +35,8 @@ things depending on the mode you are in.
 | Search | `/` forward, `?` backward | type what to look for |
 
 The first word on the status line names the mode: `NOR`, `INS` or `SEL`. The
-cursor shape says the same thing. A block means the next key is a command; a
-bar means the next key is text. Every place where you type, including the
-command line and the search box, shows a bar.
-
-You will press `Esc` hundreds of times a day. Most systems let you turn Caps Lock
-into a second `Esc` in their keyboard settings; it is worth doing once.
+cursor is a block where the next key is a command, and a bar wherever you type,
+the command line and the search box included.
 
 ## Moving
 
@@ -65,19 +52,13 @@ These work in Normal mode.
 | `C-d` `C-u` | half a page down and up |
 | `/` then `n` `N` | search, then next and previous match |
 
-`w` knows where a Chinese word ends. In 我們明天去爬山, `w` takes 我們,
-then 明天, 去 and 爬山, not one character at a time. `e` and `b` go from one
-punctuation mark to the next. In English text they move by word, as in vim.
-See [CJK motions](../writing/cjk.md).
-
-A number in front repeats a key: `3w` moves three words, `10j` ten lines. Type
-`30G` or `:30` to go to line 30.
+In 我們明天去爬山, `w` takes 我們, then 明天, 去 and 爬山. `e` and `b` go
+from one punctuation mark to the next, and in English text by word. See
+[CJK motions](../writing/cjk.md). `30G` or `:30` goes to line 30.
 
 ## Selecting and changing
 
-Every command acts on a selection, and the cursor is a selection one
-character wide. With the default helix keys you select first, then say what
-to do with the selection:
+With the default helix keys you select first, then act:
 
 | Keys | What it does |
 | --- | --- |
@@ -89,23 +70,21 @@ to do with the selection:
 | `u` `U` | undo, redo |
 | `.` | repeat the last insert (under the vim keymap, the last change) |
 
-So `w` then `d` deletes a word, and `x` then `c` rewrites a paragraph. With
-the vim keymap you say what to do first and then how far, as in vim: `dw`
-deletes a word. See [Vim keys](#vim-keys) below.
+So `w` then `d` deletes a word. With the vim keymap it is `dw`; see
+[Vim keys](#vim-keys) below.
 
 ## Typing Chinese
 
 The input method is part of the editor, and it starts off. Turn it on with
 `:yume` (`:y`) or `Space z z`, or set `[ime] start = true` in the config. Once it
-is on, tap Shift on its own in Insert mode to switch between Chinese and ABC. The status line shows which one is on: the name
-of the scheme in brackets for Chinese, `[ABC]` for Latin letters. Type a code,
-and a bar of candidates appears; `Space` takes the first.
+is on, tap Shift on its own in Insert mode to switch between Chinese and ABC;
+the status line shows the scheme's name in brackets for Chinese, `[ABC]` for
+Latin letters. Type a code, and `Space` takes the first candidate. `Space z z`
+in Normal mode turns it off again.
 
-`Space z z` in Normal mode turns it off again.
-
-A tap of Shift needs a terminal that reports Shift on its own. On one that does
-not, `C-\` switches instead; the setting `language_key` changes which key that
-is. The full story is in [The input method](../writing/ime.md).
+On a terminal that does not report Shift on its own, `C-\` switches instead;
+the setting `language_key` changes which key that is. See
+[The input method](../writing/ime.md).
 
 ## Saving and quitting
 
@@ -113,7 +92,7 @@ is. The full story is in [The input method](../writing/ime.md).
 | --- | --- |
 | `:w` | save |
 | `:w other.md` | write a copy to `other.md`, and stay on this file |
-| `:q` | close this window, and leave in the last one |
+| `:q` | close this window (the file stays open), and leave in the last one |
 | `:q!` | the same, leaving even with unsaved changes |
 | `:bc` | close this file |
 | `:wq` | save, then leave |
@@ -126,12 +105,8 @@ status line. A `[+]` after the file name on the status line means saving
 would change the file: type a character and erase it, or undo back to the last
 save, and the `[+]` goes; change only the encoding (`:encoding`) and it stays.
 
-With the window split (`C-w s`), `:q` closes only the region you are in, and
-the file stays open. See [Windows and the sidebar](./windows.md).
-
-Nothing is lost if the terminal closes before you save. yumete keeps a rescue
-copy of every unsaved change. The next time you open the file it asks whether
-to recover it, and `:recover` asks again.
+yumete keeps a rescue copy of every unsaved change. The next time you open the
+file it asks whether to recover it, and `:recover` asks again.
 
 ## When you forget a key
 
@@ -151,11 +126,10 @@ This is the table `Space` opens:
 
 <!--@include: ../generated/en/screens/space-menu.html-->
 
-The table waits half a second before it opens, so a sequence typed from habit,
-such as `Space z`, never shows it; pause and it comes up. Once it is up, the
-next table in the same sequence opens at once. While it waits, the command line
-names the group, when the command line is shown. `key_menu_delay` sets the wait in milliseconds: `0` opens it at
-once, and `-1` never opens it.
+The table waits half a second before it opens; once it is up, the next table
+in the same sequence opens at once. While it waits, the command line (when
+shown) names the group. `key_menu_delay` sets the wait in milliseconds: `0`
+opens it at once, and `-1` never opens it.
 
 ```toml
 [editor]
@@ -164,8 +138,7 @@ key_menu_delay = 500   # 0 = at once, -1 = never
 
 What you have typed so far shows at the right end of the command line (on the
 status line when `command_line = false`) and beside the cursor. `:view-hud basic` makes the one beside the cursor smaller, and
-`:view-hud off` removes it. That lasts for this run; to keep it, set it in the
-config:
+`:view-hud off` removes it, for this run; to keep it:
 
 ```toml
 [editor]
@@ -177,16 +150,14 @@ was turned away, or what keys the panel you are in accepts.
 
 ### `:tutor`
 
-`:tutor` copies a lesson into a file of your own and opens it. You learn by
-editing it, so every key it teaches is safe to press there, and `:w` saves your
+`:tutor` copies a lesson into a file of your own and opens it; `:w` saves your
 notes. Running `:tutor` again gives you a fresh copy and keeps the old one. The
 lesson is in English when the interface is, and in Chinese otherwise.
 
 ### `:help`
 
-`:help` (or `:h`) opens the keys you will use most, in a buffer of its own.
-Every motion and `/` work in it, so you can search it like any file. Most of it
-is drawn from the key tables the editor itself runs on.
+`:help` (or `:h`) opens the keys you will use most, in a buffer of its own
+that every motion and `/` work in.
 
 | Command | What it opens |
 | --- | --- |
@@ -200,8 +171,7 @@ is drawn from the key tables the editor itself runs on.
 
 ### `::` searches commands by what they do
 
-Command names are short English words, and you may remember only what you want
-done. Press `:` twice. The command line now takes a description, in English or
+Press `:` twice, and the command line takes a description, in English or
 Chinese:
 
 ```text
