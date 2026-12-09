@@ -1,10 +1,7 @@
 # Match mode
 
-`m` is the group for pairs and the text between them: go to the other half of
-a bracket, select inside or around something, and add, delete or replace the
-pair around a selection. It works as helix's match mode does, with Chinese
-brackets, sentences and clauses added. Each key after `m` opens a menu of what
-it takes, so you can press `m` and read on.
+`m` is helix's match mode, with Chinese brackets, sentences and clauses added.
+Each key after `m` opens a menu of what it takes.
 
 | helix keymap | vim keymap | Does |
 | --- | --- | --- |
@@ -15,15 +12,13 @@ it takes, so you can press `m` and read on.
 | `md` | `ds` | Delete the pair around the cursor |
 | `mr` | `cs` | Replace the pair around the cursor |
 
-Under the vim keymap `m` sets a mark, so the group is spelled the vim way. See
-[Under the vim keymap](#under-the-vim-keymap) below.
+Under the vim keymap `m` sets a mark, so the group is spelled the vim way
+([below](#under-the-vim-keymap)).
 
 ## Go to the matching bracket
 
-`mm` jumps to the other half of the bracket the cursor is on. When the cursor
-stands on a bracket, its partner is highlighted, so you can see where `mm`
-will land before you press it. Quotes are not matched this way: a `"` looks
-the same at both ends, so there is no telling which way to go.
+The partner of the bracket under the cursor is highlighted. Quotes are not
+matched by `mm`.
 
 With the cursor off a bracket, `mm` does not move. Under the vim keymap `%`
 looks along the line instead, as vim's does: it jumps to the partner of the
@@ -33,8 +28,7 @@ In a table, a bracket is only matched inside its own cell.
 
 ## Select inside and around: `mi` and `ma`
 
-`mi` selects the inside of something, `ma` the same with whatever surrounds
-it. The examples use one sentence, with the cursor on 期:
+The examples use one sentence, with the cursor on 期:
 
 ```text
 他说：「今天（星期三）要下雨，记得带伞。」然后就走了。
@@ -52,14 +46,10 @@ it. The examples use one sentence, with the cursor on 期:
 | `mi (` | inside parentheses (`(` covers `（）` too) | 星期三 |
 | `mi 「` | inside the corner brackets | 今天（星期三）要下雨，记得带伞。 |
 
-Words are found by a Chinese segmenter, not by spaces, so `mi w` takes 星期三
-and not the whole run of characters.
-
 ### Sentences and clauses
 
-`mi s` takes the sentence the cursor is in. A sentence ends at a full stop, a
-question mark or an exclamation mark, Chinese or ASCII, with any closing mark
-that follows it.
+A sentence ends at a full stop, a question mark or an exclamation mark,
+Chinese or ASCII, with any closing mark that follows it.
 
 `mi u` stops at every punctuation mark, brackets and quotes included. With the
 cursor on 雨 in the sentence above it selects 要下雨. A mark inside a word does
@@ -127,9 +117,8 @@ line are paired the way quotes are, counting from the start of the line. After
 
 ## Which pairs each key covers
 
-You do not need to type a Chinese bracket to name one. Each ASCII key covers a
-family of pairs by shape, and either half of a pair works: `mi「` and `mi」`
-are the same. The full-width, half-width and vertical forms come with each
+Each ASCII key covers a family of pairs by shape, and either half of a pair
+works: `mi「` and `mi」` are the same. The full-width, half-width and vertical forms come with each
 family (the menus show them as `…`).
 
 | Key | Covers |
@@ -145,15 +134,12 @@ family (the menus show them as `…`).
 When pairs of one family are nested, the innermost is taken.
 
 `m` as an object means the nearest pair whose two halves differ: brackets, and
-quotes such as `“”` and `「」`. A straight `"` or `'` is left out, since in
-text it is as often an apostrophe; name it with `"` or `'`.
+quotes such as `“”` and `「」`. A straight `"` or `'` is left out; name it
+with `"` or `'`.
 
 ## Surround: `ms`, `md` and `mr`
 
-`ms` wraps the selection in a pair. `md` deletes the pair around the cursor.
-`mr` replaces it: first the pair to replace, then the new one.
-
-`md` and `mr` take a key from the table above (its whole family), `m` for the
+`mr` takes first the pair to replace, then the new one. `md` and `mr` take a key from the table above (its whole family), `m` for the
 nearest pair, or any other character, which pairs with itself. `md` also takes
 `k` for Markdown marks. `ms` and the second key of `mr` write exactly the pair
 you name: `ms [` writes `[]`, and `ms 「` writes `「」`.
@@ -184,9 +170,8 @@ it and one after, in the file's own line ending.
 
 ### `mr` shows the pair first
 
-After `mr` and the pair to replace, the two characters it found are selected,
-so you can see which pair the next key will change. That key, or `Esc` to
-change nothing, gives your selection back. On `a (bc) d` with the cursor on
+After `mr` and the pair to replace, the two characters it found are selected.
+The next key, or `Esc` to change nothing, gives your selection back. On `a (bc) d` with the cursor on
 `b`, `mr (` selects the `(` and the `)`; `[` then gives `a [bc] d`.
 
 ### Typing the pair in Chinese
@@ -194,8 +179,7 @@ change nothing, gives your selection back. On `a (bc) d` with the cursor on
 With the input method on, the key after `ms`, `md` and `mr` goes to the input
 method, and the character you pick from the candidate panel is the pair. If you
 commit a word, its first character is used. `mi` and `ma` do not open the
-input method, because the key after them is usually the name of an object.
-See [The input method](../writing/ime.md).
+input method.
 
 ## Counts
 
@@ -236,8 +220,7 @@ With a cursor on each line's `b`:
 | `a (b) c` / `a (b) c` | `mr ( [` | `a [b] c` / `a [b] c` |
 
 `md` and `mr` change nothing at all when any cursor has no pair around it, or
-when two cursors are inside the same pair. Taking that pair off once per
-cursor would take off the pair outside it as well.
+when two cursors are inside the same pair.
 
 ## Under the vim keymap
 
