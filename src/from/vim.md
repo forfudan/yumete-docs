@@ -329,6 +329,7 @@ also takes Visual `Q` away.
   and the split versions are `:hsplit-new` and `:vsplit-new` (`:hnew`, `:vnew`). `:q` closes the window you
   are in, and quits in the last one, as vim's `:q` does.
 - `C-w +` `-` `<` `>` `=` `_` `|` size windows as in vim, counts included,
+  before `C-w` or after it (`5 C-w +`, `C-w 5 +`, and `2 C-w 3 +` for six),
   and `:resize` (`:res`) is `:window-height`; the width is `:window-width`,
   since there is no `:vertical`. Windows behave as with `noequalalways`: a row
   you have sized keeps its sizes when a window in it is split or closed, and

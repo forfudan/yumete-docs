@@ -80,6 +80,8 @@ vim key preset `C-w n` (or `C-w C-n`) opens the blank window at once, below.
 | `C-w ^` | open the file before this one in a new window below |
 | `C-w :` | the command line |
 
+*N* can follow `C-w` as well: `C-w 3 w` is `3 C-w w`.
+
 vim's size keys (`=` `+` `-` `<` `>` `_` `|`) are in the first table, since
 they are the same under both keymaps (see [Sizes](#sizes)). Its tab,
 preview-window and tag keys are not there.
@@ -152,7 +154,9 @@ C-w =                  every row and column equal again
 
 These are vim's keys with vim's counts, and they do the same under the helix
 keys, where they are an item of the flavour (`window_sizes`; see
-[The yumete flavour](../reference/flavor.md)). The count goes before `C-w`.
+[The yumete flavour](../reference/flavor.md)). The count goes before `C-w`;
+under the vim keys it can follow it too, `C-w 5 +`, and a count before and one
+after multiply, as in vim.
 
 The room comes from the next window of the row or column, or from the one
 before when the window is the last; shrinking gives the room to the same one.
