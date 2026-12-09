@@ -5,9 +5,8 @@ The screen is divided into **regions** of two kinds:
 - **windows**, where you write — one to start with, as many as you split;
 - the two **sidebars**, left and right, each holding one panel at a time.
 
-Windows and sidebars are moved between, opened and closed with one group of
-keys. The group has two doors, `C-w` and `Space w`, with the same letters
-after either, as in helix.
+One group of keys moves between them, opens and closes them, behind two
+doors, `C-w` and `Space w`, with the same letters after either, as in helix.
 
 ## Region keys
 
@@ -31,26 +30,15 @@ after either, as in helix.
 | `C-w =` | share every row and column of windows equally again |
 | `C-w m` | zoom this window over the whole text area, or bring the others back |
 
-You can keep `Ctrl` held: `C-w C-w` is the same as `C-w w`, and so on for the
-other letters. The arrow keys work in place of `h` `j` `k` `l`.
-
-Going and opening are separate. `C-w w` and the direction keys only move
-among regions that are open; where nothing lies that way, they do nothing. To
-open a sidebar use `C-w e` or `C-w E`, and to open a window use `C-w v` or
-`C-w s`.
-
-Lower case leaves the keys where they are. `C-w e` folds the left sidebar
-away or brings it back while you keep typing in the text. Upper case `C-w E`
-opens the sidebar and moves into it, and never closes it.
-
-`C-w q` in the last window is `:q`, as in helix and vim.
+`Ctrl` may stay held: `C-w C-w` is `C-w w`, and so on. The arrow keys work in
+place of `h` `j` `k` `l`. Going never opens: `C-w w` and the direction keys
+move only among open regions. `C-w E` and `C-w I` never close a sidebar.
 
 ## Windows
 
-A new window opens on the file you are in, at the place you are at, and
-takes the keys. From then on it is its own: `:open`, the file picker, the
-Explorer and the Buffers panel change the file in the window you are in and
-no other, so two windows can show two files, or two places in one.
+A new window opens on the file and place you are at, and takes the keys.
+`:open`, the file picker, the Explorer and the Buffers panel change the file
+in the window you are in and no other.
 
 ```
 C-w v                  a window beside this one
@@ -90,74 +78,57 @@ vim's size keys (`=` `+` `-` `<` `>` `_` `|`) are in the first table, since
 they are the same under both keymaps (see [Sizes](#sizes)). Its tab,
 preview-window and tag keys are not there.
 
-The words are positions, not directions: on a vertical page, where the text
-itself runs down the columns, "beside" still means side by side and "below"
-still means under. A window opened beside the one you are in goes to its
-right, on a vertical page too (with vim's keys, to its left, as in vim), and
-switching the layout never moves a window. A click in a window gives it the keys, a preview too. In helix's `␣wn` group, `h` `j`
-`k` `l` open a blank window on that side, and `H` `J` `K` `L` open one with
-the buffer picker in it. A preview always opens on the
-right.
+"Beside" and "below" are positions, not directions: on a vertical page they
+still mean side by side and under. A window opened beside goes to the right,
+on a vertical page too (with vim's keys, to the left, as in vim); a preview
+always opens on the right, and switching the layout never moves a window. A
+click in a window, a preview too, gives it the keys. In helix's `␣wn` group,
+`h` `j` `k` `l` open a blank window on that side, and `H` `J` `K` `L` open one
+with the buffer picker in it.
 
-Windows side by side, or one above another, share the room equally until you
-size one (see [Sizes](#sizes)), as in vim and helix, and you may go on
-splitting until a window would be too narrow for its text. `C-w q` and `:q`
-close the window you are in and the others share its room; the file stays
-open, changes and all. The keys go back to the window you were in
-before this one, as in VS Code and tmux. If that window has closed too, they
-go to the window that takes the room, as in vim. In the last window `:q` works as usual (see
-[Saving and quitting](./files.md#saving-and-quitting)); a window showing a
-preview is a window like any other, so beside one `:q` and `␣wq` close only
-the window you are in. `C-w o` keeps the
-window you are in and closes the rest.
+As in vim and helix, windows share the room equally until you size one
+([Sizes](#sizes)), and you may split until a window would be too narrow for
+its text. Closing a window ([Saving and quitting](./files.md#saving-and-quitting))
+sends the keys back to the window you were in before, as in VS Code and tmux,
+or, if that one has closed too, to the window that takes the room, as in vim.
+A window showing a preview is a window like any other, so `␣wq` beside one
+closes only the window you are in.
 
-The tabs along the top are the open files, one each, whatever the windows show,
-and the previews (see [Preview in a real typesetter](../writing/page.md#preview-in-a-real-typesetter-preview)).
+The tabs along the top are the open files, one each, whatever the windows
+show, and the previews ([Preview in a real typesetter](../writing/page.md#preview-in-a-real-typesetter-preview)).
 The file of the window you are in is lit; a file another window shows is
 underlined. Two open files of one name show the folders that tell them apart,
 `ch01/index.md` and `ch02/index.md`, on the tabs, in `Space b` and in the
-buffers sidebar; the status line keeps the bare name. `:bc` closes a file: every window that was showing it, the one you
-are in too, goes back to the file it showed before (a new window starts with
-the history of the one it was split from); with none to go back to, the one
-you are in shows the next file, and another window closes. `:bc` on a preview
-closes the preview the same way.
+buffers sidebar; the status line keeps the bare name. `:bc` closes a file (or
+a preview): every window showing it goes back to the file it showed before (a
+new window starts with the history of the one it was split from); with none to
+go back to, the one you are in shows the next file, and another window
+closes.
 
-Every window names its file on its own status line (see [Status lines](#status-lines)).
 A window you are not in keeps all of its ink, as in vim and helix;
 `[theme] inactive` below 100 dims it. Each window keeps its own scroll, and
-long lines fold to each window's own width. A window showing a table keeps it
-as a table, with its own scroll and the cell you left it on (see
-[Tables](../writing/tables.md)).
+long lines fold to its own width. A window showing a table keeps it as a table, with its own scroll and
+the cell you left it on ([Tables](../writing/tables.md)). `ye -r` brings the
+windows, their sizes and the sidebars back
+([Sessions](./files.md#sessions-r-and-resume)).
 
-The session remembers the windows, their sizes and the sidebars, so `ye -r`
-opens them as you left them (see "Sessions" in [Files](./files.md)).
-
-Some commands use another window to show you something without moving you:
-
-- `:table-find column` shows a table's hits there (see
-  [Tables](../writing/tables.md));
-- `:git-show` opens the committed copy of the file there, read-only (see
-  [Files, saving and changes](./files.md)).
-
-They use the window next to yours, opening one below if there is none.
+`:table-find column` ([Tables](../writing/tables.md)) and `:git-show`
+([Files](./files.md#git-show)) show their answer in the window next to yours
+without moving you, opening one below if there is none.
 
 ### Sizes
 
-A window's size is changed from the keyboard or with the mouse, by the cell.
+The size keys are in the [first table](#region-keys), and these commands go
+with them:
 
 ```
-C-w +   C-w -          a row taller, shorter          5 C-w +  five rows
-C-w >   C-w <          a column wider, narrower       5 C-w >  five columns
-C-w _                  as tall as the others allow    12 C-w _  twelve rows
-C-w |                  as wide as the others allow    40 C-w |  forty columns
-C-w =                  every row and column equal again
 :window-width 40       forty columns; +5 and -5 change it; bare, it says the width
 :window-height 12      twelve rows of text; vim's :resize, :res
 :window-equal          the same as C-w =
 ```
 
-These are vim's keys with vim's counts, and they do the same under the helix
-keys, where they are an item of the flavour (`window_sizes`; see
+These are vim's keys with vim's counts (`5 C-w +`, `40 C-w |`), and they do
+the same under the helix keys, where they are an item of the flavour (`window_sizes`; see
 [The yumete flavour](../reference/flavor.md)). The count goes before `C-w`;
 under the vim keys it can follow it too, `C-w 5 +`, and a count before and one
 after multiply, as in vim.
@@ -178,10 +149,9 @@ width, as in vim. `C-w _` and `C-w |` without a count leave every other
 window of the row at that smallest size. A size the window already has
 changes nothing, and a row nobody has sized stays one.
 
-With the mouse, drag the `│` between two windows side by side; the two `⣿` at
-its middle mark it as a handle, and any row of it will do. Between two windows
-one above the other, drag the upper window's status line, anywhere along it;
-the status line of the lowest window has nothing under it to size. Only the
+With the mouse, drag the `│` between two windows side by side, at any row
+(the `⣿` at its middle marks it), or the status line of the upper of two
+windows one above the other. Only the
 two windows either side of the edge change, and the edge beside a column of
 windows moves the whole column. A drag that begins in the text is a selection
 as always. A double click on an edge shares that row or column equally again.
@@ -203,9 +173,8 @@ swapping moves the windows and not the sizes.
 ### Zoom
 
 `C-w m` or `:window-zoom` lays the window you are in over the whole text
-area. The other windows are not drawn, the layout and every size are kept,
-and the same key brings them back; `:window-zoom on` and `:window-zoom off`
-say which you want. The zoomed window's status line says which window it is,
+area, keeping the layout and every size; the same key brings the others back,
+and `:window-zoom on` and `off` say which you want. The zoomed window's status line says which window it is,
 as in `zoom 2/3`. With one window there is nothing to zoom.
 
 Going to another window ends the zoom first, and so does anything that
@@ -219,8 +188,8 @@ sidebars and leaves the windows as they are, and the two can be on together.
 
 ### Status lines
 
-Every window has its own status line at its foot. The window with the keys
-shows the whole line: mode, the language-server cell (see
+Every window has its own status line. The window with the keys shows the
+whole line: mode, the language-server cell (see
 [Language servers](languages.md)), input method, file name, `[+]`, the file's marks,
 position, count and code point; with more than one selection it adds `2/5`,
 and after `/`, `n` or `N` the match the cursor is in, `[3/17]`. The other
@@ -234,8 +203,8 @@ status line; its frame reaches the command line. The command line stays one,
 across the screen; its right end shows the keys typed so far, `@q` while a
 macro is being recorded, and `[preview]` while a preview server runs.
 
-Rest the mouse on a cell that is too narrow for what it stands for, and a small
-panel shows the rest: the file's whole path over the file name, the language
+Resting the mouse on a cell too narrow for what it stands for shows the rest
+in a small panel: the file's whole path over the file name, the language
 server's command and environment over its cell, a whole message over a cut
 one. The same works on a sidebar row cut short, a problem sign in the gutter
 or at a line's end, and a mark on the scrollbar. Resting on the input method's
@@ -246,18 +215,15 @@ another cell puts the panel away, and it does not come back until the mouse
 moves to another cell. `[editor] mouse_hover = false` turns this off, and
 `mouse_hover_delay` (500 ms) sets how long the mouse rests first.
 
-The text itself does not answer, so a panel never covers what you are reading.
-`[editor] mouse_hover_text = true` changes that: the mouse resting on a word
-shows, in a panel beside the word, what `Space k` would show there. That is the
-word's wiki entry in prose and the language server's documentation in code.
-The cursor, the selection and the sidebar do not move, and the panel goes away
-when the mouse leaves the word. It is off unless you turn it on, and it needs
-`mouse` and `mouse_hover` on.
+The text itself does not answer. With `[editor] mouse_hover_text = true`
+(off by default; it needs `mouse` and `mouse_hover` on) the mouse resting on a
+word shows beside it what `Space k` would: the wiki entry in prose, the
+language server's documentation in code. Nothing moves, and the panel goes
+away when the mouse leaves the word.
 
 ## Sidebars
 
-There is one sidebar on each side, and each holds one panel at a time. The
-left sidebar holds five panels, and `Tab` steps through them:
+The left sidebar holds five panels, and `Tab` steps through them:
 
 | Panel | Shows | Opened with |
 | --- | --- | --- |
@@ -267,7 +233,7 @@ left sidebar holds five panels, and `Tab` steps through them:
 | Search | the search panel | `Space /`, `:sidebar-search` |
 | Links | the links into and out of the current file (see [Links](../writing/links.md)) | `:links`, `:sidebar-links` |
 
-The right sidebar holds one panel, **Info**, described below.
+The right sidebar holds one, [Info](#the-info-panel).
 
 With the mouse, the cell at each end of the tab line opens or closes that
 side's sidebar. Its arrow says which way the edge will move: `>` on the left
@@ -288,8 +254,8 @@ it. `Space e` and `Space f` are pickers, not the Explorer panel; see
 
 ### Keys in a sidebar
 
-When a sidebar has the keys, the command line lists the keys it takes (the
-status line, with `command_line = false`), including how to get back.
+A sidebar with the keys lists them on the command line (the status line,
+with `command_line = false`).
 
 | Key | Action |
 | --- | --- |
@@ -304,17 +270,14 @@ status line, with `command_line = false`), including how to get back.
 | `C-w` | the region keys, as in the text |
 | `:` `Space` | the command line and the `Space` menu, as in the text |
 
-`q` and `C-w w` both leave the sidebar without closing it. The way to close
-it is `C-w q` (or `C-w e` / `C-w i`). `Esc` does not close a sidebar: it is
-kept for leaving a box you are typing in.
-
-Choosing a file or a heading with `Enter` takes you there and gives the keys
-back to the text.
+`C-w w` also leaves without closing; `C-w q`, `C-w e` or `C-w i` closes it.
+`Esc` does not close a sidebar: it leaves a box you are typing in. `Enter` on
+a file or a heading takes you there and gives the keys back to the text.
 
 ### The frame
 
-A sidebar that has the keys is framed in a double gold line. One that does
-not has a thin grey frame. The panel's name is on the top edge. When a side
+A sidebar that has the keys is framed in a double gold line, one that does
+not in a thin grey one. The panel's name is on the top edge. When a side
 holds more than one panel, the bottom edge lists them in the order `Tab`
 walks, for example `Tab Explorer>Buffers>Outline>Search`.
 
@@ -328,8 +291,8 @@ With the mouse, drag the sidebar's inner border, marked `⣿`. The width jumps
 between the same five steps as you drag, to the one that would come out
 nearest; it stops at 1/10 and never closes the sidebar.
 
-The width belongs to the side, not to the panel. Switching panels with `Tab`,
-or closing and reopening the sidebar, keeps it.
+The width belongs to the side, not to the panel, and outlasts `Tab` and
+closing the sidebar.
 
 The text always keeps at least a third of the window, and never less than 24
 columns. When both sidebars are open on a small window they shrink together
@@ -384,10 +347,8 @@ no such row. It is off by default; the session keeps it once you turn it on.
 
 ## The Info panel
 
-The right sidebar holds one panel, Info, which shows one kind of answer at a
-time about what is under the cursor. Its title says which one it is showing.
-Each kind has a lower-case key that floats a small window beside the text and
-an upper-case key that puts the same answer in the sidebar:
+Info shows one kind of answer at a time about what is under the cursor, and
+its title says which:
 
 | Kind | Float | Sidebar |
 | --- | --- | --- |
@@ -398,17 +359,15 @@ an upper-case key that puts the same answer in the sidebar:
 | the record (table row details) | `Space i` | `Space I` |
 | the wiki entry for the name under the cursor | | `:sidebar-info` |
 
-None of these take the keys: the cursor stays in the text and you keep
-typing. When an answer is too long to read at a glance, `C-w w` walks into the
-sidebar, and `j` `k` `J` `K` `g` `G` scroll it. In the change view, `u` puts
+None of these take the keys. `C-w w` walks into the sidebar, where `j` `k`
+`J` `K` `g` `G` scroll it. In the change view, `u` puts
 back what the block was before and `y` copies the old text. In the character
 info, `y` copies the whole answer as text, both in the popup and in the sidebar.
 Documentation, diagnostics, a change or a wiki entry too long for the sidebar
 also scrolls from the text with `PageUp`, `PageDown`, `C-u` and `C-d`, as a
 float does, and the command line names those keys while they scroll it.
 
-A character info answer is about the character you asked about. Move the cursor
-off it and the answer goes away.
+A character info answer goes away when the cursor leaves the character.
 
 ## Related
 
