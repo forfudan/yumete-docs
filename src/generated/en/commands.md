@@ -163,6 +163,7 @@
 | `:normal` `:norm` | `<keys>` | run keys as though typed in Normal mode; with a range, from the start of each line; ! leaves your own key bindings out |
 | `:align` | `<character>` | align the selected lines on a character (= by default) |
 | `:trim` |  | take the trailing spaces and tabs off every line; in Markdown two or more spaces stay as two (a line break), and code blocks are left alone |
+| `:template` | `<template name>` | put a template in at the caret, in place of the selection; with no name, pick one from a list |
 | `:sort` | `-r｜-i｜n｜u …` | sort several selections' texts, else the selected lines or every line; by code point, -r reversed, -i ignoring case, n by number, u unique |
 | `:sort-sections` | `-k pinyin｜unicode｜number  -l 2-3  -r  --under` | order sibling sections by heading, each with its body and subsections; -k by pinyin (default), unicode or number, -l which levels, -r reversed, --under only the sections under the cursor's |
 | `:split-join` |  | put the items in the brackets around the cursor one per line, or join them back |

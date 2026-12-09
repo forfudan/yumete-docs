@@ -251,6 +251,49 @@ runs to the end of the file. Front matter is trimmed like any other text.
 `:trim` does the same to the current file at once, with or without an
 `.editorconfig`, and says how many lines it changed.
 
+## Templates
+
+A template is a plain text file a new file starts from. Keep them in
+`templates/` beside your `config.toml` (`~/.config/yumete/templates/`), or
+in a project's `.yumete/templates/`; a project's template comes before
+yours of the same name. A template's name is its file name.
+
+When you open a file by a name that does not exist yet — `ye 第三章.md`,
+`:e 夜雨.md`, `:vsplit 夜雨.md` — and there is a template called
+`new.` and that file's extension (`new.md` for `第三章.md`), the file starts
+with it filled in:
+
+```markdown
+# {{title}}
+
+{{cursor}}
+
+<!-- {{date:YYYY年M月D日}} {{time}} -->
+```
+
+| Placeholder | Is |
+| --- | --- |
+| `{{title}}` | the file's name without its extension, as written: `第三章 夜雨` for `第三章 夜雨.md`; empty in a buffer with no name |
+| `{{date}}` | today's date, `2026-12-09` |
+| `{{date:FORMAT}}` | today's date in `FORMAT`: `YYYY` `YY` `MM` `M` `DD` `D` `HH` `mm` are the year, month, day, hour and minute, and everything else is copied, so `{{date:YYYY年M月D日}}` is `2026年12月9日` |
+| `{{time}}` | the time, `21:05` |
+| `{{cursor}}` | where the cursor lands; only the first one counts |
+
+Anything else between `{{` and `}}` is left as written, and nothing in a
+template is run. The cursor lands at `{{cursor}}`, or at the top without
+one. The file counts as unchanged, so `:q` asks nothing, and nothing is
+written until `:w`. An existing empty file, a buffer with no name, text
+piped in with `ye -` and a file a recovery copy brings back are never
+filled, nor is a file `:file-new` makes, which is on disk from the start.
+
+`:template <name>` puts a template in at the cursor in any file, in place
+of the selection if there is one, as one step `u` takes back. The cursor
+lands at `{{cursor}}`, or after what went in. A name without its extension
+is enough: `:template new` takes `new.md` in a Markdown file and `new.typ`
+in a Typst one when there are both. `:template` alone lists the templates,
+a project's marked, with the highlighted one shown beside the list. A
+template goes in with the file's line endings, whichever its own are.
+
 ## When the file changes outside
 
 Another program can change a file you have open: a git checkout, a sync
