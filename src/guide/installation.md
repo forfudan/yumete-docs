@@ -10,9 +10,8 @@ Silicon, Linux on x86_64 and aarch64, and Windows on x86_64.
 brew install forfudan/tap/yumete
 ```
 
-This puts `yumete` and `ye` on your `PATH`. `brew upgrade` keeps them current.
-The tap has no build for Intel Macs; on one of those,
-[build from source](#building-from-source).
+`brew upgrade` keeps it current. The tap has no build for Intel Macs; on one of
+those, [build from source](#building-from-source).
 
 ## Scoop (Windows)
 
@@ -20,9 +19,6 @@ The tap has no build for Intel Macs; on one of those,
 scoop bucket add forfudan https://github.com/forfudan/scoop-bucket
 scoop install yumete
 ```
-
-Scoop makes a shim for each name, so `yumete` and `ye` both work in any
-terminal.
 
 ## Release archives
 
@@ -66,9 +62,7 @@ Chinese as soon as it is installed (see [The input method](../writing/ime.md)).
 The other schemes come from the data of the Yume input method.
 
 If the Yume input method is installed on the same machine, yumete finds its data
-on its own. Nothing else to do.
-
-If the data is somewhere else, name the directory in your
+on its own. If the data is somewhere else, name the directory in your
 [configuration](./configuration.md):
 
 ```toml
@@ -89,8 +83,7 @@ You need:
 
 - a stable Rust toolchain (`rustup` is the usual way to get one);
 - a checkout of the `yume` repository (the input method engine)
-  **beside** this one, as `../yume`. The input method crate depends on it by
-  that path, fixed in `Cargo.toml`, so nothing builds without it there.
+  **beside** this one, as `../yume`; nothing builds without it there.
   (`YUME_ROOT` only tells `scripts/build.sh` where yume's source tables are.)
 
 The `yume` repository is not public. If you cannot clone it, use one of the
@@ -102,10 +95,9 @@ cd yumete
 scripts/build.sh --no-data
 ```
 
-`scripts/build.sh` builds a release binary and leaves it at the repository root
-as `./yumete`. It then links `~/.local/bin/yumete` and `~/.local/bin/ye` to it,
-so both names run the build you just made, from any directory. It prints a
-warning if that directory is not on your `PATH`.
+`scripts/build.sh` builds a release binary at the repository root as
+`./yumete`, links `~/.local/bin/yumete` and `~/.local/bin/ye` to it, and warns
+if that directory is not on your `PATH`.
 
 | Option | What it does |
 | --- | --- |
@@ -128,9 +120,8 @@ type Chinese characters; the next build tries the download again.
 
 Run the same script under Git Bash (it comes with Git for Windows) or MSYS2, not
 PowerShell. The binary is `yumete.exe`, data goes to `%APPDATA%\yumete`, and the
-global `yumete` and `ye` are copies rather than links, since a link needs
-Developer Mode, and each build overwrites them. A copy is only as new as the
-last build that made it.
+global `yumete` and `ye` are copies rather than links, which each build
+overwrites.
 
 ## Next
 
