@@ -26,8 +26,6 @@ j = { k = "normal_mode" }        # jk under helix only
 ```
 
 `[keys.helix]` and `[keys.vim]` each take `normal`, `select` and `insert`.
-`:keymap-actions` lists every action with its keys under helix, under vim,
-and the ones you bound yourself, the keymap in force in bold.
 
 Normal mode's keys go under `[keys.normal]`, select mode's under
 `[keys.select]`, and Insert mode's under `[keys.insert]`, where a key no
@@ -40,10 +38,11 @@ j = { k = "normal_mode" }   # jk leaves Insert mode; a j alone is typed
 ```
 
 Select mode takes every `[keys.normal]` line too, so `[keys.select]` is only
-for what should differ there. (In helix the two are separate and a
-Normal-mode line does nothing after `v`.) Bindings are read from the global
-file only; a project's `.yumete/config.toml` cannot hold them, because a
-binding can run a command line. Run `:reload-config` after editing, or restart.
+for what should differ there. (In helix the two are separate and a Normal-mode
+line does nothing after `v`.) Bindings are read from the global file only
+([What a project file cannot
+set](./configuration.md#what-a-project-file-cannot-set)). Run `:reload-config`
+after editing, or restart.
 
 ## The right-hand side
 
@@ -59,9 +58,6 @@ Each right-hand side says which of three kinds it is.
 `no_op` is the action that does nothing. Binding a key to it unbinds the key,
 and takes it off its group's menu.
 
-Prefer an action name when one exists. A name says what the key does, and it
-keeps meaning that even if the default key for it moves.
-
 `:keymap-actions` lists every action with the name to write, what it does, its
 keys under helix and under vim (the keymap in use in bold, without the keys you
 have bound to something else), and the keys you bound to it yourself. Every
@@ -72,9 +68,8 @@ vim's `X` even when you use helix's keys.
 The names follow helix's, so `move_visual_line_down`, `goto_file_start` and
 `yank` are what you would guess.
 
-A bare word that is not an action name is refused. yumete reports it at startup
-and does not install that binding, so a typo such as `"delete_slection"` never
-types its own letters into your text. To bind a run of keys, write the `@`.
+A bare word that is not an action name, such as `"delete_slection"`, is
+reported at startup and not bound; a run of keys needs its `@`.
 
 ## The left-hand side
 
@@ -106,8 +101,7 @@ helix's names for keys work as well: `ret`, `space`, `tab`, `backspace`, `del`,
 `minus`, the arrows and the rest, so `ret = "open_below"` binds Enter. Any
 other word on the left is a run of keys.
 
-`Esc` cannot be bound. It is how you let go of a run of keys you started by
-mistake, and a keymap without it would have no way out.
+`Esc` cannot be bound.
 
 ## Groups
 
@@ -205,8 +199,8 @@ are gone.
 
 ## Prompts, pickers, sidebars and previews
 
-The keys of the command line, the pickers, the sidebars and a preview window have names too,
-which helix's do not. Each place has its own table:
+The keys of the command line, the pickers, the sidebars and a preview window
+have names too, which helix's do not. Each place has its own table:
 
 ```toml
 [keys.prompt]               # :, /, ::, and the query of a picker
@@ -242,25 +236,25 @@ A picker takes the prompt's keys as well, for its query, and so does a box of
 the search panel; their own win where both bind a key. Under the helix keymap a
 picker's `Home`/`End` go to the first/last entry and `C-d`/`C-u` page, as in
 helix; under vim they stay the query's. `C-s`/`C-v` open the entry in a split
-below/beside, and `C-t` hides or shows the preview. A line binds one key, to a command from that place's list, a
-command line (`":write"`) or keys (`"@hello"`), and `no_op` unbinds a key.
-Where a name is also a Normal or Insert command (`move_char_left`,
-`page_down`), it does the same thing in that place.
+below/beside, and `C-t` hides or shows the preview. A line binds one key, to a
+command from that place's list, a command line (`":write"`) or keys
+(`"@hello"`), and `no_op` unbinds a key. Where a name is also a Normal or
+Insert command (`move_char_left`, `page_down`), it does the same thing in that
+place.
 
 Your own keys follow you in. A `[keys.normal]` line of one key whose command a
-sidebar or a preview also has works there too, and a `[keys.insert]` line works in the
-command line and the pickers in the same way. With `n = "move_line_down"` in
-`[keys.normal]`, `n` walks the file tree as well as the text, and with
-`"C-h" = "jump_view_left"`, `C-h` also leaves a preview window. Such a line
-takes the key from the place's defaults, as a global setting reaches every
-project until a project's own file says otherwise; the place's own table
+sidebar or a preview also has works there too, and a `[keys.insert]` line works
+in the command line and the pickers in the same way. With `n =
+"move_line_down"` in `[keys.normal]`, `n` walks the file tree as well as the
+text, and with `"C-h" = "jump_view_left"`, `C-h` also leaves a preview window.
+Such a line takes the key from the place's defaults; the place's own table
 still wins, so `[keys.preview] J = "next_page"` gives a preview its `J` back.
 The defaults never come over: Normal mode's `J` joins lines, but a sidebar's
 `J` still pages and a preview's `J` turns a page. A line of more than one key
 (`gh`) stays in the text, so a preview's `gg` still goes to the top, except one
 that starts with Space (`"<space>j"`), which works in a preview window too: its
-second key is the line's, not the page's. `no_op` in `[keys.normal]` unbinds the
-key in the text only. To turn this off:
+second key is the line's, not the page's. `no_op` in `[keys.normal]` unbinds
+the key in the text only. To turn this off:
 
 ```toml
 [keys]
@@ -318,13 +312,13 @@ and each key it changes.
 
 ## Checking your bindings
 
-A binding that yumete cannot use is reported at startup and by
-`:check-config`, and only that line is skipped: a misspelt name, a right side
-that is not a command, a list or a table, a line of `[keys.prompt]`,
-`[keys.picker]`, `[keys.picker_list]`, `[keys.sidebar]` or `[keys.preview]` with more than one key, or a table under
-`[keys]` that yumete does not read. Opening the config file in yumete marks the line in the gutter;
-`Space l` shows why. See
-[When the config is wrong](./configuration.md#when-the-config-is-wrong).
+A binding that yumete cannot use is reported at startup and by `:check-config`,
+and only that line is skipped: a misspelt name, a right side that is not a
+command, a list or a table, a line of `[keys.prompt]`, `[keys.picker]`,
+`[keys.picker_list]`, `[keys.sidebar]` or `[keys.preview]` with more than one
+key, or a table under `[keys]` that yumete does not read. Opening the config
+file in yumete marks the line in the gutter; `Space l` shows why. See [When the
+config is wrong](./configuration.md#when-the-config-is-wrong).
 
 The [helix](../reference/keymap-helix.md) and [vim](../reference/keymap-vim.md)
 keymap pages list every key of each, and
