@@ -1,9 +1,7 @@
 # Registers
 
-A register holds text you have yanked or deleted, ready to paste. yumete keeps one
-unnamed register, any number of named ones, and a history of what the unnamed one held.
-The system clipboard is separate: it is the `+` and `*` registers, and it has its own
-keys.
+yumete keeps one unnamed register, any number of named ones, and a history of what the
+unnamed one held. The system clipboard is the `+` and `*` registers, with its own keys.
 
 ## The unnamed register
 
@@ -19,10 +17,9 @@ With no register named, these keys use the unnamed one:
 | `C-r "` (Insert) | insert the register's text at the cursor |
 | `C-r C-r "` / `C-r C-o "` / `C-r C-p "` (Insert, vim keymap) | insert the text literally / put it as `P` does, a block as a block / the same, fixing the indent of whole lines |
 
-If you would rather `d` and `c` left the register alone, `:keymap-yumete-flavor full`
-swaps them with `A-d` and `A-c` (helix keymap). Set `flavor = "full"` under `[keys]`
-to make that the default, or `delete_keeps_register = true` under
-`[keys.flavor_items]` for this item alone.
+`:keymap-yumete-flavor full` swaps `d` and `c` with `A-d` and `A-c` (helix keymap);
+`flavor = "full"` under `[keys]` makes that the default, and
+`delete_keeps_register = true` under `[keys.flavor_items]` sets this item alone.
 
 Under the vim keymap a paste leaves a cursor, not the pasted text selected. The cursor
 goes to the last character pasted when the text is part of one line, to the first
@@ -34,15 +31,9 @@ selections puts each piece back in its place.
 
 ## Named registers
 
-Type `"` and a character before a yank, delete or paste to use that register instead:
-
-- `"ay` yanks the selection into register `a`.
-- `"ap` pastes from register `a`.
-- `"bd` deletes the selection into register `b`.
-- `C-r a` in Insert mode inserts register `a`.
-
-Any character can name a register, and three names are special, as in helix and
-vim:
+`"` and a character before a yank, delete or paste names a register (`"ay`, `"ap`,
+`"bd`; `C-r a` in Insert mode). Any character can name one, and these are special, as
+in helix and vim:
 
 - `_` keeps nothing. `"_d` deletes without changing what `p` pastes.
 - `+` and `*` are the system clipboard. `"+y` copies the selection out of the
@@ -73,8 +64,8 @@ then `p` pastes that line. `:reg` opens the picker below.
 
 ## Earlier yanks
 
-Every yank or delete into the unnamed register replaces what was there, but the last 16
-are kept. `Space "` or `:clipboard` opens a picker of everything that can be pasted:
+The last 16 yanks and deletes into the unnamed register are kept. `Space "` or
+`:clipboard` opens a picker of everything that can be pasted:
 
 - the system clipboard, first
 - the unnamed register's history, newest first, numbered from `0`
@@ -104,10 +95,12 @@ A macro is kept in a register, as text. Under the helix keymap `Q` records and
 `qA` adds to it, `@a` plays it, `@@` plays the last one played again, and `Q`
 plays the last one recorded.
 
-The keys are written as helix writes them, under both keymaps: a character as
-itself, any other key in angle brackets, so `ihello` then `Esc` is
-`ihello<esc>`. `"ap` pastes a macro to read or change, and a line yanked into
-a register plays as keys. A line break in it is `Enter`, as in vim. Chinese typed through the built-in input method is recorded as the characters it committed, so the macro types them back with no input method; under the vim keymap a paste from the terminal in Insert mode or at a prompt is recorded the same way.
+The keys are written as helix writes them, under both keymaps: `ihello` then `Esc`
+is `ihello<esc>`. `"ap` pastes a macro to read or change, and a line yanked into a
+register plays as keys, a line break as `Enter`, as in vim. Chinese typed through the
+built-in input method is recorded as the characters it committed, so the macro types
+them back with no input method; under the vim keymap a paste from the terminal in
+Insert mode or at a prompt is recorded the same way.
 
 | Key | Written |
 | --- | --- |

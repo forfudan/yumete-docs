@@ -1,9 +1,8 @@
 # Why it works this way
 
-Some of yumete's defaults look like small choices but were weighed against what
-users of other editors have said: what they asked for, what they turned off,
-what they complained about. This page keeps those reasons and the threads they
-came from, so the feature pages can stay short.
+Some of yumete's defaults were weighed against what users of other editors
+asked for, turned off and complained about. This page keeps those reasons and
+the threads they came from.
 
 ## The scrollbar keeps its column
 
@@ -19,9 +18,8 @@ file fits and there is nothing to draw ([Page and wrap](/writing/page)).
   ([helix #2210](https://github.com/helix-editor/helix/issues/2210));
   `:view-scrollbar off` gives it back.
 
-The thumb is sized from an estimate of the file's rows on screen, worked out
-from each line's width at the wrap width. Counting characters instead made the
-thumb grow and shrink as you scrolled past blank lines and headings; wrapping
+The thumb is sized from an estimate of the file's rows on screen: counting
+characters made it grow and shrink past blank lines and headings, and wrapping
 the whole file exactly would cost hundreds of milliseconds on a long one.
 
 ## The scrollbar marks only what you asked for
@@ -41,7 +39,6 @@ Changes and language-server problems are there but off
 - Users "didn't understand what the colored marks on the scrollbar mean"
   ([Zed](https://github.com/zed-industries/zed/pull/42130)), so the page
   that describes the marks gives a legend.
-- A mark is drawn as a thin glyph beside the thumb, never over it.
 
 ## End-of-line diagnostics are off
 
