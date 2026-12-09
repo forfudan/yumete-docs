@@ -2,12 +2,8 @@
 
 yumete can set a page vertically, the way Chinese and Japanese books are set
 (縱書): characters run from top to bottom, and each new column stands to the
-left of the one before. It is a way of looking at the file. The file on disk
-stays an ordinary text file, and `:w` writes exactly what you typed.
-
-A terminal cell is about twice as tall as it is wide, so one full-width
-character in two cells is a square. Stack those squares and you get a column
-that reads like a printed page:
+left of the one before. It is a way of looking at the file: `:w` writes
+exactly what you typed.
 
 <!--@include: ../generated/en/screens/vertical.html-->
 
@@ -23,16 +19,12 @@ that reads like a printed page:
 
 Two kinds of file are always set across:
 
-- **Program files.** Open a `.rs` or `.py` and the page stays horizontal.
-  Indentation is part of the syntax there, and line numbers and diagnostics
-  need one line to a row. `:vertical` says so on the status line and changes
-  nothing else: switch back to your manuscript and it is still vertical.
-- **Tables.** A file opened with `--table` is a grid, and a grid is always
-  horizontal.
+- **Program files** (`.rs`, `.py`…): `:vertical` says so on the status line and
+  changes nothing else; your manuscript stays vertical.
+- **Tables**: a file opened with `--table`.
 
-On the status line and in messages, a column is called a **縱** (*zong*). Here
-"line" and "column" each have two meanings, so the column gets a name of its
-own. A paragraph is one line of the file. A long paragraph wraps into as many
+On the status line and in messages, a column is called a **縱** (*zong*). A
+paragraph is one line of the file. A long paragraph wraps into as many
 columns as it needs and runs on from the foot of one column to the head of
 the next.
 
@@ -60,10 +52,11 @@ By default a column is as long as the window is tall. To set your own length:
 :view-wrap-height           say how long a column is
 ```
 
-The length can be 8 to 64; a smaller number is raised to 8 and a larger one lowered to 64, and the status line says so. The setting is
-`zong_length` under `[editor]` (`0` follows the window). A column never runs
-past the bottom of the window, whatever number you give. `:view-wrap-width` is the
-horizontal measure and does nothing to a vertical page.
+The length can be 8 to 64; a smaller number is raised to 8 and a larger one
+lowered to 64, and the status line says so. The setting is `zong_length` under
+`[editor]` (`0` follows the window). A column never runs past the bottom of the
+window, whatever number you give. `:view-wrap-width` is the horizontal measure
+and does nothing to a vertical page.
 
 Two more settings shape the columns:
 
@@ -77,8 +70,7 @@ Two more settings shape the columns:
 
 ## Moving
 
-The page has turned ninety degrees, and by default `h` `j` `k` `l` turn with
-it. Each key goes where it points:
+By default `h` `j` `k` `l` turn with the page, each going where it points:
 
 | Key | Vertical page |
 | --- | --- |
@@ -91,8 +83,7 @@ it. Each key goes where it points:
 | `C-d` `C-u` | half a page onward / back, across the columns |
 | `C-f` `C-b` | a whole page |
 
-`j` at the foot of a column carries on at the head of the next one, so you can
-walk a whole paragraph with one key.
+`j` at the foot of a column carries on at the head of the next one.
 
 The mouse wheel turns the page sideways, three columns a notch, and leaves the
 cursor where it is until scrolloff pushes it along. `:wheel 5`
@@ -110,8 +101,7 @@ With `logical`, the four letters mean what they mean on a horizontal page:
 `h` and `l` are a character back and a character on, `j` and `k` are the next
 and previous line. A line here is a column, so `j` steps to the column on the
 left. A count or an operator then means the same thing in both layouts: `3j`
-is three lines and `d2l` is two characters, whichever way the page points.
-Choose this if you record macros or switch layouts often. The setting is
+is three lines and `d2l` is two characters. The setting is
 `vertical_keys` under `[editor]`.
 
 The setting changes only those four letters:
@@ -119,10 +109,8 @@ The setting changes only those four letters:
 - **The arrow keys always point.** `↓` is one character down the column and
   `←` is the column on the left, under either setting.
 - **Key bindings you write mean the logical keys.** `"x" = "@dl"` in
-  `[keys.normal]` deletes one character under either setting. Only the keys
-  your own hand presses are turned.
-- `gh` `gl` `gj` `gk` do not change. A paragraph and its two ends do not point
-  anywhere.
+  `[keys.normal]` deletes one character under either setting.
+- `gh` `gl` `gj` `gk` do not change.
 
 Under the vim keymap, whether `h` and `l` cross the end of a paragraph follows
 `which_wrap`, as it does in vim.
@@ -146,9 +134,8 @@ crowded, Chr is the part left out.
 ### Paragraph numbers
 
 Each paragraph's number stands above its first column, two digits to a row, so
-`1280` takes two rows. Two numbers side by side could run together, so every
-other number is a step dimmer. Odd and even follow the paragraph number, so the
-pattern does not crawl as you scroll. The number of the paragraph the cursor is
+`1280` takes two rows. Every other number, by paragraph number, is a step
+dimmer. The number of the paragraph the cursor is
 in has the theme's accent colour. A `~` marks the empty line at the end of the
 file. `:view-numbers-fill on` gives the number band a ground of its own.
 
@@ -162,7 +149,7 @@ On a vertical page the scrollbar is the bottom row, and it runs right to left:
 the start of the file is at the right, and the thumb moves left as you read on.
 It marks what the horizontal bar marks, the same marks show the same panel
 under the mouse, and dragging the thumb turns the page. It takes the row the
-page already keeps free below a full column, so no column gets shorter.
+page already keeps free below a full column.
 
 ## What the page does on its own
 
@@ -207,8 +194,8 @@ between two columns. The horizontal page follows the same rules.
 Latin letters and digits stand one to a row, against the right side of the
 cell, so they line up with the right edge of the Chinese characters.
 
-A short run of them can be set across inside one cell instead, so a year reads
-as one number and not as a stack of digits. This is tatechuyoko (縱中橫):
+A short run of them can be set across inside one cell instead, tatechuyoko
+(縱中橫):
 
 ```toml
 [editor]
@@ -218,13 +205,10 @@ tatechuyoko = 4    # 0 is off; 2 to 8 is the longest run set across
 It is off by default, so every run is set the same way; `4` covers years
 (`1997`) and chapter numbers (`第12章`).
 
-- **A run is set across whole, or not at all.** Half of `1997` in one cell and
-  half in the next would read as `19` and `97`.
-- **A run of 2 fits the cell exactly**, so the grid is not disturbed. This is
-  how Japanese books set two-digit numbers.
+- **A run is set across whole, or not at all.**
+- **A run of 2 fits the cell exactly.**
 - **A run of 3 or more is wider than the cell.** It borrows the gap to its
-  left, and only that column moves over. A few years and acronyms on a page
-  cost little; if a page is full of long runs, set it back to `2`.
+  left, and only that column moves over.
 - **A run longer than the setting** is stacked one character to a row.
 
 The cursor still moves one character at a time. Press `j` on `1997` and Heng
@@ -241,7 +225,7 @@ paper_ticks = 10
 ```
 
 This puts a faint tick in the margin every ten characters, as on squared
-manuscript paper, so you can judge length at a glance. It is off by default
+manuscript paper. It is off by default
 (`0`). Turning it on gives every column a margin, so the whole page shifts one
 cell to the left. A reading or a hung mark takes the cell before a tick does.
 
@@ -255,9 +239,8 @@ punctuation, emphasis dots, 平仄 marks and paper ticks are drawn there.
 
 ## Hanging punctuation
 
-In old books, `。，、？！：；「」` do not take a square of their own. They hang
-in the margin beside the character they belong to, and the text runs on
-unbroken. A page of dialogue then stops looking half empty.
+Hung, `。，、？！：；「」` do not take a square of their own: they stand in the
+margin beside the character they belong to, as in old books.
 
 ```text
 :view-hanging on
@@ -287,13 +270,10 @@ The hung marks are half-width, because the margin is one cell wide:
 | `。` `、` `「」` | `｡` `､` `｢｣` |
 | `，` `？` `！` `：` `；` `（）` | `,` `?` `!` `:` `;` `()` |
 
-A full-width mark in that cell would spill over the column to its right.
-
 Some marks always keep their square:
 
-- `《》` `【】` `『』` `〔〕` have no half-width form.
-- `——` and `……` would break in two.
-- A mark at the start of a paragraph has nothing to hang on.
+- `《》` `【】` `『』` `〔〕`, `——` and `……`.
+- A mark at the start of a paragraph.
 - A mark whose character already has something in its margin.
 
 An opening bracket hangs beside the character it opens onto. Every other mark
@@ -308,8 +288,6 @@ When a reading and a hung mark want the same cell, the mark wins and the
 reading moves up to the rows above its character.
 
 ## One sentence to a column
-
-When you proofread, you read one sentence at a time.
 
 ```text
 :view-sentence on       one sentence to a column
@@ -332,9 +310,8 @@ always starts fresh.
        ﹂
 ```
 
-The breaks are the same ones the sentence motions jump between (`H` and `L`,
-or `(` and `)` under the vim keymap), so the head of every column is a place
-the cursor can jump to.
+The breaks are the ones the sentence motions jump between (`H` and `L`, or
+`(` and `)` under the vim keymap).
 
 Nothing in the file changes. It needs a vertical page; `:view-sentence! on`
 turns that on too.
