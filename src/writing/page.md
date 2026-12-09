@@ -1,14 +1,9 @@
 # The page
 
-This page covers how your text is drawn: which markup the file is in, how much
-of that markup you see, where lines break, how paragraphs open, and the extras
-you can turn on while you write. None of it changes the file. Every setting
-here is a way of looking at the text.
-
-Most of these are `:view-*` commands. Most of them, typed alone, tell you
-their current state, and `on`, `off` or a value changes it. To keep a setting, put it
-in your config (see [Configuration](../guide/configuration.md)) or save it from
-the settings panel, `:settings`.
+How the text is drawn. None of it changes the file. Most of these are
+`:view-*` commands: typed alone, most say their current state, and `on`,
+`off` or a value changes it for the session; to keep one, put it in your
+[config](../guide/configuration.md) or save it from `:settings`.
 
 ## Source, colour, or WYSIWYG: `:render`
 
@@ -21,7 +16,7 @@ the settings panel, `:settings`.
 | `full` | the markup comes off the page, except where the cursor is |
 
 Under `basic`, the word in `**bold**` is drawn bold and the two `**` stay on
-the page, dimmed. You always see what is really in the file.
+the page, dimmed.
 
 Under `full`, the inline marks leave the page: `**`, backticks, the brackets
 and target of `[text](target)`, `[[` `]]`, and `%%`. Only the text they
@@ -29,15 +24,12 @@ surround stays. A footnote mark `[^1]` is drawn as a superscript `⁽¹⁾`, and
 is the `[^1]:` that starts the note. Only all-digit footnote names are drawn
 this way; `[^note]` stays as written.
 
-Block structure is never hidden. A heading keeps its `#`, a list keeps its
-marker, a quote keeps its `>`. A terminal cannot make a heading bigger, so the
-`#` shows its level, and in ink so does its colour. Typst code such as
+Block structure is never hidden: a heading keeps its `#` (and in ink its
+level's colour), a list its marker, a quote its `>`. Typst code such as
 `#import "ch1.typ"` is never hidden either; it is coloured as code.
 
-Wherever the cursor or the selection touches a construct, that construct opens
-and shows its source. So the cursor is never inside text you cannot see, and
-`w`, `x` and `d` work on the characters in front of you. Move away and it
-closes again.
+Wherever the cursor or the selection touches a construct, it opens and shows
+its source, and closes again when you move away.
 
 `:render` alone tells you the level of the markup, tables and ruby. Tables have
 their own levels (see [Tables](tables.md)), and so does ruby (see
@@ -47,15 +39,13 @@ their own levels (see [Tables](tables.md)), and so does ruby (see
 
 A `.md` file is Markdown and a `.typ` file is Typst. A file whose name does not
 say, usually a `.txt`, is read when it opens and guessed. A Typst keyword such
-as `#let` or `#import`, or a heading in either syntax, settles it. Without
-enough evidence the file is plain text, so the `*` and `#` in a novel are not
-mistaken for markup.
+as `#let` or `#import`, or a heading in either syntax, settles it; without
+enough evidence the file is plain text.
 
 A new buffer with no name starts as plain text. Each time you leave Insert
 mode, yumete guesses again from what you have written. It stops guessing once
 you choose a syntax with `:syntax` or save the buffer under a name.
 
-You can always say it yourself:
 
 ```
 :syntax              which syntax this file is read as
@@ -107,16 +97,15 @@ off, `:view-code` alone turns it round, and turning it on says why a block is
 not coloured. The list of languages is on the
 [Language servers](../guide/languages.md) page.
 
-A line longer than 50,000 characters is left plain, so a one-line data file
-does not slow the editor down. `:view-long-line` sets the limit, and
-`:view-long-line off` removes it.
+A line longer than 50,000 characters is left plain; `:view-long-line` sets the
+limit, and `:view-long-line off` removes it.
 
 ### Maths
 
 `$a + b$` and `$$x^2$$` are coloured as maths, and so is display maths set on
 lines of its own: a `$$` line, the formula, and a `$$` line; in Typst, a `$`
 … `$` over several lines. In Markdown a `$` with a space after it, or a blank
-line before the closing `$$`, is not maths, so prices stay prices.
+line before the closing `$$`, is not maths.
 
 In Ghostty and kitty, and in either one inside tmux with `allow-passthrough
 on`, the formula under the cursor is also typeset: a float under the cursor
@@ -125,8 +114,8 @@ yumete, with nothing to install; Chinese in `\text{}` needs a CJK font on the
 system. A Typst formula is drawn by the `typst` command, which has to be on
 your `PATH`; a formula that imports a package (`#import "@preview/…"`)
 downloads it the first time, as Typst does, and the status line names the
-package while it comes. Other terminals show the coloured source only. `[editor] maths_preview = false`
-turns the float off.
+package while it comes. Other terminals show the coloured source only.
+`[editor] maths_preview = false` turns the float off.
 
 Under `:render full`, in the same terminals, display maths set on lines of its
 own (a `$$` line, the formula, a `$$` line; in Typst a `$` line, the formula, a
@@ -172,9 +161,7 @@ floats beside the sentence.
 
 ## Soft wrap: `:view-wrap`
 
-A paragraph too wide for the window wraps onto the next row. This is on by
-default, because a Chinese paragraph is often one line of several hundred
-characters.
+A paragraph too wide for the window wraps onto the next row, by default.
 
 ```
 :view-wrap off         one line per paragraph; the page scrolls sideways
@@ -198,13 +185,12 @@ A Latin word is never cut in half. A row never starts with closing punctuation
 such as `。` `、` `」` `）`, and never ends with an opener such as `「` `（`.
 
 Under the helix keymap, `j` and `k` move by rows on screen and `gj` `gk` by
-lines in the file. Under the vim keymap it is the other way round, as in vim.
-The line number is printed only on the first row of a paragraph.
+lines in the file; under the vim keymap the other way round, as in vim. The
+line number is printed only on the first row of a paragraph.
 
 Wrap is for horizontal layout. A vertical column has its own length, set with
 `:view-wrap-height`; see [Vertical layout](vertical.md).
 
-With soft wrap on, a wrapped row and a line you ended yourself look the same.
 `[editor] show_line_breaks = true`, or `:view-line-breaks`, draws a faint `␊`
 after every line that ends in a line break (the mark a table cell uses), on
 vertical pages under the column's last character. It takes no room: a row that
@@ -214,18 +200,17 @@ between two pages), and goes without one only when there is no such column
 `whitespace.render.newline` and vim's `listchars=eol:` are.
 
 Every window keeps its rightmost column for a scrollbar: a tinted run of cells
-showing where the page is in the file. Its length is the window's share of the
-file's rows, estimated from each line's width at the wrap width, so it stays the
-same while you scroll; it is at the top after `gg` and at the bottom after `G`.
+showing where the page is in the file, its length the window's share of the
+file's rows, the same while you scroll; it is at the top after `gg` and at the
+bottom after `G`.
 Drag the thumb to scroll: it stays under the pointer where you took it, and the
 cursor stays where it is while it is on the page, pushed in from the edge
 otherwise, as `C-e` does. Click elsewhere in the column to jump the thumb there,
 centred on the click; at the foot of the column the page ends on the file's last
 line. Two pages scroll together; in a split, clicking another window's bar gives
 that window the keys.
-The column has a track of its own, a shade off the paper, under the thumb and
-the marks; while the whole file fits it is that track alone, so the text does
-not re-wrap as it grows. The mouse wheel moves the page of the window under the
+The column has a track of its own, a shade off the paper; while the whole file
+fits it is that track alone. The mouse wheel moves the page of the window under the
 pointer, three rows a notch (`:wheel N`), and the keys stay where they are; as
 with `C-e` and `C-y`, the cursor stays put until scrolloff would leave it
 behind, then rides along the edge. The cursor after a row that
@@ -235,10 +220,9 @@ false`) gives the column back to the text. A vertical page has its bar along
 its foot row instead, with the same marks.
 
 The scrollbar also marks lines elsewhere in the file: a thin `▐` at the right of
-a cell, drawn over the thumb without hiding it. On the thumb a mark is drawn
-softer, half in the thumb's tint, so the thumb still reads as one band. A line's mark goes where its rows
-fall, measured the same way as the thumb, so the mark of a line on screen sits on
-the thumb. Out of the box it shows only what you have just asked for:
+a cell, drawn softer, half in the thumb's tint, over the thumb. A line on
+screen has its mark on the thumb. Out of the box it shows only what you have
+just asked for:
 
 | Colour | Marks | Shown while |
 | --- | --- | --- |
@@ -279,11 +263,9 @@ The gutter can number lines three ways:
 :line-numbers            which is on
 ```
 
-Relative numbers are for counted jumps: the line four above the cursor
-says `4`, so `4k` goes there, and `6j` goes to the line that says `6`
-below. The cursor line keeps its own number, flush left, so you still know
-where you are in the file. With a selection the count runs from the head,
-the end that moves; with several cursors it runs from the primary one.
+Under `relative` the cursor line keeps its own number, flush left. With a
+selection the count runs from the head, the end that moves; with several
+cursors, from the primary one.
 The vertical page numbers its columns the same way, the digits stacked
 above each column.
 
@@ -293,9 +275,8 @@ helix `line-number = "relative"`.
 
 ## Hard wrap: `:hard-wrap`
 
-Soft wrap folds long lines on screen and leaves the file alone. `:hard-wrap`
-rewrites the file's own line breaks, like vim's `gq`, but it reads the text
-first and never changes what it means:
+`:hard-wrap` rewrites the file's own line breaks, like vim's `gq`, but reads
+the text first and never changes what it means:
 
 ```
 :hard-wrap 50     the selected lines, or the paragraph under the cursor,
@@ -340,15 +321,15 @@ nothing of the text, for when that is what you want.
 
 ## The measure
 
-A measure writes the page narrow. `:view-wrap-width 50` wraps every line at column 50
-and stands the page in the middle of the window, with equal margins left and right
-(an odd cell goes to the right) and the line numbers beside the text. On a wide
-monitor this keeps lines at a length the eye can follow. If the window is narrower
-than the measure, the window wins and there is no margin. The measure can be 8 to 400 columns; a number outside that
-is held to the nearer bound and the status line says so. `:view-centre off` keeps
-the page at the left edge, with the margin tinted on the right. Side-by-side pages
-(`:view-pages-horizontal`) are centred as one spread, and each window of a split
-centres within its own width.
+A measure writes the page narrow. `:view-wrap-width 50` wraps every line at
+column 50 and stands the page in the middle of the window, with equal margins
+left and right (an odd cell goes to the right) and the line numbers beside the
+text. If the window is narrower than the measure, the window wins and there is
+no margin. The measure can be 8 to 400 columns; a number outside that is held
+to the nearer bound and the status line says so. `:view-centre off` keeps the
+page at the left edge, with the margin tinted on the right. Side-by-side pages
+(`:view-pages-horizontal`) are centred as one spread, and each window of a
+split centres within its own width.
 
 To keep it, set `measure` in the config:
 
@@ -363,8 +344,8 @@ tint_past = 80     # only a cue: tint whatever runs past column 80
 rulers = [80, 100] # a faint stripe down each of these columns
 ```
 
-`tint_past` does not wrap anything. It tints what runs past the column, blank
-cells included, which helps if you break long sentences by hand. `rulers` puts
+`tint_past` does not wrap anything; it tints what runs past the column, blank
+cells included. `rulers` puts
 a faint stripe down each column it lists, without taking a column from the
 text; `:rulers 72 120` sets other columns for this session, bare `:rulers` is 80
 and 100, and `:rulers off` clears them.
@@ -407,8 +388,8 @@ The indent squares are blank by default. To see them:
 
 ## Pages side by side: `:view-pages-*`
 
-On a wide window you can cut the page into columns that run on from one to the
-next, like a newspaper. The text flows from the left page into the right one.
+A wide window can be cut into pages the text runs on through, left to right,
+like a newspaper.
 
 ```
 :view-pages-horizontal 2    two pages side by side
@@ -443,8 +424,7 @@ kept.
 | `loose` | on every row or column of a paragraph if any of it carries something |
 | `always` | everywhere |
 
-`loose` keeps the spacing even through a paragraph; `always` looks most like
-squared paper. Under `never`, ruby tags are still hidden but the readings are
+Under `never`, ruby tags are still hidden but the readings are
 not set. The indent is not part of the margin, so `never` does not turn it off.
 In config: `[editor] margin = "dense"`.
 
@@ -522,7 +502,17 @@ last text window closes it and leaves the preview, and `:q` in the last
 window of all quits. A session keeps its preview tabs, whether each is
 locked, and which window showed one.
 
-A preview has a status line like any window: `PRV` and the preview's name while the keys are in it, the name alone otherwise. In a Markdown preview, the page keeps the cursor's part of a long paragraph in view, and a gold bar stands beside the whole line the cursor is in (a paragraph, one list item, one line of code), in the left margin or along the top of a vertical page; when that paragraph is out of view, one arrow in the margin round the picture points the way to it: `▲` on its top or `▼` on its bottom, or on a vertical page `▶` on its right or `◀` on its left. A Typst preview marks the one line tinymist says the cursor's text is on with `▶` `◀` in the margin on its two sides, and points the way with `▲` or `▼` when that line is out of view. Inside a preview, the keys are a PDF reader's under vim:
+A preview has a status line like any window: `PRV` and the preview's name while
+the keys are in it, the name alone otherwise. In a Markdown preview, the page
+keeps the cursor's part of a long paragraph in view, and a gold bar stands
+beside the whole line the cursor is in (a paragraph, one list item, one line of
+code), in the left margin or along the top of a vertical page; when that
+paragraph is out of view, one arrow in the margin round the picture points the
+way to it: `▲` on its top or `▼` on its bottom, or on a vertical page `▶` on
+its right or `◀` on its left. A Typst preview marks the one line tinymist says
+the cursor's text is on with `▶` `◀` in the margin on its two sides, and points
+the way with `▲` or `▼` when that line is out of view. Inside a preview, the
+keys are a PDF reader's under vim:
 
 | Key | Action |
 | --- | --- |
@@ -535,14 +525,14 @@ A preview has a status line like any window: `PRV` and the preview's name while 
 | `5G` `5gg` | page 5 |
 | `gn` `gp` `ga` | the next tab, the previous tab, the tab you were in before |
 
-`:`, `C-w`, `Space`, `C-o` and `C-i` work as anywhere else, and so do `ZZ`
-and `ZQ` under the vim keys. These are the defaults of `[keys.preview]`; a line
-there, or a one-key `[keys.normal]` line naming a command a preview has
-(`"C-h" = "jump_view_left"`), takes the key
-([Remapping](../guide/remapping.md#prompts-pickers-sidebars-and-previews)). A preview holds no text: nothing in it can be
-typed into or searched, `:w` and `:wq` there say there is no file to write,
-and `:x` closes its window as `:q` does. The status line shows only the
-preview's name, and the buffer picker says which file it typesets.
+`:`, `C-w`, `Space`, `C-o` and `C-i` work as anywhere else, and so do `ZZ` and
+`ZQ` under the vim keys. These are the defaults of `[keys.preview]`; a line
+there, or a one-key `[keys.normal]` line naming a command a preview has (`"C-h"
+= "jump_view_left"`), takes the key
+([Remapping](../guide/remapping.md#prompts-pickers-sidebars-and-previews)). A
+preview holds no text: nothing in it can be typed into or searched, `:w` and
+`:wq` there say there is no file to write, and `:x` closes its window as `:q`
+does. The buffer picker says which file it typesets.
 
 The page is drawn again a moment after you stop typing, without saving. It
 needs a terminal that draws pictures (Ghostty or kitty) and tinymist 0.13.30
@@ -560,11 +550,9 @@ preview, which moves with you to the next document, or a locked one. The
 page already open in the browser follows to the next document by itself.
 From another document, `:preview-browser` moves the browser to that
 document's preview; `:preview-browser off` stops it and leaves the preview's
-tab. In the browser, the Typst preview follows your typing too: each
-keystroke is sent to the typesetter, which recompiles only what changed. The
-first compile of a long book can take a while, and the page stays grey until
-it finishes. A Markdown file's browser page is written again a moment after
-you stop typing and reloads itself. The browser preview stops when its
+tab. In the browser, the Typst preview follows your typing too, recompiling
+only what changed; the first compile of a long book can take a while, the page
+grey until it finishes. The browser preview stops when its
 preview closes, when you type `:preview-browser off`, or when you quit. The
 file must have a name; save a new buffer first.
 
@@ -578,21 +566,17 @@ from the file's folder), footnotes at the end, task lists, quotes, `:::`
 containers and GitHub alerts. It is drawn in your theme's colours, light or
 dark, and follows `:theme` and `:theme-mode`.
 
-It is a preview tab like a Typst file's, "Preview notes.md": `:preview
-on` opens it to the right of the text, `:q` in its window closes the window,
-`:bc` on it or `:preview off` closes it, and a session keeps it. It follows
-you from one Markdown file to the next, and `:preview-lock` keeps it on one,
-as a Typst preview does.
+It is a preview tab like a Typst file's, "Preview notes.md", opened, closed,
+kept by a session, following and locked the same way.
 
 It shows the unsaved text, laid out again a moment after you stop typing,
 and follows the cursor: the line you are on stays a third of the way down
 the preview while you are in that file, and the preview keeps its place
 while you are anywhere else.
 
-Inside it, `j` `k` scroll a line of the terminal, `C-d` `C-u` half a screen,
-`C-f` `C-b` (and `PageDown` `PageUp`) a screen, `gg` `G` the top and the end.
-A Markdown page is one long page, so `J`, `K` and `5G` do nothing there.
-`:`, `C-w`, `Space`, `C-o` and `C-i` work as anywhere else.
+Inside it, `j` `k` scroll a line of the terminal, `PageDown` `PageUp` a screen
+as `C-f` `C-b` do, and `gg` `G` go to the top and the end. A Markdown page is
+one long page, so `J`, `K` and `5G` do nothing there.
 
 The type is set to the terminal's: a cell 20 pixels tall gives a 16-pixel
 body, a Retina terminal twice that. A document written in Traditional Chinese
@@ -629,27 +613,27 @@ so `:render`, `tatechuyoko` and the column length do not reach it.
   default) turns every run on its side with the marks joined to it (`5%`,
   `don’t`), and every inline formula. `jlreq` turns words, stands capitals and
   single letters, small ones too and ones with a mark joined to them (`x.`,
-  `(x)`, `x, y`), upright one to a square, one digit upright,
-  two digits across in one square, longer numbers turned; `$x$` and `$\frac12$` stand upright.
+  `(x)`, `x, y`), upright one to a square, one digit upright, two digits across
+  in one square, longer numbers turned; `$x$` and `$\frac12$` stand upright.
 - No stop or closing bracket begins a column, no opening bracket ends one, and
   `——` or `……` is never split. A stop that does not fit takes the character
   before it to the next column, or hangs below the column under `[export]
   hanging`. Every column of a paragraph but its last reaches the foot.
 - A display formula is turned, on a column of its own, two characters from its
-  head. A table is read as columns from the right, the header row on the
-  right, its caption (`Table: …` just above or below) beside it. A long
-  cell wraps, a long word or address in it is broken to fit, and a turned
-  formula in it is scaled down to its cell, so the table is never longer
-  than the column; a table with more
-  columns than the page holds even at a character each goes on in a second
-  band to the left, each band with every row. A picture alone in its
-  paragraph stands upright with its text as a caption to its left. A reading in ruby is drawn to the right of its characters. Code is
-  turned on its side whole, Chinese in it too: inline code as a turned
-  word, never upright, under `turn` and `jlreq` alike; a code block in its
-  colours and on its ground, each line running down the page and the next
-  to its left. A line longer than the column goes on in the next one, two
-  characters in, after a small hook (↳ turned with the line), so nothing is
-  cut off and nothing has to be scrolled.
+  head. A table is read as columns from the right, the header row on the right,
+  its caption (`Table: …` just above or below) beside it. A long cell wraps, a
+  long word or address in it is broken to fit, and a turned formula in it is
+  scaled down to its cell, so the table is never longer than the column; a
+  table with more columns than the page holds even at a character each goes on
+  in a second band to the left, each band with every row. A picture alone in
+  its paragraph stands upright with its text as a caption to its left. A
+  reading in ruby is drawn to the right of its characters. Code is turned on
+  its side whole, Chinese in it too: inline code as a turned word, never
+  upright, under `turn` and `jlreq` alike; a code block in its colours and on
+  its ground, each line running down the page and the next to its left. A line
+  longer than the column goes on in the next one, two characters in, after a
+  small hook (↳ turned with the line), so nothing is cut off and nothing has to
+  be scrolled.
 
 It follows the cursor, the line you are on a third of the way from the right.
 `j` `k`, `C-d` `C-u` and `C-f` `C-b` move along the page (`j` to the left),
