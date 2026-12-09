@@ -80,7 +80,7 @@ preview-window and tag keys are not there.
 
 "Beside" and "below" are positions, not directions: on a vertical page they
 still mean side by side and under. A window opened beside goes to the right,
-on a vertical page too (with vim's keys, to the left, as in vim); a preview
+on a vertical page too; a preview
 always opens on the right, and switching the layout never moves a window. A
 click in a window, a preview too, gives it the keys. In helix's `␣wn` group,
 `h` `j` `k` `l` open a blank window on that side, and `H` `J` `K` `L` open one

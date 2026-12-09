@@ -8,7 +8,7 @@ saved as you make it; `:reload-config` reads the files again after you edit them
 The sections below explain the settings that need more than a line. The list of every
 setting on the panel is at the end.
 
-## Auto-pairs: `auto_pairs`
+## Auto-pairs: `auto_pairs` {#auto-pairs-auto-pairs}
 
 Brackets and quotes close themselves as you type, as in helix. Type `(` and you
 get `()` with the cursor between them; type `)` in front of the `)` and you step

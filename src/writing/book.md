@@ -217,7 +217,7 @@ In Typst, `@` after a space does the same, reading the file that
 document sets come first: `= Introduction <intro>` offers `intro`. An address
 such as `a@b.com` opens nothing.
 
-## The book's wiki: `:wiki`
+## The book's wiki: `:wiki` {#the-book-s-wiki-wiki}
 
 Characters, places and terms go into `.yumete/wiki.md` in the project. `##`
 starts an entry; `#` is a group heading and not an entry itself:

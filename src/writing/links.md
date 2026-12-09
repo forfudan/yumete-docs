@@ -81,5 +81,5 @@ The wiki marks *names* in running text; links are *brackets*. The two meet
 when a file is named like an entry: nothing inside a link takes the wiki's
 gold (not the page, the alias or the `#heading` of a `[[ ]]`, nor either half
 of `[text](url)`); in prose the name is gold. A folder of entries is itself a folder of notes —
-see [The book's wiki](book#the-books-wiki-wiki) for how a wiki can be a
+see [The book's wiki](book#the-book-s-wiki-wiki) for how a wiki can be a
 folder, or the whole project.

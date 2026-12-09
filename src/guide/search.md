@@ -383,7 +383,7 @@ folder holds. Unlike `Space f`, it shows hidden and ignored files at first,
 as helix's explorer does; `A-h` steps what is
 skipped, and the choice lasts as you move between folders.
 
-### Walking a picker with keys: `picker_browse`
+### Walking a picker with keys: `picker_browse` {#walking-a-picker-with-keys-picker-browse}
 
 To walk a picker's list rather than type into it:
 

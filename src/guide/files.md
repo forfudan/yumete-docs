@@ -677,7 +677,7 @@ A filter in your own git configuration (`~/.gitconfig`, where a plain
 repository defines one of the same name. A repository that defines no filter
 is never asked about.
 
-## Sessions: `-r` and `:resume`
+## Sessions: `-r` and `:resume` {#sessions-r-and-resume}
 
 yumete records which files are open, separately for each project (see
 [A book of many files](../writing/book.md#the-project-and-the-working-directory)),
