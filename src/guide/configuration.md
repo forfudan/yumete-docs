@@ -177,7 +177,9 @@ Your own maps come over even where they take one of yumete's `Space` keys.
 Above that list, the file says which keys were taken
 and where what they did is now, such as `Space b  open the buffer picker:
 now Space ,`; a command left with no key is still in `Space ?`. The terminal
-prints the first five, and the report beside the file lists them all.
+prints the first five, and the report beside the file lists them all. The
+first start with the new config says on the status line which `Space` keys
+its tables took, and `:check-config` says it again.
 
 ## The settings panel
 
