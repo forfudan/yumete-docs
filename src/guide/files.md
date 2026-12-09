@@ -239,7 +239,15 @@ quitting normally deletes it, so you only see it after something went wrong.
 
 A save writes the new text to a temporary file beside the original and then
 puts it in place, so a crash halfway through cannot leave you half a file.
-That file ends in `.yumete-tmp` and is gone when the save is done. To keep
+That file ends in `.yumete-tmp` and is gone when the save is done. A file
+saved in place — one in a folder where you may not create files, or one with
+a second hard link — is written over instead. Its old text is first copied,
+for you alone to read, into the `drafts` folder (beside the file, for one
+with a second link), and the copy is removed when the save is done. If the
+save fails halfway the old text is put back; if that fails too, a window
+names the copy with its whole path, which is then the one complete version
+of the old text. A file that cannot be opened for writing is not touched and
+no copy is made. To keep
 it, and any copies older versions left beside your files, out of git:
 
 ```gitignore
