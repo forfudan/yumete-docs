@@ -589,11 +589,13 @@ never committed, git's own message is shown.
 
 A repository's own settings (`.git/config`) can name programs for git to run,
 and yumete asks git about a repository as soon as you open a file in it. So
-it asks in a way that runs none of them: no file-system monitor, no hook, no
+it asks in a way that runs none of them: no file-system monitor, no hook
+(neither a file in the hooks folder nor one named in the configuration), no
 pager, no external diff or text conversion, no check of a commit's signature,
-and nothing fetched. A submodule is compared by the commit it stands on and
-never looked into, so one with uncommitted changes of its own is not listed
-as changed; one on another commit is.
+and nothing fetched. A file's committed text is read as that file alone: a
+submodule standing where the file was is no text. A submodule is compared by
+the commit it stands on and never looked into, so one with uncommitted
+changes of its own is not listed as changed; one on another commit is.
 
 **Filters** are the one kind that waits for your word. A filter is a program
 git runs on a file whenever it compares the file with what is stored:
@@ -617,7 +619,10 @@ read as git means them to. It is the same answer as for the folder's own
 programs, kept in the same place, and `:workspace-trust`,
 `:workspace-exclude` and `:workspace-untrust` say or forget it without the
 question. The folder is the one whose `.git` holds the settings, which for a
-submodule or a second work tree is the main repository's.
+submodule or a second work tree is the main repository's. A work tree whose
+`.git` points at a git folder of its own that the main repository does not
+list among its work trees answers for what that git folder brings itself,
+whatever repository it names as the one it shares.
 
 A filter in your own git configuration (`~/.gitconfig`, where a plain
 `git lfs install` writes it) is your own program and always runs, unless the
