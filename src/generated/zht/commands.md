@@ -172,7 +172,7 @@
 | `:indent-hint` | `none｜color｜symbol` | 縮進的兩格顯示什麽 |
 | `:table` `:ta` `:tab` | `<行>x<欄>` | 插入空表：`:table 3 4` 爲三行四列，首行爲表頭；只能在空行使用 |
 | `:table-render` | `off｜basic｜window` | 表格顯示：源碼、基本、全窗；不帶參數顯示當前模式 |
-| `:table-check` |  | 檢查整張表：行名重複、列數不對、字不在字集裏 |
+| `:table-check` |  | 檢查整張表：行名重複、列數不對、引號没有閉合 |
 | `:table-rules` | `off｜color｜line｜<樣式> solid｜dash｜double` | 列線：列與列之間的分隔方式 |
 | `:table-sort` | `<欄> a｜d …` | 按列排序：`sort 1 a 2 d` 先按第一列升序，再按第二列降序 |
 | `:replace` `:r` | `<路徑>` | 搜索與替換 |

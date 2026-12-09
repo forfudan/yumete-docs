@@ -172,7 +172,7 @@
 | `:indent-hint` | `none｜color｜symbol` | what to show in the indent cells |
 | `:table` `:ta` `:tab` | `<rows>x<columns>` | insert an empty table: `:table 3 4` is three rows by four columns, the first row headings; only on a blank line |
 | `:table-render` | `off｜basic｜window` | table display: source, basic or window view; no argument shows the current one |
-| `:table-check` |  | check the whole table: duplicate row names, wrong column counts, characters outside the standards |
+| `:table-check` |  | check the whole table: duplicate row names, wrong column counts, quotes that run on |
 | `:table-rules` | `off｜color｜line｜<style> solid｜dash｜double` | column rules: how columns are separated |
 | `:table-sort` | `<column> a｜d …` | sort by these columns: `sort 1 a 2 d` is column 1 ascending, then column 2 descending |
 | `:replace` `:r` | `<path>` | search and replace |
