@@ -218,12 +218,16 @@ yumete takes these:
   The text width of the page and how it wraps are not changed.
 - `insert_final_newline`: `true` adds a line break at the end on saving;
   `false` adds none, and never takes away one the file has.
+- `trim_trailing_whitespace`: `true` takes the spaces and tabs off the
+  ends of lines when you save: `:w`, `:wa`, `:wq`, `:x`, `:write-as` and
+  the rest of the saves you type. A recovery copy, the session and an
+  export are written as the text stands, so nothing changes while you
+  type. The trim is one step: `u` after `:w` brings the blanks back.
 - `end_of_line` and `charset`, for a new file only. A file with text in it
   keeps its line endings and its encoding.
 
 `unset` takes a value back, and a key with no value after its `=` gives
-none. Every other key, `trim_trailing_whitespace`
-among them, is passed over without a word. Nothing in the file is ever run,
+none. Every other key is passed over without a word. Nothing in the file is ever run,
 so it needs no question first.
 
 A modeline and a setting typed for the file come first, then EditorConfig,
@@ -234,6 +238,18 @@ new name, as a modeline does; `:reload` reads the file and EditorConfig
 afresh, and the typed setting gives way. `:info` names the files and what was
 taken from them, and any it skipped because it could not read them.
 `[editor] editorconfig = false` turns it off.
+
+### Trailing whitespace
+
+Only a space and a tab count: an ideographic space (U+3000) is a character
+of the line and stays, and a CRLF line keeps its line ending. In a
+Markdown file two or more spaces at the end of a line are a line break, so
+they are cut to two; one space, or blanks with a tab among them, go. Fenced
+and indented code blocks are left as they are, and a fence never closed
+runs to the end of the file. Front matter is trimmed like any other text.
+
+`:trim` does the same to the current file at once, with or without an
+`.editorconfig`, and says how many lines it changed.
 
 ## When the file changes outside
 
