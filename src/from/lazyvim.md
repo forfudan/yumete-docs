@@ -1,10 +1,8 @@
 # Coming from LazyVim
 
-LazyVim is Neovim with a `Space` menu laid out in groups: `Space f` for files,
-`Space s` for search, `Space g` for git, and so on. yumete has a `Space` menu
-too, under either keymap, with letters of its own. The two overlap on most of
-what you press every day, and the config below lays yumete's commands out on
-LazyVim's keys, groups and group names included.
+yumete has a `Space` menu under either keymap, with letters of its own. The
+config below lays yumete's commands out on LazyVim's `Space` groups (`Space f`
+for files, `Space s` for search, `Space g` for git…), group names included.
 
 ## What is the same
 
@@ -148,9 +146,7 @@ L = ":buffer-next"
 "C-s" = ":write"
 ```
 
-LazyVim also lights up what you yank for a moment, and draws indent guides in
-code. yumete does both with these settings, which are off unless you turn them
-on:
+LazyVim's yank flash and indent guides are these settings, off by default:
 
 ```toml
 [editor]
@@ -178,9 +174,8 @@ LazyVim key you deleted (`vim.keymap.del`, or `{ "<leader>bd", false }`) as
 `no_op`; the options you set in `lua/config/options.lua` that differ from
 LazyVim's own, in the same `[editor]` table. A colour scheme other than
 LazyVim's tokyonight is listed as not carried over: themes are not, so pick
-one with `:theme`. Your config, plugins and `lazy-lock.json` are
-never written to; see
-[Bringing a config](../guide/configuration.md#bringing-a-config-from-helix-vim-neovim-or-lazyvim).
+one with `:theme`. Nothing is written to your config, plugins or
+`lazy-lock.json` ([Bringing a config](../guide/configuration.md#bringing-a-config-from-helix-vim-neovim-or-lazyvim)).
 If Neovim cannot be run, or takes more than 10 seconds, the file holds the
 config above alone and says why. `ye --import nvim` on a LazyVim config does
 the same.
