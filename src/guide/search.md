@@ -10,8 +10,8 @@ yumete has four ways to find things, from small to large:
 | `Space f` `Space e` `Space b` `Space g` | file names, folders, open buffers, changed files | a picker that opens what you choose |
 
 Searches can treat simplified and traditional characters as one (書 finds
-书), and full pinyin can find the characters it spells (`shuzhai` finds 書齋).
-Where each is on is under [Chinese in a search](#chinese-in-a-search).
+书), and full pinyin can find the characters it spells (`shuzhai` finds 書齋):
+see [Chinese in a search](#chinese-in-a-search).
 
 ## Searching in the file: `/`
 
@@ -23,10 +23,9 @@ Where each is on is under [Chinese in a search](#chinese-in-a-search).
 | `g/` | search for the selection, or the word under the cursor |
 | `*` | helix keymap: put the selection in the search register (`n` then finds it) |
 
-`/` opens a `search:` prompt at the bottom of the screen. You can type
-Chinese there with the input method. `Enter` jumps to the first match after
-the cursor, and the match becomes the selection, so `c` right after a search
-changes the word you found.
+The `search:` prompt takes the input method. `Enter` jumps to the first
+match after the cursor and selects it, so `c` right after a search changes
+the word you found.
 
 While the cursor stands in the match, the status line counts it, `[3/17]`,
 the other matches on the screen get a faint ground, as in the `Space /`
@@ -34,13 +33,12 @@ panel, and the scrollbar, where there is one, marks their lines. All three
 go when the cursor leaves the match or the text changes; `n` and `N` bring
 them back.
 
-The pattern is a regular expression. `/第.+章` finds every chapter heading.
-To find a character that means something in a regex, such as `.` `*` `(` or
-`[`, escape it with `\`. As in vim, `\zs` and `\ze` mark where the match
-starts and ends: `/第\zs.+\ze章` finds only what stands between 第 and 章.
+The pattern is a regular expression (`/第.+章`); escape `.` `*` `(` `[` and
+the like with `\`. As in vim, `\zs` and `\ze` mark where the match starts and
+ends: `/第\zs.+\ze章` finds only what stands between 第 and 章.
 
-The last pattern you searched for waits on an empty prompt in grey. `Enter`
-on its own searches for it again, and `Tab` or `→` turns it into text you can edit.
+The last pattern waits on an empty prompt in grey: `Enter` searches for it
+again, and `Tab` or `→` turns it into text you can edit.
 Under the vim keymap a search takes vim's offsets after a second `/` (`?`
 for `?`): `/pat/e` lands on the match's last character, `/pat/e+1` one past
 it, `/pat/s-1` one before its start (`b` is `s`), `/pat/+2` two lines down at
@@ -49,14 +47,15 @@ and `//`, a pattern alone or `*` drop it. Write a `/` in the pattern as `\/`.
 After an operator, `e` takes the character it lands on and a line offset takes
 whole lines.
 
-`C-p` and `C-n` (or `Up` and `Down`) walk your search history. It is kept from one session to the next, as the `:` lines are, the last thousand of each, in `history.txt` in yumete's data folder; a private session (`--private`) keeps none.
+`C-p` and `C-n` (or `Up` and `Down`) walk your search history. It is kept
+across sessions, as the `:` lines are, the last thousand of each, in
+`history.txt` in yumete's data folder; `--private` keeps none.
 
 ### Case
 
-A pattern with no capital letters ignores case; one capital makes case count.
-This is the same smart case helix uses. Since Chinese has no case, most
-searches never notice. To turn it around once, start the pattern with
-`(?-i)`. To turn it off for good:
+Smart case, as in helix: a pattern with no capital letters ignores case; one
+capital makes case count. `(?-i)` at the start turns it around once. To turn
+it off for good:
 
 ```toml
 [editor]
@@ -65,21 +64,18 @@ smart_case = false
 
 ### Searching for the word you are on
 
-`g/` takes the selection, or the word under the cursor, and jumps to the next
-place it appears. The text is taken as it stands, so brackets and dots need
-no escaping.
-
-Under the helix keymap, `*` works as in helix: it puts the selection into the search register without
-moving, with word boundaries when the selection is a whole word (`A-*`
-without them). Press `n` to go.
+`g/` jumps to the next place the selection, or the word under the cursor,
+appears. The text is taken as it stands, so brackets and dots need no
+escaping. Under the helix keymap, `*` is helix's: word boundaries are added
+when the selection is a whole word (`A-*` without them).
 
 ### Seeing where the selection appears again
 
 With `selection_highlight` on (`:set selection_highlight`, or
 `selection_highlight = true` under `[editor]`), every other place on the
-screen where the selected text appears gets the same faint ground the search
-panel gives its other matches. It is plain text matching, so selecting 中国
-also lights the 中国 in 中国人. A selection of only blanks, one that spans
+screen where the selected text appears gets the faint ground of the search
+panel's other matches. It is plain text matching: selecting 中国 also lights
+the 中国 in 中国人. A selection of only blanks, one that spans
 lines, or one longer than 200 characters lights nothing. With several
 selections, the primary one's text is used.
 
@@ -91,19 +87,18 @@ search panel's switch says.
 
 ## Chinese in a search
 
-Two kinds of matching are added on top of the plain text. Each can be on or
-off on its own.
+Two kinds of matching are added on top of the plain text, each on or off on
+its own.
 
 **Glyphs (繁簡).** A character also matches its other written forms:
 simplified, traditional, and the regional variants. `書齋` finds `书斋`, and
-`书斋` finds `書齋`. The rule is one-sided on purpose: a vague character finds
-more, a precise one stays precise. `发` stands for both 發 and 髮, so it finds
-both; `發` does not find 髮.
+`书斋` finds `書齋`. It is one-sided: a vague character finds more, a precise
+one stays precise. `发` stands for both 發 and 髮, so it finds both; `發` does
+not find 髮.
 
-Glyph folding works inside a regex too. Only the characters you typed plainly
-are folded, so `書.*齋` still means "書, anything, 齋". One thing to watch:
-inside a negated class it excludes more than you typed. `[^書]` also refuses
-书. Turn glyph matching off when you need the exact class.
+In a regex only the characters typed plainly are folded, so `書.*齋` still
+means "書, anything, 齋"; a negated class excludes more than you typed:
+`[^書]` also refuses 书. Turn glyph matching off for the exact class.
 
 **Pinyin.** A run of Latin letters also finds the characters it spells.
 `shuzhai` finds 書齋 and 书斋. Every syllable must be spelled in full: `sz`
@@ -122,16 +117,12 @@ Where each kind is used:
 | the file picker | on | on |
 | `ye --grep` | on | on |
 
-On the `/` prompt, `A-j` turns both on together, and the prompt changes from
-`search:` to `wide search:` so you can see which you have. It stays as you
-left it. It starts off because English text is full of short words like `de`,
-`shi` and `an`, and every one of them is also a syllable.
+On the `/` prompt, `A-j` turns both on together, the prompt reads
+`wide search:` instead of `search:`, and it stays as you left it.
 
 ## The search panel: `Space /`
 
-`Space /` opens the search panel in the left sidebar. Where `/` gives you one
-match at a time, the panel lists all of them, across as many files as you ask
-for.
+`Space /` opens the search panel in the left sidebar.
 
 ```
 ╔Search══════════════════1/2═╗
@@ -150,9 +141,9 @@ for.
 
 The panel opens with the keys in the search box. A selection longer than one
 character is searched for at once; otherwise your last search waits in grey,
-and `Enter` runs it again. In "this file" the list updates as you type. The
-wider scopes wait for `Enter`, since reading a hundred files per keystroke
-would be too slow; the top right corner says `Enter to search` until then.
+and `Enter` runs it again. In "this file" the list updates as you type; the
+wider scopes wait for `Enter`, and the top right corner says
+`Enter to search` until then.
 
 ### Keys in the panel
 
@@ -179,14 +170,12 @@ Out of the box:
 | `q` | give the keys back to the text, leaving the panel open |
 | `Tab` | the next view in this sidebar |
 
-`j` on a result shows that match in the text while the keys stay in the
-panel. `Enter` goes there and hands the keys to the text. Once you edit the
-text the list is out of date, and `Enter` searches again before it jumps.
+`Enter` on a result hands the keys to the text. Once you edit the text the
+list is out of date, and `Enter` searches again before it jumps.
 
 ### The switches
 
-Each row is a number, a name and the state it is in now. Press the number to
-step to the next state.
+Press a row's number to step it to the next state.
 
 | Key | Row | States (first is the default) |
 | --- | --- | --- |
@@ -198,18 +187,16 @@ step to the next state.
 | `6` | In | the scope, see below |
 | `7` | skip | `hidden+ignored`, `hidden`, `ignored`, `nothing` |
 
-Matching is literal by default: in ordinary text you look for `(注)` or `A.B` more
-often than for a pattern. "Whole word" only works on Latin words; Chinese has
-no word boundaries, so with it on a Chinese search finds nothing. The
-switches last until you quit; `[editor] fuzzy_search = true` starts on fuzzy.
+"Whole word" only works on Latin words: with it on, a Chinese search finds
+nothing. The switches last until you quit; `[editor] fuzzy_search = true`
+starts on fuzzy.
 
 ### Fuzzy matching
 
 Fuzzy finds the characters you typed, in order and close together: `他説`
 finds 他輕輕地説. The whole match must fit in twice the number of characters
-you typed, plus four, or nearly every long line of text would match. This is
-not the file picker's fuzzy matching, which ranks short names and ignores
-case.
+you typed, plus four. This is not the file picker's fuzzy matching, which
+ranks short names and ignores case.
 
 Fuzzy is for finding only. Turning replace on sets matching back to literal,
 and while replace is on, `3` steps between literal and regex.
@@ -243,10 +230,9 @@ Scopes that read from disk add three more rows.
 | `7` skip | `[hidden+ignored]` | what is left out |
 
 "only" and "except" take comma-separated globs, written as in `.gitignore`.
-"Hidden" is dot-files; "ignored" is what `.gitignore` and `.ignore` name. A
-search that comes back short is usually missing an ignored folder, and the
-first press of `7` lets those in. Binary files are never searched, and a very
-long search stops after five seconds; the count then ends in `+`.
+"Hidden" is dot-files; "ignored" is what `.gitignore` and `.ignore` name.
+Binary files are never searched, and a search stops after five seconds; the
+count then ends in `+`.
 
 ### Replacing across files
 
@@ -266,10 +252,8 @@ On the results:
 | `u` | undo the last replacement, in every file it touched (asks) |
 
 Standing on a match, a preview under the list shows the line after the
-change, with what goes out struck through and what comes in in green.
-
-Nothing is written to disk. Each file with a match is changed in a buffer,
-and `:wa` saves them all. `u` in the panel takes the whole run back, except
+change, what goes out struck through and what comes in in green. Nothing is
+written to disk: each file is changed in a buffer, and `:wa` saves them all. `u` in the panel takes the whole run back, except
 in a file you have typed in since, which it leaves alone and names.
 
 `keep case` (the third state of `5`) follows the case of what it replaces:
@@ -280,17 +264,15 @@ anyway.
 
 ## Substitute: `:s`
 
-For a quick change in this file, vi's substitute is there. `:s/find/replace/`
-changes the lines the selection covers; `:%s` changes the whole file. With a
-slash, `:s` is substitute; without one, it opens the search panel.
+`:s/find/replace/` changes the lines the selection covers; `:%s` changes the
+whole file. With a slash, `:s` is substitute; without one, it opens the search
+panel.
 
-A range goes before `s`: `:1,40s` and `:1-40s` are lines 1 to 40, as in vim,
-and `:.,$s` is this line to the end. Either end may be a mark
-(`:'a,'bs`), blanks may stand around the `,`, an end left out is the
-cursor's line (`:2,s`, `:,3s`) and line 0 is the first. Of more than two
-ends the last two count (`:1,5,9s` is `:5,9s`), as in vim. A range written
-backwards (`:4,2s`) asks before it runs, as in vim: `y` swaps the ends, `n`
-runs nothing; `:sort`, `:normal`, `:read`, `:put` and `:delete` ask the same.
+Ranges are vim's: `:1,40s` (also `:1-40s`), `:.,$s`, marks (`:'a,'bs`),
+blanks around the `,`, an end left out is the cursor's line (`:2,s`, `:,3s`),
+line 0 is the first, and of more than two ends the last two count
+(`:1,5,9s` is `:5,9s`). A range written backwards (`:4,2s`) asks before it
+runs: `y` swaps the ends, `n` runs nothing; `:sort`, `:normal`, `:read`, `:put` and `:delete` ask the same.
 Under vim a bare `:7,3` goes to line 3 without asking, and `:7,3|…` is
 refused and nothing after the `|` runs.
 
@@ -314,15 +296,13 @@ line break and `$$` a dollar sign; as in vim, `\n` there puts a NUL. Under
 the vim keymap, `&` and `\0` are the whole match, `\1` to `\9` the groups,
 `~` the previous replacement, and `\&` and `\~` the plain characters. In the
 pattern, `\n` matches a line break, so `:%s/,\n/, /` joins lines that end
-in a comma. However many matches a substitution changes,
-one `u` undoes all of it.
+in a comma. One `u` undoes a whole substitution.
 
 ## Pickers
 
-A picker opens in the middle of the screen, with a list on the left and a
-preview on the right. You type straight away to narrow the list. (To walk
-the list with letters instead and search only on `/`, see
-[Walking a picker with keys](#walking-a-picker-with-keys-picker-browse).)
+A picker opens in the middle of the screen, a list on the left and a preview
+on the right, and typing narrows the list (to walk it with letters instead,
+see [Walking a picker with keys](#walking-a-picker-with-keys-picker-browse)).
 
 | Key | Picker |
 | --- | --- |
@@ -365,28 +345,19 @@ characters mix: `di120` finds `第120章.md`. The matched characters are drawn
 in gold. Before you type, files you opened this session come first, then the
 rest in path order. A file that is already open is previewed from its buffer.
 
-The preview shows the head of what the highlight is on. `C-f` and `C-b` page
-it through the rest, stopping at the last rows and at the head, and moving to
-another entry starts at that entry's head again. A file under 1 MB is read
-whole the first time you page it, not before, and coloured from that one
-reading. A preview that opens at a line (a symbol, a reference) shows the
-rows around the line; a page down goes on from the last row shown and a page
-up from the first, through the whole file. The hint row names the two keys
-only where the preview has more rows than its pane, and a window too narrow
-for the pane, or a pane hidden with `C-t`, has none to page.
+The preview shows the head of the highlighted entry; `C-f` and `C-b` page it
+through the rest, stopping at the last rows and at the head, and another entry
+starts at its own head. A preview that opens at a line (a symbol, a
+reference) shows the rows around it, and pages on from there, down or up,
+through the whole file. The hint row names the two keys only where the preview has more
+rows than its pane; a window too narrow for the pane, or a pane hidden with
+`C-t`, has none to page. A file over 1 MB is previewed as plain text, without
+colours, and a line too long for any pane is shown as several rows.
 
-A file over 1 MB is previewed as plain text, without colours. It is read
-only as far as the rows shown, head or page, and a line too long for any
-pane is shown as several rows.
-
-With the mouse on, the wheel over the preview scrolls the preview, and the
-wheel over the list moves the highlight, stopping at the first and the last
-entry. Elsewhere it does nothing while a picker is open.
-
-The `::` command list has no preview: there `C-f` and `C-b` are whatever
-`[keys.prompt]` makes of them.
-
-A `+` before a name means the file has changes you have not saved.
+With the mouse on, the wheel scrolls the preview or moves the highlight in
+the list, stopping at the first and the last entry, and does nothing elsewhere while a picker is open. The `::` command
+list has no preview: there `C-f` and `C-b` are whatever `[keys.prompt]` makes
+of them. A `+` before a name means the file has unsaved changes.
 
 `Space g` lists every file git reports as changed in the repository you are
 working in, with a letter before each: `M` modified, `A` added, `D`
@@ -394,8 +365,8 @@ deleted, `R` renamed, `U` untracked, `C` in conflict. The letter is green
 when the whole change is staged, gold when some of it is not, and red for a
 conflict. Staged files are listed too. Open buffers with unsaved changes
 are added with their `+`, even when git sees nothing changed in the file.
-Outside a git repository the picker lists only the unsaved buffers. Git is
-asked once each time the picker opens; the other pickers show only the `+`.
+Outside a git repository it lists only the unsaved buffers. Git is asked
+once each time the picker opens; the other pickers show only the `+`.
 
 The symbol pickers ask the language server, as helix does: `Space s` lists
 this file's symbols as kind, name and what they sit in; `Space S` adds the
@@ -406,27 +377,24 @@ file in the project, each with the heading above it. The diagnostics
 pickers list severity, source, code and message, with the file in the
 project one, the worst first on each line. `Enter` goes to the place.
 
-`Space e` shows one folder at a time, folders first, with `../` at the top.
-`Enter` on a folder opens it in the same picker; `Enter` on a file opens the
-file. The preview shows what a folder holds. Unlike `Space f`, it shows hidden
-and ignored files at first, as helix's explorer does; `A-h` steps what is
+`Space e` shows one folder at a time, folders first, with `../` at the top;
+`Enter` on a folder opens it in the same picker, and the preview shows what a
+folder holds. Unlike `Space f`, it shows hidden and ignored files at first,
+as helix's explorer does; `A-h` steps what is
 skipped, and the choice lasts as you move between folders.
 
 ### Walking a picker with keys: `picker_browse`
 
-A picker that is typed into suits a project of a thousand files. In a folder
-of forty chapters you mostly walk to the one you want and seldom type
-anything. For that there is a switch:
+To walk a picker's list rather than type into it:
 
 ```toml
 [editor]
 picker_browse = true
 ```
 
-With it on, every picker opens with the keys on its list. The letters move
-the highlight and act on the entry under it, and nothing is typed until you
-open the filter line. `:set picker_browse` flips it for this run. The `::`
-command list is not a picker of this kind and is typed into as before.
+Every picker then opens with the keys on its list, and nothing is typed
+until you open the filter line. `:set picker_browse` flips it for this run.
+The `::` command list is still typed into.
 
 | Key, on the list | Action |
 | --- | --- |
@@ -445,65 +413,50 @@ command list is not a picker of this kind and is typed into as before.
 | `r` | rename it |
 | `Esc` `q` | close the picker |
 
-A file is opened by `Enter` alone, so walking right through folders with `l`
-never opens one by accident, and going up is `h`'s alone. `h` and `l` do
-something only in `Space e`, the picker that has folders, and the hint row
-names each only where it does something. The picker's other keys work on the list as well:
-`C-s` `C-v`, `A-Enter`, `A-h`, `A-p`, `A-r`, `C-t`, `C-f` `C-b`. A letter that
-is not bound does nothing.
+`h` and `l` do something only in `Space e`, the picker that has folders, and
+the hint row names each only where it does. The picker's other keys work on
+the list as well: `C-s` `C-v`, `A-Enter`, `A-h`, `A-p`, `A-r`, `C-t`, `C-f`
+`C-b`. A letter that is not bound does nothing.
 
-`/` puts `Filter:` on the command line, where a `:` or `/` is typed, with
-the caret there; typing narrows the list exactly as it does with the switch
-off. The list does not move, and nothing covers it except the input
-method's candidates while you compose. The caret leaving the picker for the
-bottom line is what says the letters go into the filter; while you type, the
-picker's key hints give way to the line, whose right end names what `Enter`
-and `Esc` do there, followed by the 中/英 tag as on a `/` line. `Enter`
-keeps the filter; `Esc` puts back the filter that was in force before you
-opened the line (none, if the list was whole) with the entry that was
-highlighted. Both go back to the list, and neither closes the picker: it is
-closed from the list, with one `Esc` or `q`, whether or not a filter is in
-force. While a code is half typed on the line, `Esc` or `C-c` first puts the
+`/` puts `Filter:` on the command line, with the caret there; typing narrows
+the list as it does with the switch off. The list does not move, and nothing
+covers it but the input method's candidates. While you type, the picker's key
+hints give way to the line, whose right end names what `Enter` and `Esc` do,
+followed by the 中/英 tag as on a `/` line. `Enter` keeps the filter; `Esc`
+puts back the filter in force before (none, if the list was whole) with the
+entry that was highlighted. Both go back to the list, and neither closes the
+picker: one `Esc` or `q` on the list does, filter or not. While a code is half typed on the line, `Esc` or `C-c` first puts the
 code away; the next press goes back to the list. With `command_line = false`
 the filter line is the status line, as a `:` or `/` is then.
 
-A filter in force is said on the count row, under the rule that sets that
-row apart from the list: `filter: this · 3/12 · x clears`, with the
-filter's words in the text's ink and the rest dim, where the count
-is the highlighted row and the rows the filter leaves, and the key named is
-the one that clears it as you have it bound. In a narrow picker the hint
-goes first, then the filter's words are shortened; the count stays. `x`
-clears it, `c` opens the line empty for a new one, and `/` opens it on the
-filter, the caret at its end, to go on with it.
+A filter in force is said on the count row: `filter: this · 3/12 · x clears`,
+the filter's words in the text's ink and the rest dim; the count is the
+highlighted row and the rows the filter leaves, and the key named is the one
+that clears it as you have it bound. In a narrow picker the hint goes first,
+then the filter's words are shortened; the count stays. `/` opens the line
+with the caret at the filter's end.
 
 The input method does not compose while the keys are on the list, since it
 would take `j` and `k`. On the filter line it composes as usual, so a
 Chinese file name is typed there.
 
-`v` and `V` first ask whether the highlighted file has any history: unsaved
-changes, saved versions or commits. With none they say so and change
-nothing, and the picker stays open. With some, they open the file and list
-its history, so the comparisons are against a text that is on the screen.
-The same goes for `:history`, `:history-diff` and `:history-changes` with a
-path, `:history-changes notes/ch03.md`; a path that is not a file is refused
-and no buffer is made for it.
+`v` and `V` open the highlighted file and list its history, as the history
+commands do with a path ([Local history](./files.md#local-history)); a file
+with no history at all is said, nothing changes, and the picker stays open.
 
 `d`, `a` and `r` work where the picker's rows are files and folders on disk:
-`Space f`, `Space e`, the recent files and `Space g`. `d` asks first, in a
-panel that names the file, or the folder and how many entries are in it.
-Only `y` goes on; every other key, `Enter` and `Esc` among them, keeps the
-file. On a link the panel says it is a link: only the link goes, never what
-it points to. What goes goes to the system's trash (the Trash on macOS, the
-freedesktop trash on Linux, the Recycle Bin on Windows), never away for good;
-on a system with no trash, such as Termux, nothing is deleted. A file open
-with unsaved changes is not trashed, and a file open with none is closed
-with it.
+`Space f`, `Space e`, the recent files and `Space g`. `d` is
+[`:file-trash`](./files.md#saving-and-quitting), asked first in a panel that
+names the file, or the folder and how many entries are in it, and says when it
+is a link. Only `y` goes on; every other key, `Enter` and `Esc` among them,
+keeps the file. The trash is the Trash on macOS, the freedesktop trash on
+Linux and the Recycle Bin on Windows; on a system with none, such as Termux,
+nothing is deleted.
 
 `a` opens a line with the folder the new entry goes into already written
-(the folder `Space e` stands in, or the highlighted file's), so you type
-only the name; folders on the way are made. `r` opens a line with the
-entry's name and the caret before its extension. Both lines take the input
-method, so a Chinese name can be typed. `r` never replaces anything: a name
+(the folder `Space e` stands in, or the highlighted file's); folders on the
+way are made. `r` opens a line with the entry's name and the caret before its
+extension. Both lines take the input method. `r` never replaces anything: a name
 that is taken, by a file or by a folder, is refused; a change of case alone
 renames. A renamed file that is open keeps its buffer under the new name; a
 folder with an open file in it is not renamed. `../`, the working directory
@@ -516,9 +469,9 @@ a folder, a renamed row is renamed in place and highlighted, a trashed row
 goes, and a new file is not added. A walk of `Space f` still filling does
 not bring a trashed or renamed row back.
 
-The list's keys are a table of their own, `[keys.picker_list]`. Your lines
-come before any default: first `[keys.picker_list]`, then `[keys.picker]`,
-then the lines that follow you from Normal mode. A key bound on the list to
+The list's keys are a table of their own, `[keys.picker_list]`, read before
+any default, then `[keys.picker]`, then the lines that follow you from Normal
+mode. A key bound on the list to
 one of the three history commands, with no path, is handed the file under
 the highlight; any other command line runs as it would from the `:` line.
 
@@ -542,8 +495,7 @@ file you are in, not of the one the highlight is on.
 
 ## From the shell: `ye --grep`
 
-The search panel can be asked from the command line, without opening the
-editor. Pinyin and 繁簡 are on, which `grep` and `rg` cannot do.
+The search panel, from the command line, with pinyin and 繁簡 on:
 
 ```
 $ ye --grep shuzhai
@@ -554,11 +506,10 @@ ch2.md
 3:1:书斋裏很安靜。
 ```
 
-On a terminal, hits are grouped under their file, as `rg` prints them. In a
-pipe each hit is one line, `file:line:column:text`, so `awk` and `xargs` can
-read it. `--heading` and `--no-heading` choose one. The text is sixty
-characters either side of the match, since a line of text can be a whole
-paragraph. The exit code is 0 if anything was found, 1 if nothing was, and 2
+On a terminal, hits are grouped under their file, as `rg` prints them; in a
+pipe each hit is one line, `file:line:column:text`. `--heading` and
+`--no-heading` choose one. The text is sixty characters either side of the
+match. The exit code is 0 if anything was found, 1 if nothing was, and 2
 if the pattern was wrong.
 
 `ye --files` finds file names the way `Space f` does:
