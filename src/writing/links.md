@@ -6,10 +6,7 @@ description: "[[name]] links across the project, what links back, a local graph 
 # Links between files
 
 Every Markdown file in the project is a note, and `[[name]]` written in one
-is a link to the file of that name. The links run both ways: the file you are
-in knows what it links to and what links to it, and the project as a whole
-can be drawn as a graph. If you have used Obsidian, this is that, in the
-terminal.
+is a link to the file of that name, as in Obsidian.
 
 ## Writing a link
 
@@ -64,22 +61,19 @@ neighbour with neighbours of its own folds: `l` opens it one level, which is
 the second hop; `h` folds it. `Enter` on a neighbour opens that file, and the
 panel re-centres on it. More than twelve on a side ends with 「…and N more」.
 
-The project's links are read once, on a thread, the first time anything asks
-for them; saving a file reads that file again. `:links-reindex` reads the
-whole project again, after renaming or deleting files outside the editor.
+The project's links are read the first time anything asks for them, and a
+saved file again. `:links-reindex` reads the whole project again, after
+renaming or deleting files outside the editor.
 
 ## The whole graph: `:links-export`
 
 `:links-export` writes every file and every link to `.yumete/graph.html` and
-opens it in the browser. The page is one file with no dependencies: drag a
-node, wheel to zoom, click a node to light its neighbours, type in the corner
-to find one. Larger dots have more links.
+opens it in the browser: drag a node, wheel to zoom, click a node to light its
+neighbours, type in the corner to find one. Larger dots have more links.
 
 ## Links and the wiki
 
-The wiki marks *names* in running text; links are *brackets*. The two meet
-when a file is named like an entry: nothing inside a link takes the wiki's
+When a file is named like a wiki entry, nothing inside a link takes the wiki's
 gold (not the page, the alias or the `#heading` of a `[[ ]]`, nor either half
-of `[text](url)`); in prose the name is gold. A folder of entries is itself a folder of notes —
-see [The book's wiki](book#the-book-s-wiki-wiki) for how a wiki can be a
-folder, or the whole project.
+of `[text](url)`); in prose the name is gold. A wiki can be a folder of notes,
+or the whole project: see [The book's wiki](book#the-book-s-wiki-wiki).
