@@ -1,11 +1,10 @@
 # Coming from helix
 
-yumete's default keymap is helix's. You select first and act second, a cursor
-is a one-character selection, and most keys do what your hands expect. What
-yumete adds is the [Yumete flavour](../reference/flavor.md),
-on at its `basic` level: new menus and keys helix leaves free, and nothing
-that changes a key you already use. `flavor = "off"` under `[keys]` takes it
-away. This page lists the places where the keys are not helix's.
+yumete's default keymap is helix's. What yumete adds is the
+[Yumete flavour](../reference/flavor.md), on at its `basic` level: new menus
+and keys helix leaves free, and nothing that changes a key you already use.
+`flavor = "off"` under `[keys]` takes it away. This page lists where the keys
+are not helix's.
 
 ## What is the same
 
@@ -29,13 +28,9 @@ Enter on an empty `:` line runs the last command of this session again, as
 in helix, under either keymap; the empty line shows it in grey first. `↑`
 also reaches commands from earlier sessions, but Enter does not repeat them.
 
-`J` joins lines as helix does, except across Chinese text: two lines that meet
-between two Chinese characters are joined with no space.
+`J` puts no space between two lines that meet between two Chinese characters.
 
 ## Words go through a segmenter
-
-Chinese has no spaces between words, so `w` `b` `e` cannot cut at spaces.
-yumete finds words with a Chinese segmenter instead.
 
 - `w` moves by word: on 今天天气很好，我们去爬山 it takes 今天, then 天气.
 - `e` and `b` move by clause in Chinese, from one punctuation mark to the
@@ -84,8 +79,7 @@ on a word is the block, as in helix's Markdown; unlike helix, the next one
 is the section rather than the whole file, and `A-i` goes down to the
 sentences. See [Growing and shrinking a selection](../writing/cjk.md#growing-and-shrinking-a-selection).
 
-`gw` jump labels are the same key and work the same way, with three
-differences. In Chinese the labels go on clause starts, the places `e` stops,
+`gw` jump labels differ in three ways. In Chinese the labels go on clause starts, the places `e` stops,
 not on every word. A label is one letter when the screen has 26 places or
 fewer, two otherwise. And a label covers one character, so a line of Chinese
 does not shift when the labels appear.
@@ -129,10 +123,8 @@ These differ:
 ## Searching and replacing across a project
 
 `Space /` opens the search panel in the sidebar. It starts on this file; its
-**In** row switches it to the whole project. The panel also chooses
-case, whole words, regex, and whether pinyin and simplified or traditional
-characters count as a match. `s`, `S`, `K` and `A-K` read a regex whatever that
-setting says, as helix's do.
+**In** row switches it to the whole project. `s`, `S`, `K` and `A-K` read a
+regex whatever the panel's matching setting says, as helix's do.
 
 - `:search-project` (`:sp`) opens the panel already on the project.
 - `:replace-project` (`:rp`) opens it with a replace row.
@@ -144,21 +136,18 @@ See [Search and pickers](../guide/search.md).
 
 yumete has a sidebar on each side of the text. The capital `Space` keys above
 show their panel there, and `:sidebar-explorer` shows the project's files as a
-tree. `Space e` is a picker, as in helix, not this panel.
-`C-w e` and `C-w i` show or hide the left and right sidebar, and `C-w E` and
-`C-w I` move into it. Each panel has a command that opens and closes it,
-`:sidebar-explorer`, `:sidebar-outline`, `:sidebar-info` and so on, and takes
-`on` or `off` when you want one of the two. See [Windows and the sidebar](../guide/windows.md).
+tree; `Space e` is a picker, as in helix, not this panel. Each panel has a
+command that opens and closes it (`:sidebar-outline`, `:sidebar-info` and so
+on). See [Windows and the sidebar](../guide/windows.md).
 
 ## Your helix config
 
 `ye --import helix` turns your helix `config.toml` into yumete's, open for you to save with `:w`: your keys
-and the `[editor]` settings yumete has. The theme is not carried over, since
-helix's themes are not yumete's; pick one with `:theme`. From `languages.toml` it takes each
-language server's `config`, for the servers yumete starts, written as that language's
-whole server list; the rest of that file is listed as not carried over. Pasting the file as it is
-does not work, because helix's `[editor]` names are not yumete's and a name
-yumete does not know stops the whole file. See
+and the `[editor]` settings yumete has; not the theme. From `languages.toml`
+it takes each language server's `config`, for the servers yumete starts,
+written as that language's whole server list; the rest of that file is listed
+as not carried over. helix's `[editor]` names are not yumete's, so the file
+cannot be pasted as it is. See
 [Bringing a config from helix, vim, Neovim or LazyVim](../guide/configuration.md#bringing-a-config-from-helix-vim-neovim-or-lazyvim).
 
 ## What yumete adds
