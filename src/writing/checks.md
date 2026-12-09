@@ -1,10 +1,5 @@
 # Checks and counts
 
-yumete can count what you have written, keep a daily log against a target, and
-look over a manuscript for the slips that ordinary reading misses: two
-spellings of one word, a quote mark that never closes, a character the printer's
-font will not have, an English word spelt wrong. It also tells you what the character under the cursor is.
-
 Each check opens its findings as a read-only list, one line each. Press `gf` on
 a line to go to that place in the manuscript, or stay in the manuscript and press
 `]q` / `[q` for the next / previous finding (`]Q` / `[Q` the last / first). They
@@ -18,12 +13,12 @@ daily target and `:count-progress` all count this way.
 
 ## The count on the status line
 
-The status line shows how long the file is, after the cursor position:
-`Ln 12, Col 5, Chr 5   3214 words`. With a selection it shows the selection's
-count beside the whole: `120 / 3214 words`. In Insert mode the count stands as
-it was and catches up when you leave it, so a key typed in a long book does not
-recount the book. On a narrow window the count is the first thing to give way. The outline sidebar (`:sidebar-outline`) shows each heading's
-count at its right edge, including its subsections.
+The status line shows how long the file is, after the cursor position: `Ln 12,
+Col 5, Chr 5   3214 words`. With a selection it shows the selection's count
+beside the whole: `120 / 3214 words`. In Insert mode the count stands as it was
+and catches up when you leave it. On a narrow window the count is the first
+thing to give way. The outline sidebar (`:sidebar-outline`) shows each
+heading's count at its right edge, including its subsections.
 
 ```toml
 [editor]
@@ -44,8 +39,7 @@ status_count = "text"
 the whole file  3214 words  2980 han  3302 characters (no spaces)  41 paragraphs
 ```
 
-The first number is the Word-style count. The count on the status line is the
-same number.
+The first number is the Word-style count, as on the status line.
 
 ## A daily target: `:count-target` and `:count-progress`
 
@@ -91,12 +85,9 @@ project adds to it. To stop, delete the file.
 
 ## Two spellings of one word: `:check-usage`
 
-Many words have two accepted spellings, such as 裏 and 裡, or 為 and 爲. A long
-manuscript drifts between them, and no spell checker will notice, because both
-are correct.
-
-`:check-usage` compares the manuscript with itself. It reports a group only when
-both spellings appear, and points at the places that use the less common one:
+`:check-usage` compares the manuscript with itself for words with two accepted
+spellings, such as 裏 and 裡, or 為 and 爲. It reports a group only when both
+spellings appear, and points at the places that use the less common one:
 
 ```
 4: 「裡」 here (3), 「裏」 in the rest (400)
@@ -117,7 +108,7 @@ usage_groups = ["阿嬌 阿姣", "落霞鎮 落霞鄉"]
 
 `:word-habit` lists the words this file uses more often than ordinary text
 does, ranked by how much they stand out and how often they occur. A common word
-such as 的 is never listed, because every text uses it at the usual rate.
+such as 的 is never listed.
 
 ```
 12: 「然後」 47× — 4.2 times more often than ordinary text
@@ -146,14 +137,13 @@ English sentences are left alone. Inline code and code blocks are skipped. A
 quote that runs over several paragraphs, opening `「` again at the head of each,
 is not counted as unclosed. Brackets must close in the same paragraph.
 
-`:view-punct on` shows the same hint on the page as you write: the right mark is
-drawn beside the half-width one.
+[`:view-punct on`](ruby.md#punctuation-hints-view-punct) shows the same hint on
+the page as you write.
 
 ## Characters a font may not have: `:check-charset`
 
 `:check-charset` lists characters that are in none of the four standard
 character sets (mainland, Taiwan, Hong Kong, and the set for classical texts).
-Your screen may show them fine, while the typesetter's font does not have them.
 
 There is one line per character, not per place, with the first place it
 appears, how many times in all, and its Unicode block:
@@ -178,7 +168,7 @@ which becomes a common word when one character is swapped for a homophone.
 12: 「再接再勵」可能是 再接再厲
 ```
 
-It is built to say little and be right. These are never listed: 的/地/得 and
+These are never listed: 的/地/得 and
 在/再, characters that look alike but sound different, a pair where both are
 words (權利 and 權力), a spelling the file uses three or more times, the book's
 own names (left to `:check-names`), and anything `:check-spelling` skips.
@@ -213,8 +203,7 @@ start of a sentence, while a name such as `London` is known as it is written.
 It only lists; it does not suggest a correction. To let a word through, add it
 to `.yumete/words.txt` (`:word-list-local`), the list `:check-names` reads; every
 Latin word on a line there is accepted, in any capitalisation. Nothing runs
-while you type: the dictionary is loaded when you run the command and dropped
-after it.
+while you type.
 
 ## Simplified and traditional: `:convert`
 
@@ -260,10 +249,9 @@ the cursor:
 U+87ED
 ```
 
-When a rare character shows as a box, this tells you whether the character is
-wrong or the font is missing it; `Space n` tells you more about it, its
-Unicode block included. On a narrow window the code point gives way before the
-position does. `[editor] char_info = false` turns it off.
+`Space n` tells you more about it, its Unicode block included. On a narrow
+window the code point gives way before the position does. `[editor] char_info =
+false` turns it off.
 
 ## Invisible characters
 
@@ -292,10 +280,11 @@ The settings panel has it under Marks.
 
 ## Spaces and tabs
 
-`[editor] whitespace` puts a faint mark in the cell of a space or a tab, as VS Code's
-`renderWhitespace` does. A space shows `⋅`; a tab shows `⇥` in its first cell and the rest
-of it stays blank. The marks take the indent guides' colour and change nothing else: the
-selection, the cursor and search hits are drawn as before. Horizontal and vertical pages both.
+`[editor] whitespace` puts a faint mark in the cell of a space or a tab, as VS
+Code's `renderWhitespace` does. A space shows `⋅`; a tab shows `⇥` in its first
+cell and the rest of it stays blank. The marks take the indent guides' colour
+and change nothing else: the selection, the cursor and search hits are drawn as
+before. Horizontal and vertical pages both.
 
 ```
 off         nothing (default)
@@ -309,9 +298,10 @@ all         every space and tab
 In Markdown, `trailing` shows the two spaces at a line's end that make a line
 break inside a paragraph.
 
-`whitespace_space_character` and `whitespace_tab_character` change the two marks; each must
-be one character, one cell wide. Only the plain space and the tab are marked: a no-break
-space or U+3000 is the Unicode alarm's business (above). The settings panel has all three under Marks.
+`whitespace_space_character` and `whitespace_tab_character` change the two
+marks; each must be one character, one cell wide. Only the plain space and the
+tab are marked: a no-break space or U+3000 is the Unicode alarm's business
+(above). The settings panel has all three under Marks.
 
 ## The sign beside the cursor: `:view-hud`
 
@@ -325,9 +315,8 @@ right end of the status line and beside the cursor.
 :view-hud          which one is on
 ```
 
-The status line copy is always there. If you mind the panel covering the text
-you are counting over, use `basic`. When the input method's candidates need the
-same place, they win.
+The status line copy is always there. When the input method's candidates need
+the same place, they win.
 
 ## A note beside the sentence
 
@@ -341,10 +330,9 @@ That winter it snowed[^1] on the hill.
                               ╰────────────────────line 11─╯
 ```
 
-The panel keeps to the right and moves only up and down, so the start of each
-line stays visible; in vertical layout it keeps to the bottom. It takes no rows
-from the page. Annotations written `%%like this%%` get the same panel, so a long
-one can be read without spreading the paragraph apart.
+The panel keeps to the right and moves only up and down; in vertical layout it
+keeps to the bottom. It takes no rows from the page. Annotations written
+`%%like this%%` get the same panel.
 
 `gd` on the mark goes to the note, and `gd` there brings you back to the exact
 character you left. If you move somewhere else in between, the way back is
