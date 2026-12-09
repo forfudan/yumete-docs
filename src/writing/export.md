@@ -503,8 +503,7 @@ is removed by the next export to the same PDF.
 The path rules are `:export`'s: without a path the file's name with the
 extension changed (the book's name for a chapter), `!` to write over an
 existing file, and never over a file open in the editor. `html` on a Typst
-file, `pdf` on a Markdown file, and any other word say which format the
-file's preview has.
+file, and any other word, say which formats the file's preview has.
 
 The page is a browser's, so it is as close to the preview as CSS allows, not
 the same picture: lines may break a character earlier or later, punctuation
