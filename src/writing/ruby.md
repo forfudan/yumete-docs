@@ -1,16 +1,8 @@
 # Ruby and annotations
 
-This page covers five things:
-
-- **readings** (ruby): pinyin, bopomofo or kana over or beside a character;
-- **notes in two small lines** (雙行夾注): a commentary set inside the line of
-  the text;
-- **emphasis dots** (着重號) beside emphasised characters on a vertical page;
-- **平仄 marks** for writing classical verse;
-- **punctuation hints**: the full-width mark a half-width one should have been.
-
-Readings and notes are stored in the file, as markup. The other three are views
-and never change a byte.
+**Readings** (ruby) and **notes in two small lines** (雙行夾注) are stored in
+the file, as markup. **Emphasis dots** (着重號), **平仄 marks** and
+**punctuation hints** are views and never change a byte.
 
 Readings and 平仄 marks are drawn in the margin: the cell to the right of each
 column on a vertical page, the row above the line on a horizontal one. Emphasis
@@ -40,10 +32,8 @@ markdown-it-ruby use:
 {漢字|hàn zì}
 ```
 
-A browser shows the HTML form as ruby, Typst's compiler typesets the Typst
-form, and Markdown tools that know the brace form turn it into HTML ruby, so
-the file stays useful outside yumete. The HTML and Typst kinds are read in
-every file, the brace form in Markdown files; one file may mix them.
+The HTML and Typst kinds are read in every file, the brace form in Markdown
+files; one file may mix them.
 
 One reading can cover a whole word, or each character can have its own:
 
@@ -64,8 +54,6 @@ text, put a backslash before it: `\{`, `\|`. Nothing inside backticks or
 inside `$…$` is read as a reading, and `{|` never starts one, so
 `foo{|bar| bar.buz}` stays as it is. In a table, a reading's bar does not
 split the cell: `| {雨|yǔ} | 76 |` has two cells.
-
-The second form, one group per character, is how Chinese ruby is usually set.
 
 ## How readings are shown
 
@@ -97,27 +85,21 @@ and Typst are read from the start, and the brace form in Markdown files only;
 
 ### On a horizontal page
 
-A reading sits on the row above, over the character it belongs to. Only a line
-that has a reading gets the extra row, so one annotated word does not
-double-space the whole chapter.
-
-A reading wider than its characters runs over, and the next reading is pushed
-to the right:
+A reading sits on the row above, over its character; only a line that has a
+reading gets the extra row. A reading wider than its characters runs over, and
+the next reading is pushed to the right:
 
 ```text
    ㄩㄥˇ ㄏㄜˊ
    住在永和的人。
 ```
 
-The characters themselves are not spread apart, because that would shove the
-rest of the line along. And no reading is dropped: a reading a cell out of
-place is one you can see.
+The characters are not spread apart, and no reading is dropped.
 
 ### On a vertical page
 
 A reading stands in the margin to the right of its column, and the characters
-are spaced out down the column to match its length. Two readings can never
-collide this way.
+are spaced out down the column to match its length.
 
 ```text
    寫
@@ -130,9 +112,9 @@ collide this way.
 ```
 
 The margin is one cell wide for pinyin. If any reading on the page is
-full-width (bopomofo, kana), the margin is two cells wide for the whole page,
-so the columns stay in line. Pinyin with a tone mark also takes two cells when
-`ambiguous_width` is `"wide"`, because that is how the terminal draws it.
+full-width (bopomofo, kana), the margin is two cells wide for the whole page.
+Pinyin with a tone mark also takes two cells when `ambiguous_width` is
+`"wide"`.
 
 When a hung punctuation mark wants the same cell as a reading, the mark wins
 and the reading moves up into the rows above its character (see
@@ -146,9 +128,8 @@ and the reading moves up into the rows above its character (see
   it and press `Enter`.
 - **With characters selected**, the line starts empty. Type the reading and
   press `Enter`.
-- **An empty line removes the reading**, markup and all. So Backspace on an
-  empty line does not close it, as it would on the search line. Press `Esc` to
-  leave without changing anything.
+- **An empty line removes the reading**, markup and all, so Backspace on an
+  empty line does not close it; `Esc` leaves without changing anything.
 - **The input method works here**, so you can type kana or bopomofo.
 
 To give each character its own reading, split the reading with `|`, one part
@@ -169,9 +150,7 @@ one; see [Key remapping](../guide/remapping.md).
 :ruby-format markdown   rewrite every reading as braces, {漢字|hàn zì}
 ```
 
-Fenced code blocks and the front matter at the top of the file are left as
-they are. A book about readings is full of markup examples, and those must not
-be rewritten.
+Fenced code blocks and the front matter are left as they are.
 
 ## Readings written for you: `:ruby-auto`
 
@@ -195,7 +174,7 @@ one its word uses. A word it cannot find is left as it was; nothing is guessed.
 
 **Readings that differ only in tone are not told apart.** The word table has
 no tones, so 為 (`wéi` in 認為, `wèi` in 為了) always gets the more common
-reading. 難, 好, 教 and 中 are the same. Check those by hand. Readings spelled
+reading. 難, 好, 教 and 中 are the same. Readings spelled
 differently, such as 了, 行, 和 and 長, are settled correctly.
 
 **Readings already in the file are left alone**, so a reading you corrected by
@@ -203,10 +182,7 @@ hand is never overwritten.
 
 ### Only the rare characters
 
-A novel with a reading on every character reads like a textbook. Usually you
-want readings only where a reader would stop, and that is `:ruby-auto-rare`.
-
-It annotates a word only if one of its characters is in none of the four
+`:ruby-auto-rare` annotates a word only if one of its characters is in none of the four
 character standards in daily use: the mainland 通用規範漢字表, its traditional
 counterpart, Taiwan's and Hong Kong's. If any one of them has the character, it
 is not rare. When a word has a rare character, the whole word gets readings,
@@ -214,9 +190,8 @@ not only that character.
 
 ## Notes in two small lines (雙行夾注)
 
-A classical book prints its commentary inside the line of the text: characters
-half the size, two lines of them in the height of one. That is a 雙行夾注
-(割注 in Japanese). Write one in either of two ways:
+A 雙行夾注 (割注 in Japanese) is commentary inside the line of the text, half-size
+characters in two lines in the height of one. Write one in either of two ways:
 
 ```markdown
 子曰[馬曰子者男子之通稱謂孔子也]{.jiazhu}學而時習之不亦說乎
@@ -228,9 +203,8 @@ half the size, two lines of them in the height of one. That is a 雙行夾注
   `<ruby>` is. A `<span class="jiazhu">`, which is what Pandoc writes, is read
   the same way.
 
-A terminal has no half-size characters, so the editor does not draw the two
-lines. It hides the markup, as it hides other markup, and keeps the note's
-words in the line, one cell each, in a quieter ink. The two lines are set in
+The editor does not draw the two lines: it hides the markup and keeps the
+note's words in the line, one cell each, in a quieter ink. The two lines are set in
 the Markdown preview and when you export:
 
 | Where | What a note becomes |
@@ -247,9 +221,7 @@ begin with a closing mark such as `。` or `」`.
 
 ## Emphasis dots
 
-Chinese does not slant its characters for emphasis. It puts a dot beside every
-emphasised character (着重號), and on a vertical page the dot goes to the right.
-So on a vertical page, yumete draws `*這樣*` as emphasis dots:
+On a vertical page `*這樣*` is drawn with a dot to the right of each character:
 
 ```text
    只
@@ -261,8 +233,7 @@ So on a vertical page, yumete draws `*這樣*` as emphasis dots:
    已
 ```
 
-There is no new markup: `*…*` is already emphasis, and dots are what emphasis
-looks like in Chinese. `**…**` gets no dots; bold is a different weight.
+`**…**` gets no dots.
 
 The dots go in the margin, and a column with emphasis keeps a margin for them.
 They come last: if a reading, a hung mark or a 平仄 mark wants the cell, the dot
@@ -271,8 +242,7 @@ gives way. Nothing is drawn under `:view-margin never` or `:render off`; with
 
 ## 平仄: `:view-meter`
 
-When you write classical verse or fill in a 詞 pattern, you check 平仄 one
-character at a time. `:view-meter` marks it for you, in the notation 詞譜 use:
+`:view-meter` marks each character's 平仄, in the notation 詞譜 use:
 
 ```text
    春○
@@ -324,9 +294,7 @@ When a cell already holds a reading or a hung mark, the 平仄 mark gives way.
 
 ## Punctuation hints: `:view-punct`
 
-A half-width `,` in Chinese text is easy to type and hard to see.
-`:view-punct` writes the right mark beside the wrong one, where you are
-reading:
+`:view-punct` writes the right mark beside a wrong one:
 
 ```text
 他説,，好吧...……我知道了!！
@@ -338,9 +306,8 @@ reading:
 :view-punct             turn it round
 ```
 
-The hint is drawn in the colour the editor uses to point at things, not in
-the colour of the text, so you can tell them apart. On a vertical page it turns
-with the page, in the same cell.
+The hint is drawn in the colour the editor uses to point at things. On a
+vertical page it turns with the page, in the same cell.
 
 **The hint is not in the file.** The cursor cannot land on it, `x` cannot
 delete it, and `:w` writes what you typed. Fix the mark and the hint goes away.
@@ -350,5 +317,5 @@ It shows two things: a half-width mark next to a Chinese character, and `...`.
 where `,` is correct. Nothing is drawn under `:render off`, which shows the file
 exactly as it is.
 
-A missing `」` is not shown, because one line cannot see the next paragraph.
-`:check-punct` lists those; see [Checks and counts](checks.md).
+A missing `」` is not shown; `:check-punct` lists those; see [Checks and
+counts](checks.md).
