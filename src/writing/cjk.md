@@ -10,7 +10,7 @@ Chinese the way they step through English.
 | `w` | to the next word |
 | `e` | to the end of the clause |
 | `b` | back to the start of the clause |
-| `W` `B` `E` | the same, split on spaces only |
+| `W` `B` `E` | the same, split on spaces only, so a run of Chinese is one unit |
 | `H` `L` | to the previous / next sentence; right after `L`, `H` first re-selects the same sentence backwards, as helix's `b` does after `w` |
 | `{` `}` | to the previous / next paragraph |
 
@@ -18,16 +18,13 @@ On `我們明天去圖書館借書。` with the cursor on 我, `w` selects 我�
 then 去, then 圖書館. `e` instead runs straight to 書, the last character before
 the `。`.
 
-**`w` takes a word, `e` takes a clause**, to the next punctuation mark. `b` is
-`e`'s partner and walks back to where
-an `e` would have started. A run of punctuation marks such as `：「` is one
-stop, as it is in vim and helix.
+A clause runs to the next punctuation mark, and `b` walks back to where an `e`
+would have started. A run of marks such as `：「` is one stop, as in vim and
+helix.
 
 **Under the vim keymap** `w`, `b` and `e` all go by dictionary word, as vim's
 do by English word, and the sentence motions are `(` and `)`. As in vim, `w`
 and `b` stop on an empty line, and `e` passes it by.
-
-`W`, `B` and `E` split on whitespace alone, so a run of Chinese is one unit.
 
 A sentence ends after `。` `！` `？` or `…`, and after any closing quote or
 bracket that follows: in `「不。」他說。` the first sentence ends after the `」`.
@@ -74,8 +71,7 @@ sentence around it; when it holds several sentences, it holds those.
 | `A-e` `A-b` | the end and the start of the unit around the cursor |
 
 So `mi u A-o` is the sentence (or the quotation it is in), and `x A-o` the
-section. In code and in a
-fenced block the same keys follow the syntax tree, as in helix.
+section. In code and in a fenced block the same keys follow the syntax tree.
 
 ## How words are found
 
@@ -85,7 +81,8 @@ there. A `segmentation.txt` in the data directory (`:word-list-global` opens
 it) is used only if the model could not be loaded. `:word` says which list is
 in use, the level and the mark.
 
-`:word-level` sets how readily characters join into words:
+`:word-level` (`word_level` under `[editor]`) sets how readily characters join
+into words:
 
 | Level | Words |
 | --- | --- |
@@ -94,18 +91,14 @@ in use, the level and the mark.
 | `balanced` | as the dictionary has them (the default) |
 | `full` | long and unusual words too |
 
-The setting is `word_level` under `[editor]`.
-
 By default, every other word is drawn in a second colour of the same
-lightness. `:word-mark`
-changes how: `color` (the default), `ink`, `tint`, `line`, or `off`. The setting
-is `word_mark` under `[editor]`.
+lightness. `:word-mark` (`word_mark`, also under `[editor]`) changes how: `color` (the default),
+`ink`, `tint`, `line`, or `off`.
 
 ## The book's own words: `.yumete/words.txt`
 
 A name no dictionary has, such as 阿寧, is cut in two. List such words in
-`.yumete/words.txt` at the root of your project, one
-per line. `#` starts a comment.
+`.yumete/words.txt` at the root of your project, one per line. `#` starts a comment.
 
 ```text
 # People
@@ -141,10 +134,8 @@ included. Saving asks again: a different file is read at once, the same file
 only after five minutes. Very large files are skipped.
 
 A string counts as a word when its characters occur together far more often
-than chance would give, and it turns up next to many different characters on
-both sides. The first test separates 阿寧 from 的時; the second separates 阿寧
-from 阿寧說, which always has the same neighbour. Anything the dictionary already
-joins is left out.
+than chance would give and it has many different neighbours on both sides:
+阿寧, but not 的時 or 阿寧說. Anything the dictionary already joins is left out.
 
 This list lives only in memory. There is nothing to accept or reject: close
 yumete and it is gone, and the next file you open works it out again.
