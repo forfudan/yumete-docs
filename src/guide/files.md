@@ -212,20 +212,26 @@ yumete takes these:
 - `indent_style`, `indent_size` and `tab_width`: whether Tab types spaces,
   the indent width and the tab stop. `indent_size = tab` is the tab stop,
   and each of the two widths stands in for the other when only one is given.
-- `max_line_length`: the width `:hard-wrap` and `gq` fill to (`off` is no
-  width). The text width of the page and how it wraps are not changed.
+- `max_line_length`: the width `:hard-wrap` and `gq` fill to. `off` gives
+  none, so they fill as where nothing is said (`:hard-wrap` to
+  `[editor] hard_wrap`), and it still takes back a number given further up.
+  The text width of the page and how it wraps are not changed.
 - `insert_final_newline`: `true` adds a line break at the end on saving;
   `false` adds none, and never takes away one the file has.
 - `end_of_line` and `charset`, for a new file only. A file with text in it
   keeps its line endings and its encoding.
 
-`unset` takes a value back. Every other key, `trim_trailing_whitespace`
+`unset` takes a value back, and a key with no value after its `=` gives
+none. Every other key, `trim_trailing_whitespace`
 among them, is passed over without a word. Nothing in the file is ever run,
 so it needs no question first.
 
 A modeline and a setting typed for the file come first, then EditorConfig,
-then the indentation the file itself shows, then your settings. `:reload`
-and renaming the file read it again. `:info` names the files and what was
+then the indentation the file itself shows, then your settings. `:reload`,
+renaming the file and saving it under another name read it again. A
+setting typed with `:indent-width` or `:indent-tab` stays over it on the
+new name, as a modeline does; `:reload` reads the file and EditorConfig
+afresh, and the typed setting gives way. `:info` names the files and what was
 taken from them, and any it skipped because it could not read them.
 `[editor] editorconfig = false` turns it off.
 
