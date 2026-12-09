@@ -797,6 +797,10 @@ others = "aside"   # "off" (default), "aside" or "aside-and-back"
   and Squirrel alike, even in TextEdit). When it fails, the letters you type
   arrive as letters; switch input methods once to recover.
 
+With `others` off, the first time an input method types 漢字, kana or hangul
+in Normal mode, yumete says once that an input method typed it and that
+`others = "aside"` switches to English there.
+
 On Linux it uses `fcitx5-remote` (or `fcitx-remote`) and `ibus`, which also
 stands aside 宇浩's own fcitx5 add-on, which has no modal suspend yet. ibus is
 switched to your first keyboard layout, so a German keyboard stays German. Nothing is

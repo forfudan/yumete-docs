@@ -34,11 +34,23 @@ the other. A key that opens a menu, such as `g`, `m` or `Space`, shows what
 can follow, so you need not learn these tables by heart: press the first key
 and read.
 
-On macOS a terminal sends Alt only when its Option key is set to act as Meta
-(Terminal: Settings, Profiles, Keyboard, "Use Option as Meta key"; iTerm2:
-"Esc+"; Ghostty: `macos-option-as-alt`). Without it, Option and a letter type
-a symbol: `A-p` in a picker writes `π` into the query instead of doing what
-`A-p` does.
+On macOS a terminal sends Alt only when its Option key is set to act as Meta:
+
+- Terminal: Settings, Profiles, Keyboard, "Use Option as Meta key";
+- iTerm2: Settings, Profiles, Keys, Left (or Right) Option key, "Esc+";
+- Ghostty: `macos-option-as-alt = true` (or `left`, `right`);
+- kitty: `macos_option_as_alt yes` (or `left`, `right`);
+- WezTerm: `config.send_composed_key_when_left_alt_is_pressed = false`, and
+  the same for `right_alt` (the left Option key sends Alt by default, the
+  right one does not);
+- Alacritty: `option_as_alt = "Both"` (or `"OnlyLeft"`, `"OnlyRight"`) under
+  `[window]`.
+
+Without it, Option and a letter type a symbol: `A-p` in a picker writes `π`
+into the query instead of doing what `A-p` does. In Normal mode, the first
+time such a symbol arrives where the key it came from has an `A-` binding,
+yumete says so on the status line and names the setting for the terminal it
+recognises; it says this once, and never again on that machine.
 
 The editor's own messages write the space bar as `␣`, so `␣t o` is Space,
 `t`, `o`.
