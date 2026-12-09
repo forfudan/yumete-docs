@@ -23,16 +23,13 @@ Each layer has its own page:
 name, with the keys that reach it under both keymaps with the flavour as it
 comes. Every `:` command is in [Commands](commands.md).
 
-The tables on these pages are written by the editor itself (`ye --docgen`)
-from the tables its keys run on, so a key listed is a key the editor has.
+The tables on these pages are written by the editor itself (`ye --docgen`).
 
 ## Writing keys down
 
 `C-w` is Ctrl and `w`; `A-d` is Alt and `d`. `Space f` is the space bar,
-then `f`. Two keys written together, such as `gg`, are pressed one after
-the other. A key that opens a menu, such as `g`, `m` or `Space`, shows what
-can follow, so you need not learn these tables by heart: press the first key
-and read.
+then `f`, and `gg` is `g` twice. A key that opens a menu, such as `g`, `m` or
+`Space`, shows what can follow.
 
 On macOS a terminal sends Alt only when its Option key is set to act as Meta:
 
@@ -46,11 +43,10 @@ On macOS a terminal sends Alt only when its Option key is set to act as Meta:
 - Alacritty: `option_as_alt = "Both"` (or `"OnlyLeft"`, `"OnlyRight"`) under
   `[window]`.
 
-Without it, Option and a letter type a symbol: `A-p` in a picker writes `π`
-into the query instead of doing what `A-p` does. In Normal mode, the first
-time such a symbol arrives where the key it came from has an `A-` binding,
-yumete says so on the status line and names the setting for the terminal it
-recognises; it says this once, and never again on that machine.
+Without it, Option and a letter type a symbol: `A-p` in a picker writes `π`.
+In Normal mode, the first time such a symbol arrives where the key it came from
+has an `A-` binding, yumete names the setting for the terminal it recognises on
+the status line, once per installation.
 
 The editor's own messages write the space bar as `␣`, so `␣t o` is Space,
 `t`, `o`.

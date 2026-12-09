@@ -1,20 +1,16 @@
 # Settings
 
-Settings live in `~/.config/yumete/config.toml`, and a project can override them in
-`.yumete/config.toml`. `:settings` opens all of them as a page you can edit, each change
-saved as you make it; `:reload-config` reads the files again after you edit them by hand. See
-[Configuration](../guide/configuration.md) for how the files work.
-
-The sections below explain the settings that need more than a line. The list of every
-setting on the panel is at the end.
+Settings live in `~/.config/yumete/config.toml` and a project's `.yumete/config.toml`
+(see [Configuration](../guide/configuration.md)); `:settings` opens all of them as a page,
+each change saved as you make it. The sections below explain the settings that need more
+than a line; every setting on the panel is listed at the end.
 
 ## Auto-pairs: `auto_pairs` {#auto-pairs-auto-pairs}
 
-Brackets and quotes close themselves as you type, as in helix. Type `(` and you
-get `()` with the cursor between them; type `)` in front of the `)` and you step
-over it, so `(x)` typed in full still comes out once. Backspace between the two
-halves of an empty pair deletes both, and Enter between them opens the pair onto
-three lines, with the cursor on the middle one (indented one level in code).
+Brackets and quotes close themselves as you type, as in helix: a closer typed in
+front of its twin steps over it, Backspace between the halves of an empty pair
+deletes both, and Enter between them opens the pair onto three lines, with the
+cursor on the middle one (indented one level in code).
 
 ```toml
 [editor]
@@ -42,20 +38,14 @@ What `full` pairs, beyond the six:
 | Full-width quotes | `＂ ＂` `＇ ＇` `｀ ｀` |
 | Others | `« »` `｢ ｣` |
 
-`< >` is left out even under `full`: in code, `a < b` would come out as
-`a <> b`.
-
 When a pair is not written:
 
-- **A letter, a digit or a Chinese character follows the cursor.** Typing `(`
-  before text already written is usually the start of wrapping it, so only the
-  `(` goes in.
+- **A letter, a digit or a Chinese character follows the cursor.**
 - **A quote right after a letter or a digit.** `don't` keeps one apostrophe.
 - **A quote right after the same quote.** A run of one quote is typed as it
   reads: `"""` gives three quotes and ```` ``` ```` three backticks, with nothing
-  after the cursor, so Enter after a fence opener starts a clean line. (`""`
-  still steps over the closer.) No language gets its fences or docstrings closed
-  for it. helix pairs here and writes four.
+  after the cursor (`""` still steps over the closer). No language gets its fences
+  or docstrings closed for it. helix pairs here and writes four.
 
 Why one rule for every file, and why `minimal`: see
 [Why it works this way](/reference/why#auto-pairs-one-rule-for-every-file).
@@ -65,14 +55,10 @@ Why one rule for every file, and why `minimal`: see
 commits `“` the first time and `”` the next, so a quotation typed straight
 through comes out right.
 
-`full` is not the default: dialogue in a novel is typed straight through, and a
-closer waiting ahead of the cursor is one more thing to step past.
-
 ## Undo steps: `undo_steps`
 
 Everything typed between entering Insert and leaving it is one undo step, as in
-vim and helix. Writing, you may stay in Insert for a whole paragraph, and then
-one `u` takes all of it back. With
+vim and helix. With
 
 ```toml
 [editor]
@@ -123,7 +109,7 @@ A few keys are not on the settings panel. Each is explained on the page that own
 ## Every setting on the panel
 
 Written from the settings panel's own list (`ye --docgen`), grouped as the panel groups
-them. The default is what yumete uses when the file says nothing.
+them.
 
 <!--@include: ../generated/en/settings.md-->
 

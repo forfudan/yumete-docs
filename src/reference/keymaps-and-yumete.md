@@ -1,31 +1,21 @@
 # What follows your keymap
 
-yumete can be driven with helix's keys or with vim's. It follows the keymap you chose
-only where your hands have the habit: the places where a different answer would feel
-wrong in the middle of a keystroke. Everything else is yumete's own, and the same
-under either keymap.
-
-So `f` stays on its line under vim and searches the file under helix, because a vim
-hand types `f,` and expects the comma on this line. But `:vsplit` opens on the right
-for everyone, because nobody's fingers depend on which side a window opens.
+yumete follows the keymap you chose, helix's or vim's, only where your hands have the
+habit. Everything else is yumete's own, and the same under either keymap.
 
 ## What follows your keymap
 
 Two things change with the keymap, and nothing else does.
 
-**The keys.** Which key runs which action is the keymap's: vim's `p` puts after the
-cursor's character and leaves no selection, helix's puts after the selection and
-selects what it put. Where vim and helix spell the same key differently, yumete has
-two actions with two names, such as `paste_after` and `vim_paste_after`, or
+**The keys.** Where vim and helix spell the same key differently, yumete has two
+actions with two names, such as `paste_after` and `vim_paste_after`, or
 `goto_file_start` and `vim_goto_file_start` (vim's `gg` keeps the column). Each
 action does one thing under either keymap; the keymap only decides which one a key
 runs. [Bindable commands](actions.md) lists every action and the keys that reach it.
 
-**The rules.** A few behaviours are not one key but the way the whole editor moves.
-Each keymap brings its set of them, and you choose the set by choosing the keymap,
-not rule by rule, because they lean on each other: vim's word motions assume the
-caret never stands on a line break, for example. `:keymap-actions` lists them at its
-end, and so does [Bindable commands](actions.md):
+**The rules.** A few behaviours are the way the whole editor moves. Each keymap
+brings its set, chosen with the keymap, not rule by rule. `:keymap-actions` lists
+them at its end, and so does [Bindable commands](actions.md):
 
 | Rule | Under vim | Under helix |
 | --- | --- | --- |
@@ -65,8 +55,7 @@ These are yumete's, whichever keymap you use:
   closes every fold ([Folds](folds.md)).
 - **Heading folds** and **block comments on lines of their own** are settings,
   `[editor] heading_folds` and `[editor] block_comment_lines`.
-- **Themes** are yumete's: `ye --import` does not carry a helix or vim theme over,
-  since the two lists are not the same themes.
+- **Themes** are yumete's: `ye --import` does not carry a helix or vim theme over.
 - Previews, the settings panel, the explorer, tables, export and the rest of what
   yumete adds work one way.
 

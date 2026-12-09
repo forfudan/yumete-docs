@@ -25,24 +25,22 @@ tables = true
 
 A line under `[keys.flavor_items]` turns one item on or off whatever the
 level, `off` and `basic` included: in the example, every item is on but
-`delete_keeps_register`. The settings panel writes those lines for you: in
-`:settings`, the keys group's "flavour items" row opens a page with the
-level at the top and one tick per item, each with its keys and, on the
-right, the file that set it or the binding that took its keys. Ticking an
-item back to what the level gives removes its line, and `r` does the same.
+`delete_keeps_register`. In `:settings`, the keys group's "flavour items" row
+writes those lines: a page with the level at the top and one tick per item,
+each with its keys and, on the right, the file that set it or the binding that
+took its keys. Ticking an item back to what the level gives, or `r`, removes
+its line.
 
 ## The Windows keys in Insert mode
 
-A `full` item: `flavor = "full"` turns it on, and at a lower level a line
-of its own does:
+A `full` item, or on its own:
 
 ```toml
 [keys.flavor_items]
 windows_keys = true
 ```
 
-It gives Insert mode the keys of a Windows editor, for writing without
-leaving Insert mode. Normal mode keeps the keymap's own keys.
+Normal mode keeps the keymap's own keys.
 
 | Key | In Insert mode |
 | --- | --- |
@@ -73,11 +71,10 @@ before the keymap. `:keymap-yumete-flavor full` sets the level for this
 session; `:keymap-yumete-flavor` alone says the level, how many items are
 on, and which of them you set by name or took with a binding.
 
-Use the flavour rather than binding its keys yourself. A binding stays in
-force whatever the defaults later become; the flavour follows them.
+A binding of your own stays in force whatever the defaults later become; the
+flavour follows them.
 
-Below, each level's items with their keys under each keymap, then every key
-each item changes: what the key does with the item and without it, the rest
-of the flavour at its default.
+Below, each level's items with their keys under each keymap, then what each
+key does with the item and without it.
 
 <!--@include: ../generated/en/flavor.md-->

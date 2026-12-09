@@ -1,8 +1,7 @@
 # Folds
 
-A fold is a run of lines shown as one. Closed, it takes one row on the page; open, the
-lines are there as usual. Folds belong to the window: two windows on one file can fold
-it differently, and a new window starts with the folds of the one it was split from.
+Folds belong to the window: two windows on one file can fold it differently, and a new
+window starts with the folds of the one it was split from.
 
 The session keeps them: `ye -r` brings back each window's folds, the closed heading
 folds found again by their heading, the ones you made by their lines.
@@ -10,25 +9,22 @@ folds found again by their heading, the ones you made by their lines.
 There are two kinds:
 
 - **Heading folds.** In Markdown and Typst every heading is a fold over its section,
-  the heading line and everything under it down to the next heading of the same level
-  or higher. They are all open when a file is opened. This is the
-  `[editor] heading_folds` setting, on by default; with it off there are only the folds you make.
+  down to the next heading of the same level or higher, all open when a file is
+  opened. `[editor] heading_folds` (on by default) turns them off.
 - **Folds you make**, with `zf` under the vim keymap. They are kept with the text as it
   changes: lines written inside a fold are in it, lines above push it down, and a fold
   whose lines are all deleted goes. `u` brings back a fold that an edit took away.
 
 ## The fold's line
 
-A closed fold's line says what it holds. In code it is vim's own line, how many lines
-and the first of them:
+In code a closed fold's line is vim's:
 
 ```
 +--  3 lines: let a = 1;··························
 ```
 
 In a text file it is the heading, or the first words, and how many 字 the fold holds,
-counted as the status line counts. A heading's fold counts what is under the heading,
-the same number the outline shows:
+counted as the status line and the outline count:
 
 ```
 ## 第三節 雪夜 ··································· 4,213 字
@@ -45,7 +41,7 @@ goes to its line and leaves it closed.
 
 ## Keys
 
-These are vim's, under the vim keymap. Every one is also a command (`close_fold`,
+These are vim's, under the vim keymap. Each is also an action (`close_fold`,
 `open_all_folds` and the rest) that `::` finds and a key can be bound to.
 
 | Key | What it does |
@@ -68,8 +64,8 @@ These are vim's, under the vim keymap. Every one is also a command (`close_fold`
 With the headings, `zM` then `zr` is the outline of the chapters: each `#` open, every
 `##` under it closed.
 
-helix has no folds, so its `z` keys are its view's. The flavour's `helix_fold_keys` item
-(on at `basic`) adds four of vim's on keys helix leaves free:
+Under the helix keymap the flavour's `helix_fold_keys` item (on at `basic`) adds four
+of vim's on keys helix leaves free:
 
 | Key | What it does |
 | --- | --- |
@@ -84,8 +80,7 @@ command does.
 
 ## Moving and editing
 
-A closed fold is one line. `j` and `k` step over it, a count counts it once, and an
-operator takes it whole: `dd`, `yy`, `>>` and `x` on a closed fold act on all its
+As in vim, a closed fold is one line to `j`, `k`, counts and operators: `dd`, `yy`, `>>` and `x` on a closed fold act on all its
 lines, `zfj` reaches the line after it, and `2dd` takes the fold and the line after
 it. `>>` and `<<` then open it, as vim's do. `o` opens a line after the fold, `p`
 puts after it and `P` before it, and the fold stays closed. Typing on its line opens

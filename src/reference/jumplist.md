@@ -1,7 +1,6 @@
 # Jumplist
 
-When a motion takes you far away, yumete notes where you were. That list of places is
-the jumplist, and it works across files.
+The jumplist works across files.
 
 | Key | Effect |
 | --- | --- |
@@ -11,8 +10,8 @@ the jumplist, and it works across files.
 | `Space j` | the list in a picker, the newest first |
 
 Each window has its own list, and a new window starts with a copy of the one it was
-split from. A place moves with what you write before it, so after typing a paragraph
-above it `C-o` still lands on the same sentence. The list keeps the last 100 places.
+split from. A place moves with what you write before it, and the list keeps the last
+100 places.
 A line is kept once, the places ahead of you stay when you jump after going back, and
 a place in a file you have since closed opens that file again, under either keymap.
 Under the helix keymap the whole selection comes back, and `C-s` then `C-o` goes to
@@ -31,15 +30,12 @@ Under either keymap:
 - `gw`, `gz` and `gZ` (the cursor jumps, the view does not move)
 - going to a mark with `'`, and to a change with `g.`
 
-Under the helix keymap also `ge` (the last line). `n` and `N` are not jumps, so after
-stepping through forty hits one `C-o` takes you back to where the search began.
+Under the helix keymap also `ge` (the last line); `n` and `N` are not jumps.
 
 Under the vim keymap also `n` `N`, `H` `M` `L`, and `{` `}` `(` `)`, as in vim;
 vim's `ge` (back to a word's end) is not.
 
 ## Marks
-
-A mark is a place you name, to come back to on purpose.
 
 | Key | Effect |
 | --- | --- |
@@ -58,5 +54,4 @@ quit.
 | `g.` | the last place this file was changed |
 | `g;` / `g,` | an older / newer change (vim keymap only) |
 
-Each file keeps its own changes, one entry per line, so `g;` after typing a paragraph
-moves by the paragraph, not by the character.
+Each file keeps its own changes, one entry per line.
