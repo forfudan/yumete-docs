@@ -49,14 +49,15 @@ The examples use one sentence, with the cursor on 期:
 ### Sentences and clauses
 
 A sentence ends at a full stop, a question mark or an exclamation mark,
-Chinese or ASCII, with any closing mark that follows it.
+Chinese or ASCII, with any closing mark that follows it; a half-width `.`
+counts only before a space or a line's end, as in the sentence motions.
 
 `mi u` stops at every punctuation mark, brackets and quotes included. With the
 cursor on 雨 in the sentence above it selects 要下雨. A mark inside a word does
 not count: on `Well, it's 3.14 today; don't go.` with the cursor on `today`,
 `mi u` selects `it's 3.14 today`.
 
-Neither crosses a line break.
+Both run across the line breaks inside a paragraph.
 
 ### Paragraphs
 
