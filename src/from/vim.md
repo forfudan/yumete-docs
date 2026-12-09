@@ -242,9 +242,6 @@ What comes over:
   `modeline`, `fixendofline`, `autoread`, `ambiwidth`, `pumheight` and
   Neovim's `mousescroll`, and `mouse` emptied (as `mouse = false`). A setting left at the editor's default is not
   written, even where yumete's default differs.
-- **The colour scheme**, when yumete has its family (tokyonight, catppuccin,
-  gruvbox, github, onedark, dracula, monokai), light or dark from its name or
-  from `background`.
 - **`yank_flash`**, when a `TextYankPost` autocommand mentions yanking (the
   line says so), and `indent_guides` when indent-blankline is loaded; one
   that says nothing of a yank is listed. A LazyVim config that takes
@@ -273,7 +270,8 @@ bind (`<Esc>`, `<F5>`), a run of keys in Insert mode, an Ex map that uses
 `%`, `#` or a shell command (`:w !sudo tee %`, `:e #`), a map of the Space
 key itself (the Space menu stays), Operator-pending,
 command-line and terminal maps, per-language `FileType` settings, and any
-option yumete has no counterpart for. A map that already does in yumete what
+option yumete has no counterpart for. Your colour scheme is listed too:
+themes are not carried over; pick one with `:theme`. A map that already does in yumete what
 it does in vim is counted, not written.
 
 An `@` run presses yumete's vim keys, not your own maps: a `nmap` that relied
