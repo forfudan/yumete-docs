@@ -1,11 +1,7 @@
 # CJK motions
 
-Chinese is written without spaces, so an editor that finds words by spaces sees
-a whole paragraph as one word. yumete finds Chinese words with a dictionary, so
-the word keys step through Chinese the way they step through English. This page
-covers moving by word, clause and sentence, jumping to what you see, searching
-by pinyin and across simplified and traditional characters, and how yumete
-learns the names in your book.
+yumete finds Chinese words with a dictionary, so the word keys step through
+Chinese the way they step through English.
 
 ## Words, clauses and sentences
 
@@ -22,9 +18,8 @@ On `我們明天去圖書館借書。` with the cursor on 我, `w` selects 我�
 then 去, then 圖書館. `e` instead runs straight to 書, the last character before
 the `。`.
 
-**`w` takes a word, `e` takes a clause.** With a dictionary, a `w` and an `e`
-that both stopped at word ends would do almost the same thing, so `e` runs to
-the next punctuation mark instead. `b` is `e`'s partner and walks back to where
+**`w` takes a word, `e` takes a clause**, to the next punctuation mark. `b` is
+`e`'s partner and walks back to where
 an `e` would have started. A run of punctuation marks such as `：「` is one
 stop, as it is in vim and helix.
 
@@ -32,8 +27,7 @@ stop, as it is in vim and helix.
 do by English word, and the sentence motions are `(` and `)`. As in vim, `w`
 and `b` stop on an empty line, and `e` passes it by.
 
-`W`, `B` and `E` split on whitespace and nothing else, so a run of Chinese with
-no spaces in it is one unit. Use them for URLs, paths and version numbers.
+`W`, `B` and `E` split on whitespace alone, so a run of Chinese is one unit.
 
 A sentence ends after `。` `！` `？` or `…`, and after any closing quote or
 bracket that follows: in `「不。」他說。` the first sentence ends after the `」`.
@@ -54,9 +48,9 @@ The same units are text objects. With the cursor on 期 in
 | `mi (` | 星期三: inside the parentheses; `(` covers `（）` too |
 | `mi [` | inside the corner brackets; `[` covers `「」` and `【】` too |
 
-Each ASCII bracket key covers its full-width and Chinese relatives, so your
-hand goes to the same key. The full list is in [Match mode](../reference/match.md).
-Under the vim keymap these are `iw`, `is` and the rest.
+Each ASCII bracket key covers its full-width and Chinese relatives. The full
+list is in [Match mode](../reference/match.md). Under the vim keymap these are
+`iw`, `is` and the rest.
 
 ### Growing and shrinking a selection
 
@@ -103,15 +97,14 @@ in use, the level and the mark.
 The setting is `word_level` under `[editor]`.
 
 By default, every other word is drawn in a second colour of the same
-lightness, so you can see where yumete thinks the words are. `:word-mark`
+lightness. `:word-mark`
 changes how: `color` (the default), `ink`, `tint`, `line`, or `off`. The setting
 is `word_mark` under `[editor]`.
 
 ## The book's own words: `.yumete/words.txt`
 
-The name on every page of your novel is the one word no dictionary has. Left
-alone, 阿寧 is cut into 阿 and 寧: `w` stops twice, and the word colours draw two
-words. List such words in `.yumete/words.txt` at the root of your project, one
+A name no dictionary has, such as 阿寧, is cut in two. List such words in
+`.yumete/words.txt` at the root of your project, one
 per line. `#` starts a comment.
 
 ```text
@@ -138,11 +131,10 @@ yumete only reads this file and never writes to it.
 
 ## Words yumete finds by itself
 
-You do not have to list every name. When you open a file, yumete reads it in
-the background and picks out strings that behave like words but are not in the
-dictionary, and from then on treats them as words. Nothing is shown and
-nothing waits: before the scan finishes, `w` follows the dictionary, and after
-it `w` steps over 落霞鎮 in one go.
+When you open a file, yumete reads it in the background and picks out strings
+that behave like words but are not in the dictionary, and from then on treats
+them as words. Nothing is shown and nothing waits: before the scan finishes,
+`w` follows the dictionary, and after it `w` steps over 落霞鎮 in one go.
 
 It reads the file you opened first, then the folder it is in, subfolders
 included. Saving asks again: a different file is read at once, the same file
@@ -168,19 +160,18 @@ yumete and it is gone, and the next file you open works it out again.
 The command works the list out on the spot, writes it to
 `.yumete/discovered_words.txt`, ordered by count, and opens it.
 
-That file goes one way only: yumete writes it on every run and never reads it
-back, so editing it does nothing. To keep a word for good, copy it into
-`.yumete/words.txt`, which goes the other way: you write it and yumete reads it.
+yumete writes that file on every run and never reads it back; to keep a word
+for good, copy it into `.yumete/words.txt`.
 
 ## Jumping to what you see
 
 Three keys jump to a place on the screen. `C-o` takes you back.
 
-**`gw` (`gW` under vim): any clause.** Every clause on the screen gets a letter label on its first
-character; type the label to jump there. Up to 26 places and each label is
-one letter; more, and labels take two. The places are the units `e` stops at,
-so `那年冬天，雪下得早。` gets two labels, not one per character. It works the same on a
-vertical page, one label to a column.
+**`gw` (`gW` under vim): any clause.** Every clause on the screen gets a letter
+label on its first character; type the label to jump there. Up to 26 places and
+each label is one letter; more, and labels take two. The places are the units
+`e` stops at, so `那年冬天，雪下得早。` gets two labels, not one per character. It works
+the same on a vertical page, one label to a column.
 
 **`gz`: two letters of Latin text.** Type the first two letters of a word you
 can see, and every place on the screen spelled that way gets a label. A
@@ -210,12 +201,9 @@ the search panel and `ye --grep` have both on. See
 
 ## Punctuation
 
-Chinese punctuation is full-width, and yumete treats it that way:
-
 - **Joining lines.** `J` puts no space between two Chinese characters and one
-  space between two Latin words, so joining a broken paragraph gives back a
-  clean one. `A-J` does the same and leaves the seam selected, so you can see
-  what was decided and type over it.
+  space between two Latin words. `A-J` does the same and leaves the seam
+  selected.
 - **Line breaks.** A wrapped row never starts with a closing mark such as `。`
   `，` or `」`, and never ends with an opening one such as `「` or `（`.
 - **Brackets.** `mi (`, `ma [` and the rest of the match group treat `（）`,
