@@ -1,13 +1,9 @@
 # A book of many files
 
-A novel or a thesis is usually many files in one folder: a chapter per file, a
-main file that pulls them together, notes, a bibliography. This page covers how
-yumete treats that folder as one project: where it searches from, how it picks
-up where you left off, how to jump between chapters, and the book's own wiki.
+A novel or a thesis is usually many files in one folder, which yumete treats
+as one project.
 
 ## The project and the working directory
-
-Two places matter.
 
 The **working directory** is where you started `ye`. If you give a folder on
 the command line, that folder is it. After that only `:cd` changes it (`:cd`
@@ -44,10 +40,9 @@ inside the editor. See [Files, saving and changes](../guide/files.md).
 
 ## Marks across files
 
-Under the helix keymap, `M` and a letter remember the cursor's place; `'` and
-the same letter go back to it, opening that file if needed. Under the vim keymap
-it is `m` and a letter, as in vim. `C-o` returns to where you were before the
-jump.
+`M` and a letter (under the vim keymap `m`, as in vim) remember the cursor's
+place; `'` and the letter go back to it, opening that file if needed. `C-o`
+returns to where you were before the jump.
 
 ## Chapters in the outline
 
@@ -61,8 +56,7 @@ chapter titles are listed in place of the file name:
 #include "ch2.typ"
 ```
 
-So the main file works as a table of contents. Put the cursor on an `#include`
-line and press `gf` to open that chapter; it is read as Typst whatever its name.
+`gf` on an `#include` line opens that chapter, read as Typst whatever its name.
 
 To reorder chapters, put the cursor on a heading with nothing selected and press
 `A-j` or `A-k`: the heading and everything under it, sub-sections included, moves
@@ -71,7 +65,7 @@ moves past that many. It never leaves the heading above it, and at the first or
 last section it stops and says so. One `u` undoes it, and folds go with the
 section. In the outline sidebar the same keys move the highlighted heading's
 section. Chapters read in from `#include` files do not move from the main file's
-outline. With a selection, `A-j`/`A-k` move the selected lines as before.
+outline. With a selection, `A-j`/`A-k` move the selected lines.
 
 ### Sorting sections: `:sort-sections`
 
@@ -95,10 +89,9 @@ order. The order is read from what the heading shows: emphasis marks, a link's
 address and a Typst label do not count.
 
 A range in front (`:'<,'>sort-sections`, `:3,9sort-sections`) or a selection
-sorts only the sections that start inside it, each taken whole. The whole sort is one `u`, and the cursor
-stays with its section. Before anything is written the result is checked:
-every line must still be there, and every heading must have the same parents.
-A sort that fails the check changes nothing.
+sorts only the sections that start inside it, each taken whole. The whole sort
+is one `u`, and the cursor stays with its section. A sort whose result would
+lose a line or change a heading's parents changes nothing.
 
 ### Changing heading levels: `:heading-level-up`, `:heading-level-down`
 
@@ -169,7 +162,9 @@ Chinese numerals are written 十一, 二十, 一百零三; `壹` writes 壹拾�
 the line above) gets no number and does not use one up.
 
 Only a number the level's pattern could have written is replaced, so a title
-such as `2024. 回顧` keeps its year. A heading that would read two numbers, or an underlined title that a number such as `1. ` would turn into a list item, is left as it is and named in the status line. To change the patterns, run
+such as `2024. 回顧` keeps its year. A heading that would read two numbers, or an
+underlined title that a number such as `1. ` would turn into a list item, is
+left as it is and named in the status line. To change the patterns, run
 `:heading-numbering-off` first, then edit the list and number again.
 
 ## Links between chapters
@@ -192,26 +187,21 @@ In insert mode, start a reference and a list opens under the cursor:
 | `[[name#` | the headings of the file `[[name` opens, found the way `gd` finds it, each with its level and the heading it is under |
 | `[@` | citation keys from the bibliography beside the file |
 
-`Tab` (or `C-n`, `Down`) writes the next entry into the text and `Shift-Tab`
-(or `C-p`, `Up`) the one before, closing brackets and all. Typing on keeps it;
-`Enter` keeps it, closes the list and starts a new line, as it always does;
-`C-y` keeps it and closes the list without one; `Esc` keeps it and leaves
-Insert mode; `C-c` (or `C-e`, as in vim) takes it back out and restores what
-you typed.
-Nothing changes until you press `Tab`, so you can type the whole reference by
-hand and ignore the list. The bottom row shows `Tab complete · 3/12`. Word
-completion uses the same list and the same keys.
+The list takes the [completion keys](../guide/languages.md#what-a-server-gives-you),
+writing an entry with its closing brackets; `C-c` (or `C-e`) restores what you
+typed. Nothing changes until you press `Tab`, so the list can be ignored. The
+bottom row shows `Tab complete · 3/12`. Word completion uses the same list and
+keys.
 
-In Chinese, word completion also offers what your open files repeat: type
-`长江` and press `C-x`, and `长江三角洲` is offered when it is written at least
-twice, though a dictionary cuts it in two. It completes the last characters that
-go on somewhere, so `位于长江` still finds it. While you type, the list waits for
-half of `[editor] word_completion` in characters (4 by default); one character
-alone never offers a phrase.
+In Chinese, word completion also offers what your open files repeat: `长江` then
+`C-x` offers `长江三角洲` when it is written at least twice. It completes the last
+characters that go on somewhere, so `位于长江` still finds it. While you type, the
+list waits for half of `[editor] word_completion` in characters (4 by default);
+one character alone never offers a phrase.
 
-`[[` lists the files nearest this one first. What you type matches the whole path, so `rain` finds
-`part-2/rain`. A file of the same kind as this one is written as its title,
-without the extension.
+`[[` lists the files nearest this one first. What you type matches the whole
+path, so `rain` finds `part-2/rain`. A file of the same kind as this one is
+written as its title, without the extension.
 
 `:markdown-footnote` writes a new footnote: the next free number, the note
 opened at the foot of the file, and the cursor in the note.
@@ -246,7 +236,7 @@ The hero. Born in Luoxia.
 
 An entry runs to the next heading of its own level or higher, so `###`
 subheadings belong to it. A comment holding `[yumete] places.md` pulls that file
-in at that point, as if pasted there. Paths are read from the file that names
+in at that point. Paths are read from the file that names
 them, and a path outside the book is not read.
 
 A second, global wiki lives in the data directory as `wiki.md`, for what a
@@ -307,8 +297,8 @@ lists those with their line numbers.
 
 `:check-names` compares the file against the book's names: the wiki's entries
 and every word in `.yumete/words.txt`. It lists each place a name is written
-another way, and why: **同音**, one character replaced by a homophone, the slip an
-input method makes when the wrong candidate is taken (醉翁停 for 醉翁亭);
+another way, and why: **同音**, one character replaced by a homophone (醉翁停 for
+醉翁亭);
 **繁简**, 简体 for 繁體 or the reverse, in any number of characters (瀋鶴年 for
 沈鹤年); **异体**, a variant form of the same character (説 for 說); and
 **兼容字**, a compatibility ideograph or Kangxi radical in place of the ordinary
