@@ -39,23 +39,17 @@ features:
 
 ## Selections underneath, your keys on top
 
-Every command in yumete acts on selections, and the cursor is a selection one
-character wide. With helix's keys, the default, you see this directly: every
-move leaves a selection, so `w` walks forward one word and selects the word it
-walked over, and `x` selects a line. You see the text before you change it, and
-then `d` deletes it, `c` replaces it and `y` copies it.
+Every command in yumete acts on selections. With helix's keys, the default,
+every move leaves one: `w` selects the word it walked over, and then `d`
+deletes it, `c` replaces it and `y` copies it.
 
-vim's keys are a keymap of their own on the same ground, not an imitation laid
-over helix's. `dw` waits for its motion and then acts, `.` repeats the last
-change, and the caret, `f`, the registers and the page behave as vim's do.
-Choose with `:keymap vim` or `:keymap helix`. [What follows your
-keymap](/reference/keymaps-and-yumete) says which behaviours change with it and
-which are the same under both.
+vim's keys are a keymap of their own on the same ground: `dw` waits for its
+motion, `.` repeats the last change, and the caret, `f`, the registers and the
+page behave as vim's do. Choose with `:keymap vim` or `:keymap helix`.
+[What follows your keymap](/reference/keymaps-and-yumete) says which behaviours
+change with it.
 
-Where yumete differs from helix and vim, it is mostly for people who write in 漢字.
-Editors made for English find words by spaces, and Chinese has none, so `w`
-here asks a dictionary. English is only written across the page, and Chinese is
-also written in columns, so the page can turn. And an input method that sits
-outside the terminal cannot tell Normal mode from Insert mode, so this one is
-inside the editor. Coming from one of them? See [Coming from
-helix](/from/helix) or [Coming from vim](/from/vim).
+Where yumete differs from helix and vim, it is mostly for people who write in 漢字:
+`w` asks a dictionary, the page can turn into columns, and the input method is
+inside the editor, so it knows Normal mode from Insert mode. Coming from one of
+them? See [Coming from helix](/from/helix) or [Coming from vim](/from/vim).
