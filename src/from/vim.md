@@ -118,7 +118,8 @@ are vim's.
 
 A count before `.` replaces the count the change was made with: after `rx`,
 `3.` writes `x` over three characters, and a bare `.` after that writes three
-again.
+again. After a visual change a count on `.` is not used, as in vim: the repeat
+covers as much text as the change did, with the change's own count.
 
 `J`, `gJ`, `r`, `>` and `<` in visual mode return to Normal mode afterwards, as in
 vim. `>` and `<` keep the cursor's column, as nvim's do. `.` repeats a visual
@@ -129,7 +130,9 @@ each line, a count added to each (`3 C-a`); `g C-a` and `g C-x` step them
 progressively, so `Vjj g C-a` over three `0`s numbers them 1, 2, 3, and `2 g
 C-a` 2, 4, 6. From `v` only what lies inside the selection counts, from
 `C-v` only what the block covers. The cursor goes to the selection's start,
-and `.` does it again on as many lines.
+and `.` does it again on as many lines. In Normal and visual mode alike they
+read numbers as nvim does by default: `0b101` is binary and `0x1f`
+hexadecimal, found from any of their characters, and both wrap round 64 bits.
 
 `C-v` starts blockwise visual (`SEL` on the status line). As in vim, its corner
 can stand just past the end of a short line, so the rectangle's width follows
