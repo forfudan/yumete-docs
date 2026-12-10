@@ -310,7 +310,7 @@ also takes Visual `Q` away.
   lines into a register as `dd` does: `:3,5d a`, `:d 3`. `:decimo`'s short
   name is `:dm`. Neither takes a `|` after it.
 - `:sort` takes vim's `!`, `i`, `n` and `u`, and a range in front (`:%sort`,
-  `:2-5sort`); `r /pat/` is not taken.
+  `:2,5sort`); `r /pat/` is not taken.
 - `:sp` is `:search-project`, not a split. Split with `C-w s` or `:hsplit`,
   side by side with `C-w v` or `:vsplit`; new windows open below and to the
   right, as with vim's `splitbelow` and `splitright`, under either keymap. `C-w
@@ -347,10 +347,9 @@ also takes Visual `Q` away.
   `:%norm A;`. A failing motion ends that line's keys and an unfinished
   command is dropped, as in vim; the whole run is one undo step. `:normal!`
   leaves out your own key bindings.
-- A range is written with `,` as in vim, or with `-`: `:3,6s` and `:3-6s` are
-  lines 3 to 6. `:'<,'>` is the selection and `:'a,'b` the lines between two
-  marks; `+N` counts below an address (`:.,+2s`, `:'a+1d`), and `-N` after
-  `.`, `$` or a mark is refused before a command. `:s`, `:sort`,
+- A range is written as in vim: `:3,6s` is lines 3 to 6, `:'<,'>` the
+  selection and `:'a,'b` the lines between two marks; `+N` and `-N` count
+  from an address (`:.-1,.+2s`, `:'a+1d`, `:$-2,$d`). `:s`, `:sort`,
   `:normal`, `:read`, `:put` and `:delete` take a range. See
   [Search and replace](../guide/search.md).
 - A long line wrapped over several rows scrolls a row at a time, as with

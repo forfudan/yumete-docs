@@ -268,17 +268,15 @@ anyway.
 whole file. With a slash, `:s` is substitute; without one, it opens the search
 panel.
 
-Ranges are vim's: `:1,40s` (also `:1-40s`), `:.,$s`, marks (`:'a,'bs`),
+Ranges are vim's: `:1,40s`, `:.,$s`, marks (`:'a,'bs`),
 blanks around the `,`, an end left out is the cursor's line (`:2,s`, `:,3s`),
-`+N` after an address counts that many lines below it (`:.,+2s`, `:'a+1d`,
-`:3+1d`), a bare `+N` from the cursor's line (`:+1,+3d`), and a `+` alone one,
-line 0 is the first, and of more than two ends the last two count
-(`:1,5,9s` is `:5,9s`). `-N` is not read there, since `1-40` is the first
-line to the fortieth, and a range that begins with one (`:-3,2d`) says so.
-After `.`, `$` or a mark a `-N` is refused the same way, where vim counts
-back: on line 4, vim's `:.-1,.s/a/X/` changes lines 3 and 4, and yumete
-changes nothing and says so; write `:3,4s/a/X/` or `:.,+1s/a/X/` from line 3.
-A bare address is vim's either way: `:.-1` and `:$-1` go to those lines. A range written backwards (`:4,2s`) asks before it
+`+N` and `-N` after an address count that many lines below or above it
+(`:.-1,.+2s`, `:'a+1d`, `:$-2,$d`), a bare `+N` or `-N` from the cursor's
+line (`:-1,+3d`), and a `+` or `-` alone one, line 0 is the first, and of
+more than two ends the last two count (`:1,5,9s` is `:5,9s`). A range takes
+`,` only: `:3-6s` is line 3 counted back six, before the first line, and
+nothing runs. A bare address is a line: `:.-1` and `:$-1` go to those lines.
+A range written backwards (`:4,2s`) asks before it
 runs: `y` swaps the ends, `n` runs nothing; `:sort`, `:normal`, `:read`, `:put` and `:delete` ask the same.
 Under vim a bare `:7,3` goes to line 3 without asking, and `:7,3|…` is
 refused and nothing after the `|` runs.
