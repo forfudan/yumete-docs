@@ -8,7 +8,7 @@
 | `:hsplit` `:hs` `:split` | `<path>` | split a window below (as C-w s), optionally opening a file |
 | `:vsplit-new` `:vnew` `:vne` |  | open a blank window beside (as C-w n v) |
 | `:hsplit-new` `:hnew` |  | open a blank window below (as C-w n s) |
-| `:open` `:o` `:e` `:edit` | `<path>` | open a file |
+| `:open` `:o` `:e` `:ed` `:edi` `:edit` | `<path>` | open a file |
 | `:new` `:enew` `:ene` |  | new empty buffer |
 | `:write` `:w` | `<path>` | save; with a path, save a copy (`:write-as` switches to it) |
 | `:write-all` `:wa` |  | save every file that changed |
@@ -46,7 +46,7 @@
 | `:check-punct` |  | check punctuation: half-width marks in Chinese, `...` for ……, and unclosed 「」()《》 |
 | `:convert` | `s｜t｜tw｜hk｜jp｜c｜g s｜t｜tw｜hk｜jp｜c｜g` | simplified/traditional conversion via opencc; :convert lists the pairs |
 | `:quit` `:q` |  | close this region; in the last window, quit the editor (`quit!` discards changes) |
-| `:quit-window` `:close` `:clo` |  | close this region, but never the last window (vim's `:close`, short: `:clo`) |
+| `:quit-window` `:close` `:clos` `:clo` |  | close this region, but never the last window (vim's `:close`, short: `:clo`) |
 | `:quit-others` `:only` `:on` |  | keep only this window; close other windows and sidebars (vim's `:only`, short: `:on`) |
 | `:window-width` | `<N｜+N｜-N>` | this window's width in columns; `40` sets it, `+5` and `-5` change it, bare says it |
 | `:window-height` `:resize` `:res` | `<N｜+N｜-N>` | this window's height in rows; `12` sets it, `+3` and `-3` change it, bare says it (vim's `:resize`, short: `:res`) |

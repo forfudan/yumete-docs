@@ -8,7 +8,7 @@
 | `:hsplit` `:hs` `:split` | `<路徑>` | 在下方分出窗口（同 C-w s）；可帶文件名 |
 | `:vsplit-new` `:vnew` `:vne` |  | 在旁邊打開空白窗口（同 C-w n v） |
 | `:hsplit-new` `:hnew` |  | 在下方打開空白窗口（同 C-w n s） |
-| `:open` `:o` `:e` `:edit` | `<路徑>` | 打開一個文件 |
+| `:open` `:o` `:e` `:ed` `:edi` `:edit` | `<路徑>` | 打開一個文件 |
 | `:new` `:enew` `:ene` |  | 新建空緩衝區 |
 | `:write` `:w` | `<路徑>` | 保存；帶路徑則另存副本，`:write-as` 會切換到新文件 |
 | `:write-all` `:wa` |  | 保存所有改動過的文件 |
@@ -46,7 +46,7 @@
 | `:check-punct` |  | 檢查標點：中文裏的半角逗號句號、`...`，以及未閉合的「」()《》 |
 | `:convert` | `s｜t｜tw｜hk｜jp｜c｜g s｜t｜tw｜hk｜jp｜c｜g` | 簡繁轉換(用 opencc)；:convert 列出可用的轉換 |
 | `:quit` `:q` |  | 關閉當前區域；若是最後一個窗口則退出編輯器(`quit!` 放棄改動) |
-| `:quit-window` `:close` `:clo` |  | 關閉當前區域，但不關閉最後一個窗口(vim 的 `:close`，簡寫 `:clo`) |
+| `:quit-window` `:close` `:clos` `:clo` |  | 關閉當前區域，但不關閉最後一個窗口(vim 的 `:close`，簡寫 `:clo`) |
 | `:quit-others` `:only` `:on` |  | 只保留當前窗口，關閉其他窗口和側欄(vim 的 `:only`，簡寫 `:on`) |
 | `:window-width` | `<N｜+N｜-N>` | 此窗口的寬度(列數)；`40` 設爲 40 列，`+5`、`-5` 增減，不帶參數則顯示當前寬度 |
 | `:window-height` `:resize` `:res` | `<N｜+N｜-N>` | 此窗口的高度(行數)；`12` 設爲 12 行，`+3`、`-3` 增減，不帶參數則顯示當前高度(vim 的 `:resize`，簡寫 `:res`) |
