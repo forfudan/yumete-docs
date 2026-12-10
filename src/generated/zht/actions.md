@@ -69,6 +69,7 @@
 | `goto_last_modified_file` | 最近修改的文件 | `gm` |  |  |
 | `insert_char_above` | 插入上一行同列的字 |  |  | `C-y` |
 | `insert_char_below` | 插入下一行同列的字 |  |  | `C-e` |
+| `insert_last_inserted` | 再打一次上次插入的文字(vim 插入模式的 C-a) |  |  | `C-a` |
 | `file_picker` | 打開文件選擇器 | `Space f` | `Space f` |  |
 | `buffer_picker` | 打開緩衝區選擇器 | `Space b` | `Space b` |  |
 | `goto_next_buffer` | 下一個緩衝區 | `gn` |  |  |

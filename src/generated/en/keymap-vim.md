@@ -154,6 +154,7 @@
 | `PageUp` | a page up | `page_up` |
 | `PageDown` | a page down | `page_down` |
 | `Home` | start of line | `goto_line_start` |
+| `C-a` | type the last Insert's text again (vim's C-a in Insert) | `insert_last_inserted` |
 | `End` | to the end of the line, after its last character | `goto_line_end_newline` |
 | `C-y` | insert the character above the cursor | `insert_char_above` |
 | `C-e` | insert the character below the cursor | `insert_char_below` |

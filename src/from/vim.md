@@ -195,6 +195,7 @@ the last insert, as helix's does.
 | `''` | back where the last jump came from; again, forward |
 | `C-y` `C-e` in insert mode | type the character above, below the cursor; while the completion list is open, keep / cancel the entry, as in vim's popup menu |
 | `]c` `[c` | next, previous change |
+| `C-a` in insert mode | type the last Insert's text again; it becomes part of this Insert, so `.` repeats all of it |
 | `C-t` in insert mode | put one indent width on the line, rounded to a multiple of it, the cursor staying on its text |
 | `C-c` `C-d` `C-g u` in insert mode | leave Insert, take one indent width off the line (rounded, as `C-t`), start a new undo step (`undo_steps = "sentence"` does this at each sentence end by itself) |
 

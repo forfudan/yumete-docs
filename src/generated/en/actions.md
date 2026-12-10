@@ -69,6 +69,7 @@
 | `goto_last_modified_file` | last modified file | `gm` |  |  |
 | `insert_char_above` | insert the character above the cursor |  |  | `C-y` |
 | `insert_char_below` | insert the character below the cursor |  |  | `C-e` |
+| `insert_last_inserted` | type the last Insert's text again (vim's C-a in Insert) |  |  | `C-a` |
 | `file_picker` | open the file picker | `Space f` | `Space f` |  |
 | `buffer_picker` | open the buffer picker | `Space b` | `Space b` |  |
 | `goto_next_buffer` | next buffer | `gn` |  |  |

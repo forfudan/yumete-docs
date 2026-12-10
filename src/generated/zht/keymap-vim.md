@@ -154,6 +154,7 @@
 | `PageUp` | 向上翻頁 | `page_up` |
 | `PageDown` | 向下翻頁 | `page_down` |
 | `Home` | 行首 | `goto_line_start` |
+| `C-a` | 再打一次上次插入的文字(vim 插入模式的 C-a) | `insert_last_inserted` |
 | `End` | 到行尾(最後一個字後面) | `goto_line_end_newline` |
 | `C-y` | 插入上一行同列的字 | `insert_char_above` |
 | `C-e` | 插入下一行同列的字 | `insert_char_below` |
