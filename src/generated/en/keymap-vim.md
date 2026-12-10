@@ -216,6 +216,7 @@
 | `gk` | one line up, on screen |
 | `gv` | reselect last selection |
 | `gi` | insert again where the last Insert stopped |
+| `gI` | insert at column 1, before the indent |
 | `g;` | older / newer change |
 | `g&` | the last :s again over every line, with the last search's pattern and its flags (vim's g&) |
 | `g0` | start of the screen line, as wrapped (vim's g0) |

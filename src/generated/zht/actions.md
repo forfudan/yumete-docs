@@ -225,6 +225,7 @@
 | `goto_last_modification` | 最後改動處 | `g.` | `g.` |  |
 | `reselect_last_selection` | 重選上次選區 |  | `gv` |  |
 | `insert_at_last_insert` | 在上次插入處繼續插入 |  | `gi` |  |
+| `vim_insert_at_column_one` | 在第 1 列插入(縮進之前) |  | `gI` |  |
 | `goto_older_change` | 跳到較舊的改動 |  | `g;` |  |
 | `goto_newer_change` | 跳到較新的改動 |  | `g,` |  |
 | `operator_lowercase` | 轉小寫(再按一個動作) |  | `gu` |  |

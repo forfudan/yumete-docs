@@ -176,6 +176,7 @@ the last insert, as helix's does.
 | `(` `)` | previous, next sentence |
 | `g;` `g,` | older and newer places you changed; a count goes that many |
 | `gi` | insert again where the last Insert stopped |
+| `gI` | insert at column 1, before the indent; a count types the text that many times |
 | `C-o` in insert mode | run one Normal command and come back; a `:`, `/` or `?` line comes back when it ends, by Enter or `Esc` |
 | `C-u` `C-w` in insert mode | delete to the start of the line, the word before; each first stops where this Insert began |
 | `C-v` in insert mode | write the next character or `Tab` as it is: no closing pair, no completion list. `C-v Enter` writes a carriage return (drawn `␍`), and a code writes the character it names: `C-v065` and `C-vx41` are `A`, `C-vu4e2d` is `中`, as are `o` octal and `U` with eight hex digits |

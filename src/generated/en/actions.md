@@ -225,6 +225,7 @@
 | `goto_last_modification` | last change | `g.` | `g.` |  |
 | `reselect_last_selection` | reselect last selection |  | `gv` |  |
 | `insert_at_last_insert` | insert again where the last Insert stopped |  | `gi` |  |
+| `vim_insert_at_column_one` | insert at column 1, before the indent |  | `gI` |  |
 | `goto_older_change` | to an older change |  | `g;` |  |
 | `goto_newer_change` | to a newer change |  | `g,` |  |
 | `operator_lowercase` | to lowercase (then a motion) |  | `gu` |  |
