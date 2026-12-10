@@ -690,6 +690,8 @@
 | `delete_char_backward` | delete the character before the cursor | `Backspace` |
 | `delete_char_forward` | delete the character after the cursor | `Delete` |
 | `delete_word_backward` | delete the word before the cursor | `C-w` |
+| `delete_word_forward` | delete the word after the cursor | `A-d` |
+| `insert_word_under_cursor` | insert the word under the cursor in the text | `C-s` |
 | `kill_to_line_start` | delete to the start of the line | `C-u` |
 | `kill_to_line_end` | delete to the end of the line | `C-k` |
 | `move_prev_word_start` | start of the previous word | `A-b` |
@@ -703,10 +705,10 @@
 | --- | --- | --- |
 | `next_entry` | next entry | `Tab` `C-n` `Down` |
 | `prev_entry` | previous entry | `S-Tab` `C-p` `Up` |
-| `page_down` | a page down | `PageDown` |
-| `page_up` | a page up | `PageUp` |
-| `first_entry` | first entry |  |
-| `last_entry` | last entry |  |
+| `page_down` | a page down | `C-d` `PageDown` |
+| `page_up` | a page up | `C-u` `PageUp` |
+| `first_entry` | first entry | `Home` |
+| `last_entry` | last entry | `End` |
 | `cycle_hidden_files` | cycle which files are skipped: hidden, ignored | `A-h` |
 | `restore_version` | in history: put the highlighted version back whole | `A-r` |
 | `cycle_history_mode` | in history: change the reading (the version, against now, its own change) | `A-p` |

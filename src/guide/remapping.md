@@ -230,7 +230,9 @@ n = "move_line_down"        # scroll a row
 Out of the box a prompt takes helix's `A-b` `A-f` (a word back and forward), `C-k`
 (delete to the end of the line) and `C-r` followed by a register name (insert that
 register; `"` is the unnamed one), and a picker's `A-Enter` opens the highlighted
-entry while the picker stays open.
+entry while the picker stays open. Under the helix keymap a prompt also takes
+helix's `C-s`, which puts in the word under the cursor in the text, and `A-d`,
+which deletes the word after the caret; vim's command line has neither.
 
 A picker takes the prompt's keys as well, for its query, and so does a box of
 the search panel; their own win where both bind a key. Under the helix keymap a

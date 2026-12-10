@@ -690,6 +690,8 @@
 | `delete_char_backward` | 删除光标前的一个字 | `Backspace` |
 | `delete_char_forward` | 删除光标后的一个字 | `Delete` |
 | `delete_word_backward` | 删除光标前的一个词 | `C-w` |
+| `delete_word_forward` | 删除光标后的一个词 | `A-d` |
+| `insert_word_under_cursor` | 插入正文里光标下的词 | `C-s` |
 | `kill_to_line_start` | 删到行首 | `C-u` |
 | `kill_to_line_end` | 删到行尾 | `C-k` |
 | `move_prev_word_start` | 上一个词首 | `A-b` |
@@ -703,10 +705,10 @@
 | --- | --- | --- |
 | `next_entry` | 下一项 | `Tab` `C-n` `Down` |
 | `prev_entry` | 上一项 | `S-Tab` `C-p` `Up` |
-| `page_down` | 向下翻页 | `PageDown` |
-| `page_up` | 向上翻页 | `PageUp` |
-| `first_entry` | 第一项 |  |
-| `last_entry` | 最后一项 |  |
+| `page_down` | 向下翻页 | `C-d` `PageDown` |
+| `page_up` | 向上翻页 | `C-u` `PageUp` |
+| `first_entry` | 第一项 | `Home` |
+| `last_entry` | 最后一项 | `End` |
 | `cycle_hidden_files` | 切换跳过的文件：隐藏/忽略 | `A-h` |
 | `restore_version` | 历史版本里：把选中的版本整份换回来 | `A-r` |
 | `cycle_history_mode` | 历史版本里：换一种读法（原文、与现在比、这一版的改动） | `A-p` |
