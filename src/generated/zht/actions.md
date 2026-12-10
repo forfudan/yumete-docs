@@ -176,7 +176,7 @@
 | `undo_line` | 撤銷這一行的所有改動 |  | `U` |  |
 | `earlier` | 撤銷(同 u) | `A-u` | `A-u` |  |
 | `later` | 重做(同 U) | `A-U` | `A-U` |  |
-| `goto_column` | 到本行第 N 列(用計數) |  | `\|` |  |
+| `goto_column` | 到本行第 N 列(用計數) | `g\|` |  |  |
 | `shell_pipe` | 用外部命令處理選區並替換 | `\|` |  |  |
 | `shell_insert_output` | 把外部命令的輸出插在選區前 |  |  |  |
 | `shell_append_output` | 把外部命令的輸出接在選區後 | `A-!` | `A-!` |  |
@@ -612,6 +612,8 @@
 | `vim_goto_screen_line_first_nonwhitespace` | 屏幕上這一行的第一個非空白字符(vim 的 g^) |  | `g^` |  |
 | `vim_goto_screen_line_middle` | 屏幕上這一行里正文寬度一半處(vim 的 gm) |  | `gm` |  |
 | `vim_goto_screen_line_end` | 屏幕上這一行的最後一個字符(帶數字時往下幾行，vim 的 g$) |  | `g$` |  |
+| `vim_goto_last_nonwhitespace` | 本行最後一個非空白字符(帶數字時下移幾行，vim 的 g_) |  | `g_` |  |
+| `vim_goto_column` | 到本行屏幕上第 N 列(用計數，vim 的 \|) |  | `\|` |  |
 
 ### vim 中等於另一串鍵的鍵
 

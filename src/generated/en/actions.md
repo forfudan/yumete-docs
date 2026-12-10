@@ -176,7 +176,7 @@
 | `undo_line` | undo every change on this line |  | `U` |  |
 | `earlier` | undo (same as u) | `A-u` | `A-u` |  |
 | `later` | redo (same as U) | `A-U` | `A-U` |  |
-| `goto_column` | go to column N of the line (count) |  | `\|` |  |
+| `goto_column` | go to column N of the line (count) | `g\|` |  |  |
 | `shell_pipe` | pipe the selection through a command, replacing it | `\|` |  |  |
 | `shell_insert_output` | insert a command's output before the selection |  |  |  |
 | `shell_append_output` | append a command's output after the selection | `A-!` | `A-!` |  |
@@ -612,6 +612,8 @@
 | `vim_goto_screen_line_first_nonwhitespace` | first non-blank of the screen line (vim's g^) |  | `g^` |  |
 | `vim_goto_screen_line_middle` | half the text's width into the screen line (vim's gm) |  | `gm` |  |
 | `vim_goto_screen_line_end` | last character of the screen line, a count going rows down (vim's g$) |  | `g$` |  |
+| `vim_goto_last_nonwhitespace` | last non-blank character of the line (a count moves that many lines down; vim's g_) |  | `g_` |  |
+| `vim_goto_column` | to screen column N of the line (count; vim's \|) |  | `\|` |  |
 
 ### vim keys that play other keys
 

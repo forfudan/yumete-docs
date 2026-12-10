@@ -52,6 +52,6 @@ quit.
 | Key | Effect |
 | --- | --- |
 | `g.` | the last place this file was changed |
-| `g;` / `g,` | an older / newer change (vim keymap only) |
+| `g;` / `g,` | an older / newer change, with a count that many (vim keymap only) |
 
 Each file keeps its own changes, one entry per line.

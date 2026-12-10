@@ -84,7 +84,7 @@
 | `_` | first non-blank character (a count moves that many lines down) | `vim_goto_first_nonwhitespace` |
 | `` ` `` | go to the very place of a mark (then a letter) | `goto_mark_exact` |
 | `{` | to the previous paragraph, no selection | `jump_prev_paragraph` |
-| `\|` | go to column N of the line (count) | `goto_column` |
+| `\|` | to screen column N of the line (count; vim's \|) | `vim_goto_column` |
 | `}` | to the next paragraph, no selection | `jump_next_paragraph` |
 | `~` | switch case and move on (vim's ~) | `vim_switch_case` |
 | `C-6` `C-^` | back to the last buffer | `goto_last_accessed_file` |
@@ -222,6 +222,7 @@
 | `gm` | half the text's width into the screen line (vim's gm) |
 | `g$` | last character of the screen line, a count going rows down (vim's g$) |
 | `g,` | older / newer change |
+| `g_` | last non-blank character of the line (a count moves that many lines down; vim's g_) |
 | `gu / gU / g~` | lowercase / uppercase / swap case, then a motion |
 | `gq` | reflow to the width, then a motion |
 | `gJ` | join the next line without a space |

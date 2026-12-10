@@ -208,6 +208,7 @@
 | Key | What it does |
 | --- | --- |
 | `gg` | start of file |
+| `g\|` | go to column N of the line (count) |
 | `g<N>g` | go to line N |
 | `ge` | last line |
 | `gh / gl` | line start / end |
