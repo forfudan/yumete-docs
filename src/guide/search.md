@@ -273,7 +273,8 @@ blanks around the `,`, an end left out is the cursor's line (`:2,s`, `:,3s`),
 `+N` after an address counts that many lines below it (`:.,+2s`, `:'a+1d`,
 `:3+1d`), a bare `+N` from the cursor's line (`:+1,+3d`), and a `+` alone one,
 line 0 is the first, and of more than two ends the last two count
-(`:1,5,9s` is `:5,9s`). A range written backwards (`:4,2s`) asks before it
+(`:1,5,9s` is `:5,9s`). `-N` is not read there, since `1-40` is the first
+line to the fortieth, and a range that begins with one (`:-3,2d`) says so. A range written backwards (`:4,2s`) asks before it
 runs: `y` swaps the ends, `n` runs nothing; `:sort`, `:normal`, `:read`, `:put` and `:delete` ask the same.
 Under vim a bare `:7,3` goes to line 3 without asking, and `:7,3|…` is
 refused and nothing after the `|` runs.

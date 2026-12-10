@@ -171,10 +171,10 @@ the last insert, as helix's does.
 | `gn` `gN` | select the next or previous match |
 | `m` *a*, `'` *a* | set mark *a*, go back to its line, across files; `` ` `` *a* does the same |
 | `` `[ `` `` `] ``, `'[` `']` | where the last change or yank began and ended; `>` and `<` set them as vim does |
-| *N*`\|` | go to column *N*; a Chinese character is two columns wide |
+| *N*`\|` | go to column *N*; a Chinese character is two columns wide. After an operator it is vim's exclusive motion: `d5\|` |
 | `H` `M` `L` | top, middle, bottom of the screen |
 | `(` `)` | previous, next sentence |
-| `g;` `g,` | older and newer places you changed; a count goes that many |
+| `g;` `g,` | older and newer places you changed; a count goes that many, and at the oldest or the newest each says so |
 | `gi` | insert again where the last Insert stopped |
 | `gI` | insert at column 1, before the indent; a count types the text that many times |
 | `C-o` in insert mode | run one Normal command and come back; a `:`, `/` or `?` line comes back when it ends, by Enter or `Esc` |
@@ -185,7 +185,7 @@ the last insert, as helix's does.
 | `K` | the documentation for the thing under the cursor |
 | `q`*a*, `@`*a*, `@@`, `Q` | record a macro into register *a* (`q` again stops; `q`*A* adds to it), play it, play the last one played, play the last one recorded |
 | `C-n` `C-p` `_` | down, up a line; the first non-blank character, a count of lines down |
-| `g_` | the last non-blank character, a count of lines down |
+| `g_` | the last non-blank character, a count of lines down; a full-width space counts as a blank, as for `^`. After an operator it is vim's inclusive motion: `dg_`, `cg_` |
 | `]p` `[p` `]P` `[P` | put after, before, with the indent adjusted to the current line |
 | `C-^` | the previous file; while typing it switches the input method between Chinese and English, as vim's Insert-mode `C-^` switches language |
 | `ZZ` `ZQ` | save and quit, quit without saving |
