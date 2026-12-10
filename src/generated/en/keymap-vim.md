@@ -303,9 +303,9 @@
 | `C-w h / C-w j / C-w k / C-w l` | go in that direction |
 | `C-w s` | split below |
 | `C-w v` | split right |
-| `C-w n` | new blank window below |
 | `C-w q` | close window |
 | `C-w o` | keep only this window |
+| `C-w n` | new blank window below |
 | `C-w +` | taller |
 | `C-w -` | shorter |
 | `C-w >` | wider |

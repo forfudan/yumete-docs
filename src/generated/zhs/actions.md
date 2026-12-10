@@ -300,31 +300,31 @@
 | `surround_add` | 用配对符号包围选区 | `ms` | `S` |  |
 | `surround_delete` | 移除配对符号 | `md` |  |  |
 | `surround_replace` | 替换配对符号 | `mr` |  |  |
-| `jump_view_left` | 去左边那一区 | `C-w h` `C-w Left` | `C-w h` `C-w Left` |  |
-| `jump_view_down` | 去下面那一区 | `C-w j` `C-w Down` | `C-w j` `C-w Down` |  |
-| `jump_view_up` | 去上面那一区 | `C-w k` `C-w Up` | `C-w k` `C-w Up` |  |
-| `jump_view_right` | 去右边那一区 | `C-w l` `C-w Right` | `C-w l` `C-w Right` |  |
+| `jump_view_left` | 去左边那一区 | `C-w h` `C-w Left` |  |  |
+| `jump_view_down` | 去下面那一区 | `C-w j` `C-w Down` |  |  |
+| `jump_view_up` | 去上面那一区 | `C-w k` `C-w Up` |  |  |
+| `jump_view_right` | 去右边那一区 | `C-w l` `C-w Right` |  |  |
 | `toggle_left_sidebar` | 开关左侧栏 | `C-w e` | `C-w e` |  |
 | `toggle_right_sidebar` | 开关右侧栏 | `C-w i` | `C-w i` |  |
 | `goto_left_sidebar` | 进入左侧栏 | `C-w E` | `C-w E` |  |
 | `goto_right_sidebar` | 进入右侧栏 | `C-w I` | `C-w I` |  |
-| `hsplit` | 向下拆分 | `C-w s` | `C-w S` `C-w s` |  |
+| `hsplit` | 向下拆分 | `C-w s` |  |  |
 | `hsplit_above` | 向上拆分 |  |  |  |
 | `vsplit_left` | 向左拆分 |  |  |  |
-| `vsplit` | 向右拆分 | `C-w v` | `C-w v` |  |
+| `vsplit` | 向右拆分 | `C-w v` |  |  |
 | `hsplit_new` | 下方新建空白窗口 | `C-w n s` | `C-w n s` |  |
 | `vsplit_new` | 右侧新建空白窗口 | `C-w n v` | `C-w n v` |  |
 | `window_new_mode` | 空白窗口组：s 下面，v 旁边 | `C-w n` |  |  |
 | `new_window_left` | 左侧新建空白窗口 | `C-w n h` |  |  |
-| `new_window_down` | 下方新建空白窗口 | `C-w n j` | `C-w n` |  |
+| `new_window_down` | 下方新建空白窗口 | `C-w n j` |  |  |
 | `new_window_up` | 上方新建空白窗口 | `C-w n k` |  |  |
 | `new_window_right` | 右侧新建空白窗口 | `C-w n l` |  |  |
 | `new_window_left_pick` | 左侧新建窗口并选择缓冲区 | `C-w n H` |  |  |
 | `new_window_down_pick` | 下方新建窗口并选择缓冲区 | `C-w n J` |  |  |
 | `new_window_up_pick` | 上方新建窗口并选择缓冲区 | `C-w n K` |  |  |
 | `new_window_right_pick` | 右侧新建窗口并选择缓冲区 | `C-w n L` |  |  |
-| `wclose` | 关闭窗口 | `C-w q` | `C-w q` |  |
-| `wonly` | 只保留此窗口 | `C-w o` | `C-w o` |  |
+| `wclose` | 关闭窗口 | `C-w q` |  |  |
+| `wonly` | 只保留此窗口 | `C-w o` |  |  |
 | `window_taller` | 增加高度 | `C-w +` | `C-w +` |  |
 | `window_shorter` | 减小高度 | `C-w -` | `C-w -` |  |
 | `window_wider` | 增加宽度 | `C-w >` | `C-w >` |  |
@@ -614,6 +614,15 @@
 | `vim_goto_screen_line_end` | 屏幕上这一行的最后一个字符(带数字时往下几行，vim 的 g$) |  | `g$` |  |
 | `vim_goto_last_nonwhitespace` | 本行最后一个非空白字符(带数字时下移几行，vim 的 g_) |  | `g_` |  |
 | `vim_goto_column` | 到本行屏幕上第 N 列(用计数，vim 的 \|) |  | `\|` |  |
+| `vim_jump_view_left` | 去左边的窗口，带数字时往左数第几个(vim 的 C-w h) |  | `C-w h` `C-w Left` |  |
+| `vim_jump_view_down` | 去下面的窗口，带数字时往下数第几个(vim 的 C-w j) |  | `C-w j` `C-w Down` |  |
+| `vim_jump_view_up` | 去上面的窗口，带数字时往上数第几个(vim 的 C-w k) |  | `C-w k` `C-w Up` |  |
+| `vim_jump_view_right` | 去右边的窗口，带数字时往右数第几个(vim 的 C-w l) |  | `C-w l` `C-w Right` |  |
+| `vim_hsplit` | 向下拆分，带数字时新窗口高几行(vim 的 C-w s) |  | `C-w S` `C-w s` |  |
+| `vim_vsplit` | 向右拆分，带数字时新窗口宽几列(vim 的 C-w v) |  | `C-w v` |  |
+| `vim_new_window_down` | 下方新建空白窗口，带数字时高几行(vim 的 C-w n) |  | `C-w n` |  |
+| `vim_wclose` | 关闭窗口，带数字时关闭第几个窗口；最后一个窗口则退出(vim 的 C-w q) |  | `C-w q` |  |
+| `vim_wonly` | 只保留此窗口，带数字时只保留第几个窗口(vim 的 C-w o) |  | `C-w o` |  |
 
 ### vim 中等于另一串键的键
 
@@ -795,9 +804,14 @@
 | `jump_view_down` | 去下面那一区 |  |
 | `jump_view_up` | 去上面那一区 |  |
 | `jump_view_right` | 去右边那一区 |  |
+| `vim_jump_view_left` | 去左边的窗口，带数字时往左数第几个(vim 的 C-w h) |  |
+| `vim_jump_view_down` | 去下面的窗口，带数字时往下数第几个(vim 的 C-w j) |  |
+| `vim_jump_view_up` | 去上面的窗口，带数字时往上数第几个(vim 的 C-w k) |  |
+| `vim_jump_view_right` | 去右边的窗口，带数字时往右数第几个(vim 的 C-w l) |  |
 | `rotate_view` | 下一个区域 |  |
 | `rotate_view_reverse` | 上一个 |  |
 | `wclose` | 关闭窗口 |  |
+| `vim_wclose` | 关闭窗口，带数字时关闭第几个窗口；最后一个窗口则退出(vim 的 C-w q) |  |
 | `goto_next_buffer` | 下一个缓冲区 | `gn` `gt` |
 | `goto_previous_buffer` | 上一个缓冲区 | `gp` `gT` |
 | `goto_last_accessed_file` | 回到刚才的缓冲区 | `ga` |

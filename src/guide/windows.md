@@ -68,11 +68,13 @@ vim key preset `C-w n` (or `C-w C-n`) opens the blank window at once, below.
 | `C-w ^` | open the file before this one in a new window below |
 | `C-w :` | the command line |
 
-*N* can follow `C-w` as well: `C-w 3 w` is `3 C-w w`. A count is read by
-`w`, `W`, `x`, `c` and the size keys, and by no other key of the group: `h`
-`j` `k` `l`, `s` `v` `n`, `q` `o`, `r` and `R` do with a count what they do
-without one, where vim's go that many windows over, give the new window that
-size, name the window, or turn that many times.
+*N* can follow `C-w` as well: `C-w 3 w` is `3 C-w w`. The keys read it as
+vim's do: `h` `j` `k` `l` go *N* windows that way, stopping at the last;
+`s` `v` `n` make the new window *N* rows high or *N* columns wide; `w` `W`
+go to window *N*, `q` `c` close it and `o` keeps only it, the last window
+when there are fewer; `x` trades places with it; `r` `R` turn the windows
+*N* places; and the size keys take *N* cells. `t`, `b` and `p` take no
+count, as in vim.
 
 vim's size keys (`=` `+` `-` `<` `>` `_` `|`) are in the first table, since
 they are the same under both keymaps (see [Sizes](#sizes)). Its tab,

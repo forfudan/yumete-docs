@@ -300,31 +300,31 @@
 | `surround_add` | surround the selection with a pair | `ms` | `S` |  |
 | `surround_delete` | remove the pair | `md` |  |  |
 | `surround_replace` | replace the pair | `mr` |  |  |
-| `jump_view_left` | to the region on the left | `C-w h` `C-w Left` | `C-w h` `C-w Left` |  |
-| `jump_view_down` | to the region below | `C-w j` `C-w Down` | `C-w j` `C-w Down` |  |
-| `jump_view_up` | to the region above | `C-w k` `C-w Up` | `C-w k` `C-w Up` |  |
-| `jump_view_right` | to the region on the right | `C-w l` `C-w Right` | `C-w l` `C-w Right` |  |
+| `jump_view_left` | to the region on the left | `C-w h` `C-w Left` |  |  |
+| `jump_view_down` | to the region below | `C-w j` `C-w Down` |  |  |
+| `jump_view_up` | to the region above | `C-w k` `C-w Up` |  |  |
+| `jump_view_right` | to the region on the right | `C-w l` `C-w Right` |  |  |
 | `toggle_left_sidebar` | open or close the left sidebar | `C-w e` | `C-w e` |  |
 | `toggle_right_sidebar` | open or close the right sidebar | `C-w i` | `C-w i` |  |
 | `goto_left_sidebar` | go to the left sidebar | `C-w E` | `C-w E` |  |
 | `goto_right_sidebar` | go to the right sidebar | `C-w I` | `C-w I` |  |
-| `hsplit` | split below | `C-w s` | `C-w S` `C-w s` |  |
+| `hsplit` | split below | `C-w s` |  |  |
 | `hsplit_above` | split above |  |  |  |
 | `vsplit_left` | split left |  |  |  |
-| `vsplit` | split right | `C-w v` | `C-w v` |  |
+| `vsplit` | split right | `C-w v` |  |  |
 | `hsplit_new` | new blank window below | `C-w n s` | `C-w n s` |  |
 | `vsplit_new` | new blank window on the right | `C-w n v` | `C-w n v` |  |
 | `window_new_mode` | blank-window group: s below, v beside | `C-w n` |  |  |
 | `new_window_left` | new blank window on the left | `C-w n h` |  |  |
-| `new_window_down` | new blank window below | `C-w n j` | `C-w n` |  |
+| `new_window_down` | new blank window below | `C-w n j` |  |  |
 | `new_window_up` | new blank window above | `C-w n k` |  |  |
 | `new_window_right` | new blank window on the right | `C-w n l` |  |  |
 | `new_window_left_pick` | new window on the left, picking a buffer | `C-w n H` |  |  |
 | `new_window_down_pick` | new window below, picking a buffer | `C-w n J` |  |  |
 | `new_window_up_pick` | new window above, picking a buffer | `C-w n K` |  |  |
 | `new_window_right_pick` | new window on the right, picking a buffer | `C-w n L` |  |  |
-| `wclose` | close window | `C-w q` | `C-w q` |  |
-| `wonly` | keep only this window | `C-w o` | `C-w o` |  |
+| `wclose` | close window | `C-w q` |  |  |
+| `wonly` | keep only this window | `C-w o` |  |  |
 | `window_taller` | taller | `C-w +` | `C-w +` |  |
 | `window_shorter` | shorter | `C-w -` | `C-w -` |  |
 | `window_wider` | wider | `C-w >` | `C-w >` |  |
@@ -614,6 +614,15 @@
 | `vim_goto_screen_line_end` | last character of the screen line, a count going rows down (vim's g$) |  | `g$` |  |
 | `vim_goto_last_nonwhitespace` | last non-blank character of the line (a count moves that many lines down; vim's g_) |  | `g_` |  |
 | `vim_goto_column` | to screen column N of the line (count; vim's \|) |  | `\|` |  |
+| `vim_jump_view_left` | to the window on the left, or with a count that many windows over (vim's C-w h) |  | `C-w h` `C-w Left` |  |
+| `vim_jump_view_down` | to the window below, or with a count that many windows down (vim's C-w j) |  | `C-w j` `C-w Down` |  |
+| `vim_jump_view_up` | to the window above, or with a count that many windows up (vim's C-w k) |  | `C-w k` `C-w Up` |  |
+| `vim_jump_view_right` | to the window on the right, or with a count that many windows over (vim's C-w l) |  | `C-w l` `C-w Right` |  |
+| `vim_hsplit` | split below, the new window a count of rows high (vim's C-w s) |  | `C-w S` `C-w s` |  |
+| `vim_vsplit` | split right, the new window a count of columns wide (vim's C-w v) |  | `C-w v` |  |
+| `vim_new_window_down` | new blank window below, a count of rows high (vim's C-w n) |  | `C-w n` |  |
+| `vim_wclose` | close the window, or with a count the window of that number; in the last one, quit (vim's C-w q) |  | `C-w q` |  |
+| `vim_wonly` | keep only this window, or with a count the window of that number (vim's C-w o) |  | `C-w o` |  |
 
 ### vim keys that play other keys
 
@@ -795,9 +804,14 @@
 | `jump_view_down` | to the region below |  |
 | `jump_view_up` | to the region above |  |
 | `jump_view_right` | to the region on the right |  |
+| `vim_jump_view_left` | to the window on the left, or with a count that many windows over (vim's C-w h) |  |
+| `vim_jump_view_down` | to the window below, or with a count that many windows down (vim's C-w j) |  |
+| `vim_jump_view_up` | to the window above, or with a count that many windows up (vim's C-w k) |  |
+| `vim_jump_view_right` | to the window on the right, or with a count that many windows over (vim's C-w l) |  |
 | `rotate_view` | the next region |  |
 | `rotate_view_reverse` | previous |  |
 | `wclose` | close window |  |
+| `vim_wclose` | close the window, or with a count the window of that number; in the last one, quit (vim's C-w q) |  |
 | `goto_next_buffer` | next buffer | `gn` `gt` |
 | `goto_previous_buffer` | previous buffer | `gp` `gT` |
 | `goto_last_accessed_file` | back to the last buffer | `ga` |

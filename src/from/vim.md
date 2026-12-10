@@ -311,8 +311,10 @@ also takes Visual `Q` away.
   is `:window-width`, since there is no `:vertical`. Windows behave as with
   `noequalalways`, and a size takes room from the next window only, never
   taking one under 8 columns or 2 rows (vim pushes on through the others,
-  down to `winminheight`). Only the size keys and `w`, `W`, `x` and `c` read a
-  count. `C-w m` zooms a window, which vim has no key for. See
+  down to `winminheight`). The other keys of the group read a count as
+  vim's do: `h` `j` `k` `l` go that many windows over, `s` `v` `n` give the
+  new window that size, `q` `c` `o` `w` `W` `x` name a window, and `r` `R`
+  turn that many places. `C-w m` zooms a window, which vim has no key for. See
   [Windows](../guide/windows.md#sizes).
 - `:set` is `:settings`, which takes what a modeline takes, for this file:
   `ft`, `ts`, `sw`, `et` and `tw`, as in `:set ft=python ts=2 sw=2 et`; `:setf
