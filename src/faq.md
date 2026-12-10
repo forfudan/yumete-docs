@@ -18,7 +18,7 @@ language = "zht"   # "auto" (default), "zht" traditional, "zhs" simplified, "en"
 
 ## Why do I get letters when I type, not Chinese?
 
-The input method is off when yumete starts. `:yume` (`:y`) turns it on; the
+The input method is off when yumete starts. `:yume` (`:yum`) turns it on; the
 first time, it loads the scheme's code table. To have it on from the start:
 
 ```toml

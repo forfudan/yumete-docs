@@ -76,7 +76,7 @@ So `w` then `d` deletes a word. With the vim keymap it is `dw`; see
 ## Typing Chinese
 
 The input method is part of the editor, and it starts off. Turn it on with
-`:yume` (`:y`) or `Space z z`, or set `[ime] start = true` in the config. Once it
+`:yume` (`:yum`) or `Space z z`, or set `[ime] start = true` in the config. Once it
 is on, tap Shift on its own in Insert mode to switch between Chinese and ABC;
 the status line shows the scheme's name in brackets for Chinese, `[ABC]` for
 Latin letters. Type a code, and `Space` takes the first candidate. `Space z z`

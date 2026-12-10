@@ -9,7 +9,7 @@ command takes (`on`, `off`, `0`, or a number); `Tab` cycles through them, comple
 the word you are typing rather than the whole line.
 
 **A prefix nobody else has is enough**, for commands and for their arguments alike.
-`:y` is `:yume`, and `:yume-scheme l` is `:yume-scheme lingming`. A prefix that fits two
+`:yum` is `:yume`, and `:yume-scheme l` is `:yume-scheme lingming`. A prefix that fits two
 names is refused: `:re` begins `recover`, `redo` and `render`. The list shows each
 command's shortest spelling in brackets.
 

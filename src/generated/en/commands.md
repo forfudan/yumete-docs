@@ -97,7 +97,7 @@
 | `:rulers` | `<column>…｜off` | column rulers for this session, over the setting: :rulers 80 100 120; bare is 80 and 100, off clears them |
 | `:theme-fill` | `on｜off` | whether code and quotations get a background (off by default) |
 | `:shot` | `screen｜png｜html｜txt <path>` | screenshot: to the clipboard by default, or a file in Downloads with `png`/`html`/`txt` |
-| `:yume` `:y` | `on｜off` | Yume input method: on or off |
+| `:yume` | `on｜off` | Yume input method: on or off |
 | `:yume-where` |  | where the table and other data are looked for, in order |
 | `:yume-words` |  | the words, order and pins yumete learned: look and delete |
 | `:yume-which` |  | the current scheme and where its table came from |
@@ -184,6 +184,7 @@
 | `:read` | `<path>` | put a file's contents, or a shell command's output (`!cmd`), below the cursor's line |
 | `:put` `:pu` | `<register>` | put a register's text on lines of its own below the cursor's line, :put! above it |
 | `:delete` `:d` `:de` `:del` | `<register> <count>` | delete the cursor's line or the range's lines into a register, or a count of lines |
+| `:yank` `:y` `:ya` | `<register> <count>` | copy the cursor's line or the range's lines into a register, or a count of lines |
 | `:view-fold` |  | make a fold of the selected lines |
 | `:keep-pipe` | `<command>` | keep the selections a shell command succeeds on |
 | `:git-lazygit` `:lazygit` `:lg` |  | look at changes, stage and commit in lazygit; q comes back |

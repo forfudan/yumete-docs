@@ -95,7 +95,7 @@ position's third number.
 - `:yume on` turns it on, in Chinese. If no table is loaded yet, this loads
   the scheme named in the config first.
 - `:yume off` turns it off and hands the keyboard back to the system.
-- `:yume` (or `:y`) and `Space z z` flip between the two: off becomes Chinese,
+- `:yume` (or `:yum`) and `Space z z` flip between the two: off becomes Chinese,
   and Chinese or English becomes off.
 
 **Chinese or English, while it is on:** tap `Shift` on its own (press and
