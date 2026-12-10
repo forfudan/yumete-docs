@@ -587,6 +587,8 @@
 | `vim_paste_before_go_past` | paste before, the cursor just past what it put (vim's gP) |  | `gP` |  |
 | `vim_increment` | the number at or after the cursor, plus one (vim's C-a) |  | `C-a` |  |
 | `vim_decrement` | the number at or after the cursor, minus one (vim's C-x) |  | `C-x` |  |
+| `vim_increment_progressive` | the number on each line of the Visual selection, plus 1, 2, 3 and on (vim's g C-a) |  | `g C-a` |  |
+| `vim_decrement_progressive` | the number on each line of the Visual selection, minus 1, 2, 3 and on (vim's g C-x) |  | `g C-x` |  |
 | `vim_search_next` | the next match (vim's n) |  | `n` |  |
 | `vim_search_prev` | the previous match (vim's N) |  | `N` |  |
 | `vim_select_next_match` | select this or the next match (vim's gn) |  | `gn` |  |

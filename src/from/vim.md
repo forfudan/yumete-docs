@@ -124,6 +124,13 @@ again.
 vim. `>` and `<` keep the cursor's column, as nvim's do. `.` repeats a visual
 `J`, `>` or `<` on as many lines.
 
+`C-a` and `C-x` in visual mode step the first number in the selected part of
+each line, a count added to each (`3 C-a`); `g C-a` and `g C-x` step them
+progressively, so `Vjj g C-a` over three `0`s numbers them 1, 2, 3, and `2 g
+C-a` 2, 4, 6. From `v` only what lies inside the selection counts, from
+`C-v` only what the block covers. The cursor goes to the selection's start,
+and `.` does it again on as many lines.
+
 `C-v` starts blockwise visual (`SEL` on the status line). As in vim, its corner
 can stand just past the end of a short line, so the rectangle's width follows
 the cursor: `C-v j l` from the start of `abc` down onto `d` is two columns

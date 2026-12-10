@@ -587,6 +587,8 @@
 | `vim_paste_before_go_past` | 向前粘贴，光标停在粘贴的文字之后(vim 的 gP) |  | `gP` |  |
 | `vim_increment` | 光标处或其后的数字加一(vim 的 C-a) |  | `C-a` |  |
 | `vim_decrement` | 光标处或其后的数字减一(vim 的 C-x) |  | `C-x` |  |
+| `vim_increment_progressive` | 可视选区里每行的数字依次加 1、2、3……(vim 的 g C-a) |  | `g C-a` |  |
+| `vim_decrement_progressive` | 可视选区里每行的数字依次减 1、2、3……(vim 的 g C-x) |  | `g C-x` |  |
 | `vim_search_next` | 下一处(vim 的 n) |  | `n` |  |
 | `vim_search_prev` | 上一处(vim 的 N) |  | `N` |  |
 | `vim_select_next_match` | 选中这一处或下一处匹配(vim 的 gn) |  | `gn` |  |
