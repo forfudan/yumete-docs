@@ -349,7 +349,8 @@ also takes Visual `Q` away.
   leaves out your own key bindings.
 - A range is written with `,` as in vim, or with `-`: `:3,6s` and `:3-6s` are
   lines 3 to 6. `:'<,'>` is the selection and `:'a,'b` the lines between two
-  marks; `:.,+2` and `:'a+1` are not spellings in `:s`. `:s`, `:sort`,
+  marks; `+N` counts below an address (`:.,+2s`, `:'a+1d`), and `-N` after
+  `.`, `$` or a mark is refused before a command. `:s`, `:sort`,
   `:normal`, `:read`, `:put` and `:delete` take a range. See
   [Search and replace](../guide/search.md).
 - A long line wrapped over several rows scrolls a row at a time, as with
