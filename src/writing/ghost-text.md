@@ -9,7 +9,8 @@ It is off until you turn it on, and it needs a model server you run yourself.
 ## The model
 
 yumete talks to [llama.cpp](https://github.com/ggml-org/llama.cpp)'s
-`llama-server`. Start it with a model file and a port:
+`llama-server` or to [Ollama](https://ollama.com). For `llama-server`,
+start it with a model file and a port:
 
 ```sh
 llama-server -m Qwen3-1.7B-Base-Q4_K_M.gguf --port 8080
@@ -20,6 +21,26 @@ the text, while a chat model tends to answer it, explaining or commenting
 instead of writing the next words. Qwen3-1.7B-Base or Qwen3-4B-Base as a
 `Q4_K_M` GGUF file runs on an ordinary laptop; the larger one guesses better
 and answers more slowly.
+
+For Ollama, fetch a base model, `<model>` below, and start the server, which
+listens on port 11434:
+
+```sh
+ollama pull <model>
+ollama serve
+```
+
+then tell yumete which server and which model:
+
+```toml
+[ghost_text]
+server = "ollama"
+endpoint = "http://127.0.0.1:11434"
+model = "<model>"
+```
+
+Ollama needs the model's name, as `ollama list` shows it; with none, yumete
+says so once and asks nothing.
 
 Nothing leaves your machine: yumete sends the text before the cursor, up to a
 few paragraphs, to the address in `endpoint`, which is `127.0.0.1` unless you
@@ -51,23 +72,42 @@ The guess and the completion panel are never on the screen together. A key
 pressed while the model is still answering cancels the request, and its
 answer is not shown.
 
-If the server cannot be reached, yumete says so once in the status line and
-then stays quiet until the server answers again or the settings change.
+If the server cannot be reached, or answers with an error, yumete says so
+once in the status line and then stays quiet until the server answers again
+or the settings change.
+
+The last 32 answers are kept: back at text already asked about, by moving or
+by undoing, the same guess comes at once without asking again.
+
+## Filling in the middle
+
+With `infill = true`, yumete also sends the text after the cursor: the rest
+of the paragraph and the paragraphs after it, up to about 500 characters and
+never past a heading. The model then writes what fits between the two. This
+needs a model trained to fill in the middle, such as Qwen2.5-Coder; most
+base models for prose are not, so it is off by default. `llama-server` is
+asked at `/infill`, Ollama with a `suffix`.
 
 ## Settings and commands
 
 ```toml
 [ghost_text]
 on = true
+server = "llama"
 endpoint = "http://127.0.0.1:8080"
+model = ""
 pause = 500
+infill = false
 ```
 
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `on` | `false` | whether a pause asks the model |
-| `endpoint` | `"http://127.0.0.1:8080"` | where `llama-server` listens |
+| `server` | `"llama"` | `"llama"` for `llama-server`, `"ollama"` for Ollama |
+| `endpoint` | `"http://127.0.0.1:8080"` | where the server listens |
+| `model` | `""` | the model's name in Ollama; `llama-server` ignores it |
 | `pause` | `500` | milliseconds without a key before it asks (100–5000) |
+| `infill` | `false` | also send the text after the cursor, for a fill-in-the-middle model |
 
 `:ghost-text` turns it on or off for the session; `:ghost-text on` and
 `:ghost-text off` say which. While it is on, the right end of the command row
