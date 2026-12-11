@@ -568,6 +568,7 @@
 | `signature_help` | 签名提示：此处问一次；已浮出时换下一个重载 |  |  | `C-s` |
 | `signature_next` | 签名提示：下一个重载 |  |  | `A-n` |
 | `signature_prev` | 签名提示：上一个重载 |  |  | `A-p` |
+| `ghost_text_ask` | 续写：现在就问模型下文，不等停顿 |  |  |  |
 | `vim_normal_mode` | 回到普通模式(退出可视模式时选区收成光标) |  | `Esc` |  |
 | `vim_goto_line_end` | 行尾(vim 的 $：往下走也留在行尾) |  | `$` `End` |  |
 | `vim_insert_mode` | 在光标前插入(vim 的 i) |  | `i` |  |

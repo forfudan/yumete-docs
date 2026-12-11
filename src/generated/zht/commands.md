@@ -139,6 +139,7 @@
 | `:view-diagnostics` | `off｜basic｜full` | 行末診斷：off、basic 或 full |
 | `:view-diff` | `on｜off` | 改動條：行號旁用底色標出與 git 版本不同的行 |
 | `:view-blame` | `on｜off` | 行末提交信息：光標所在行的末尾顯示最後提交它的作者、時間和説明 |
+| `:ghost-text` | `on｜off` | 續寫：插入模式停頓時，本地模型猜的下文以灰字顯示在光標後 |
 | `:view-typewriter` | `on｜off` | 打字機模式：光標所在行始終居中 |
 | `:view-focus` | `on｜off` | 專注：正在寫的段落保持清晰，其餘變淡 |
 | `:view-meter` | `on｜off` | 平仄：字旁標平仄，句末標韻腳(今音，入派三聲) |

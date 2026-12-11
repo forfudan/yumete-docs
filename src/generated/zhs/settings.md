@@ -141,6 +141,9 @@
 | `[editor] smart_case` | `true` | **智能大小写** — 搜索词全小写时不区分大小写，含大写字母时区分 |
 | `[editor] fuzzy_search` | `false` | **默认模糊搜索** — 搜索面板的「模糊」开关默认是否打开 |
 | `[editor] block_comment_lines` | `true` | **块注释标记各占一行** — 开：在 Markdown、Typst、HTML 中用 空格 C 注释多行时，<!-- 和 --> 各占一行。关：同 helix，标记放在首行开头和末行结尾。 |
+| `[ghost_text] on` | `false` | **续写** — 插入模式停顿时，本地模型猜的下文以灰字显示在光标后；Tab 接受 |
+| `[ghost_text] endpoint` | `"http://127.0.0.1:8080"` | **续写模型地址** — llama-server 的地址，只认 http://主机:端口 |
+| `[ghost_text] pause` | `500` | **续写停顿** — 停下多少毫秒后问模型 (100–5000) |
 
 ### 文件
 
