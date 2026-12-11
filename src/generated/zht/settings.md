@@ -143,7 +143,7 @@
 | `[editor] block_comment_lines` | `true` | **塊註釋標記各佔一行** — 開：在 Markdown、Typst、HTML 中用 空格 C 註釋多行時，<!-- 和 --> 各佔一行。關：同 helix，標記放在首行開頭和末行結尾。 |
 | `[ghost_text] on` | `false` | **續寫** — 插入模式停頓時，本地模型猜的下文以灰字顯示在光標後；Tab 接受 |
 | `[ghost_text] server` | `"llama"` | **續寫服務** — 回答續寫的程序：llama.cpp 的 llama-server，或 Ollama (`llama` llama-server, `ollama` Ollama) |
-| `[ghost_text] endpoint` | `"http://127.0.0.1:8080"` | **續寫模型地址** — llama-server 的地址，只認 http://主機:端口 |
+| `[ghost_text] endpoint` | `"http://127.0.0.1:8080"` | **續寫模型地址** — 續寫服務（llama-server 或 Ollama）的地址，只認 http://主機:端口 |
 | `[ghost_text] model` | `""` | **續寫模型名** — Ollama 裏的模型名，如 ollama list 所列；llama-server 不看這一項 |
 | `[ghost_text] pause` | `500` | **續寫停頓** — 停下多少毫秒後問模型 (100–5000) |
 | `[ghost_text] infill` | `false` | **續寫看後文** — 光標後的文字也發給模型，讓它填中間；要用爲填中間訓練過的模型 |

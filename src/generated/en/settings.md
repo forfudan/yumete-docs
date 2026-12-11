@@ -143,7 +143,7 @@
 | `[editor] block_comment_lines` | `true` | **block comment marks on their own lines** — On: Space C over several whole lines in Markdown, Typst or HTML puts <!-- and --> on lines of their own. Off: as in helix, the marks go at the first line's start and the last line's end. |
 | `[ghost_text] on` | `false` | **ghost text** — when you pause in Insert, a local model's guess at the rest of the sentence shows in grey; Tab takes it |
 | `[ghost_text] server` | `"llama"` | **ghost-text server** — the program that answers: llama.cpp's llama-server, or Ollama (`llama` llama-server, `ollama` Ollama) |
-| `[ghost_text] endpoint` | `"http://127.0.0.1:8080"` | **ghost-text model** — where llama-server listens, as http://host:port |
+| `[ghost_text] endpoint` | `"http://127.0.0.1:8080"` | **ghost-text model** — where the ghost-text server (llama-server or Ollama) listens, as http://host:port |
 | `[ghost_text] model` | `""` | **ghost-text model name** — the model's name in Ollama, as ollama list shows it; llama-server ignores it |
 | `[ghost_text] pause` | `500` | **ghost-text pause** — how many milliseconds of stillness before the model is asked (100–5000) |
 | `[ghost_text] infill` | `false` | **ghost-text infill** — send the text after the cursor too, so the model fills in the middle; needs a model trained for it |
