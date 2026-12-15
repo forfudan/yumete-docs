@@ -6,41 +6,52 @@ not in the file until you take it.
 
 It is off until you turn it on, and it needs a model server you run yourself.
 
-## The model
+## Setting it up
 
-yumete talks to [llama.cpp](https://github.com/ggml-org/llama.cpp)'s
-`llama-server` or to [Ollama](https://ollama.com). For `llama-server`,
-start it with a model file and a port:
+1. Start a model server in a terminal of its own, and leave it running.
+   With [llama.cpp](https://github.com/ggml-org/llama.cpp) installed, this
+   one line downloads a small model the first time and starts the server:
 
-```sh
-llama-server -m Qwen3-1.7B-Base-Q4_K_M.gguf --port 8080
-```
+   ```sh
+   llama-server -hf mradermacher/Qwen3-1.7B-Base-GGUF:Q4_K_M --port 8080
+   ```
 
-Use a **base** model, not a chat or instruct model: a base model goes on with
-the text, while a chat model tends to answer it, explaining or commenting
-instead of writing the next words. Qwen3-1.7B-Base or Qwen3-4B-Base as a
-`Q4_K_M` GGUF file runs on an ordinary laptop; the larger one guesses better
-and answers more slowly.
+   Wait until it prints that the server is listening.
 
-For Ollama, fetch a base model, `<model>` below, and start the server, which
-listens on port 11434:
+2. Put these two lines in `~/.config/yumete/config.toml`:
+
+   ```toml
+   [ghost_text]
+   on = true
+   ```
+
+3. Open a file in yumete, type a sentence in Insert mode and stop at the end
+   of the line. Half a second later the guess appears in grey. `Tab` takes it.
+
+The model should be a **base** model, as above, not a chat or instruct
+model: a base model goes on with your text, while a chat model tends to
+answer it. `mradermacher/Qwen3-4B-Base-GGUF:Q4_K_M` guesses better and
+answers more slowly.
+
+### With Ollama instead
+
+Fetch a base model, `<model>` below, and start the server, which listens on
+port 11434:
 
 ```sh
 ollama pull <model>
 ollama serve
 ```
 
-then tell yumete which server and which model:
+Then the settings name the server and the model, as `ollama list` shows it:
 
 ```toml
 [ghost_text]
+on = true
 server = "ollama"
 endpoint = "http://127.0.0.1:11434"
 model = "<model>"
 ```
-
-Ollama needs the model's name, as `ollama list` shows it; with none, yumete
-says so once and asks nothing.
 
 Nothing leaves your machine: yumete sends the text before the cursor, up to a
 few paragraphs, to the address in `endpoint`, which is `127.0.0.1` unless you
