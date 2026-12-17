@@ -25,3 +25,4 @@
 | typescript | `typescript` | `typescript-language-server` |
 | typst | `typst` | `tinymist` |
 | yaml | `yaml` | `yaml-language-server`, `ansible-language-server` |
+| zig | `zig` | `zls` |
