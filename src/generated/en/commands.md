@@ -289,7 +289,7 @@
 | `:workspace-exclude` |  | never run this project folder's own programs, and never ask |
 | `:lsp-info` |  | list this session's language servers and how each stands |
 | `:git-show` | `<commit>` | open a committed version read-only in the other window |
-| `:git-diff` | `<commit>` | this draft beside what git has, in two columns, HEAD unless a commit is named; bare again closes |
+| `:git-diff` `:gd` | `<commit>` | this draft beside what git has, in two columns, HEAD unless a commit is named; bare again closes |
 | `:git-diff-report` | `<commit>` | compare with git word by word; HEAD unless a commit is named |
 | `:ruby` |  | edit the reading here |
 | `:ruby-render` | `off｜basic｜full` | ruby display: source, coloured, or beside the text; no argument shows the current one |
