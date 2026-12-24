@@ -82,6 +82,12 @@ term. `Enter` on an item with nothing typed after its marker clears the marker
 and ends the list. A marker inside a code block, a raw block, a code body or an
 equation does not start an item.
 
+`o` and `O` start the new line at the line's own indent and write no marker, and
+`Enter` on a line that has no marker does the same. So under a line that goes on
+with a nested item you keep writing in its column, and under the item itself you
+type `- ` for a new one or two spaces to go on with it. Full-width spaces are
+not carried down, and a plain text file carries nothing.
+
 ## Markdown colouring
 
 Headings, `**bold**`, `*italic*`, `~~struck~~`, `==highlight==`, `` `code` ``,
